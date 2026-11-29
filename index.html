@@ -198,6 +198,11 @@ body.present #demoMenu { display: none; }
       return;
     }
     stopVoice(true);
+    // 画面の履歴（「◯◯に戻る」に使う）
+    if (!opts.back && KOEMO.screen && KOEMO.screen !== name) {
+      STACK.push(KOEMO.screen);
+      if (STACK.length > 40) STACK.shift();
+    }
     KOEMO.screen = name;
     ROOT.innerHTML = html;
     MODAL.innerHTML = "";
@@ -209,6 +214,13 @@ body.present #demoMenu { display: none; }
     document.dispatchEvent(new CustomEvent("koemo:screen", { detail: name }));
   }
   KOEMO.go = go;
+  const STACK = [];
+  KOEMO.prevScreen = () => STACK[STACK.length - 1];
+  KOEMO.back = () => {
+    let p;
+    while ((p = STACK.pop()) === KOEMO.screen);
+    go(p || "home", { back: true });
+  };
   KOEMO.onShow = (name, f) => (KOEMO.hooks.show[name] ||= []).push(f);
   KOEMO.onClick = (f) => KOEMO.hooks.click.push(f);
 
@@ -1053,14 +1065,26 @@ body.present #demoMenu { display: none; }
   const MODAL_WRAP = (title, body, size = "max-w-lg") =>
     `<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"><div class="relative w-full ${size} max-h-[90vh] overflow-y-auto px-8 py-8 rounded-xl border border-neutral-200 bg-white"><div class="flex items-center justify-between gap-x-2"><div class="text-lg font-bold">${title}</div><button type="button" class="text-neutral-400 hover:text-neutral-600" aria-label="閉じる">${ic("x", 24)}</button></div><div class="mt-4">${body}</div></div></div>`;
 
+  // 「◯◯に戻る」に出す画面の名前
+  const SCREEN_LABEL = (K.SCREEN_LABEL = { home: "患者検索", patient: "患者詳細", visit: "今日の来院", perio: "処置の記録", guide: "指導の記録", risk: "リスクとリコール", docs: "書類の確認", inbox: "院内の連絡", media: "メディア庫", explain: "患者説明", report: "患者用レポート", plugins: "プラグイン", owner: "オーナー", exam: "検査", examnew: "検査", compare: "比較" });
+  // 前の画面へ戻るボタン（患者詳細・今日の来院への戻りは別のボタンがあるので出さない）
+  const backPill = (skip = []) => {
+    const prev = K.prevScreen?.();
+    // 今日の来院は各画面への出入り口（ハブ）なので、そこでは「戻る」を出さない
+    if (!prev || prev === K.screen || K.screen === "visit" || ["patient", "visit", ...skip].includes(prev) || !SCREEN_LABEL[prev]) return "";
+    return `<button type="button" data-back class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("chevron-left", 14)}${SCREEN_LABEL[prev]}に戻る</button>`;
+  };
+  K.backPill = backPill;
+
   // 検査画面と同じ形のヘッダー（戻る・カルテ番号・日付・右側のボタン）
   function clinicHeader({ chip = "", right = "" }) {
     return `<header class="shrink-0 border-b border-neutral-200"><div class="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 py-1 mx-auto max-w-screen-2xl px-4">
       <div class="flex items-center gap-x-4">
         <a href="/patient/demo" class="inline-flex items-center justify-center py-1 text-violet-600 hover:text-violet-500">${ic("chevron-left", 24)}<span class="text-sm">診療一覧</span></a>
         <div class="flex flex-col"><span class="text-sm leading-snug font-bold text-indigo-500">0001</span><span class="align-baseline text-xs leading-snug text-neutral-800"><span class="font-bold">山田 一郎</span> 様</span></div>
-        <div class="flex items-center gap-0.5 rounded-full bg-violet-50 p-0.5"><button type="button" class="rounded-full px-2 py-1 text-xs text-neutral-500 hover:bg-violet-100">11/21</button><div class="rounded-full border px-2 py-1 text-xs font-bold border-neutral-200 bg-white text-indigo-500">11/28</div><span class="rounded-full px-2 py-1 text-xs text-neutral-300">次回</span></div>
+        <div class="flex items-center gap-0.5 rounded-full bg-violet-50 p-0.5"><button type="button" data-goexam class="rounded-full px-2 py-1 text-xs text-neutral-500 hover:bg-violet-100" title="11/21 の検査を開く">11/21</button><div class="rounded-full border px-2 py-1 text-xs font-bold border-neutral-200 bg-white text-indigo-500">11/28</div><span class="rounded-full px-2 py-1 text-xs text-neutral-300">次回</span></div>
         ${chip}
+        ${backPill()}
         ${K.visit?.active && !["visit", "docs"].includes(K.screen) ? `<button type="button" data-go="visit" class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}今日の来院に戻る</button>` : ""}
       </div>
       <div class="ml-auto flex items-center gap-x-1">
@@ -1816,7 +1840,7 @@ body.present #demoMenu { display: none; }
       const tt = totals();
       ul0.insertAdjacentHTML(
         "beforebegin",
-        `<div data-plugin-ui data-course class="mb-4 rounded-xl border border-indigo-200 bg-white px-4 py-3"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-xs font-bold text-neutral-500">治療の一連</span><span class="text-sm font-bold text-neutral-800">歯周治療</span>${stageStepper("SPT")}<span class="text-xs text-neutral-500">一回りの残り <b class="text-amber-700">${tt.rest}部位</b>${tt.next ? `（次は ${tt.next.name}）` : ""}</span><button type="button" data-go="visit" class="ml-auto inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}今日の来院を始める</button></div><div class="mt-1 text-xs text-neutral-400">ほかのプラグインを入れると、エンド（患歯ごと）・矯正などのコースもここに並びます</div></div>`
+        `<div data-plugin-ui data-course class="mb-4 rounded-xl border border-indigo-200 bg-white px-4 py-3"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-xs font-bold text-neutral-500">治療の一連</span><span class="text-sm font-bold text-neutral-800">歯周治療</span>${stageStepper("SPT")}<span class="text-xs text-neutral-500">一回りの残り <b class="text-amber-700">${tt.rest}部位</b>${tt.next ? `（次は ${tt.next.name}）` : ""}</span><span class="ml-auto flex items-center gap-1"><button type="button" data-go="media" class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("photo", 14)}メディア庫</button><button type="button" data-go="visit" class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}${K.visit?.completed ? "今日の来院（完了）を見る" : K.visit?.active ? "今日の来院に戻る（途中）" : "今日の来院を始める"}</button></span></div><div class="mt-1 text-xs text-neutral-400">ほかのプラグインを入れると、エンド（患歯ごと）・矯正などのコースもここに並びます</div></div>`
       );
     }
     if (plugins.perio) {
@@ -1877,6 +1901,13 @@ body.present #demoMenu { display: none; }
     const old = iconWrap.querySelector("svg");
     iconWrap.innerHTML = ic("puzzle", Number(old?.getAttribute("width") || 24));
     src.after(a);
+    const b = src.cloneNode(true);
+    b.setAttribute("href", "/inbox");
+    const lv = [...b.querySelectorAll("span.block")];
+    lv[0].textContent = "院内の連絡";
+    lv[1].textContent = "衛生士からの相談と返事（院長・ドクター）";
+    b.querySelector("span.text-indigo-500").innerHTML = ic("inbox", Number(old?.getAttribute("width") || 24));
+    a.after(b);
   }
 
   /* ───────── 他のファイル（visit.js）に渡す部品と計算 ───────── */
@@ -1911,11 +1942,22 @@ body.present #demoMenu { display: none; }
     const t = e.target;
     const scr = K.screen;
 
-    // 実機の画面からプラグインへのリンク
+    // 前の画面へ戻る（どの画面でも）
+    if (t.closest("[data-back]")) {
+      K.back();
+      return true;
+    }
+    // ヘッダーの日付（11/21）→ その日の検査
+    if (t.closest("[data-goexam]")) {
+      K.state.quad.exam = "ur";
+      K.go("exam");
+      return true;
+    }
+    // 実機の画面からプラグイン・院内の連絡へのリンク
     const a = t.closest("a[href]");
-    if (a && a.getAttribute("href") === "/plugins") {
+    if (a && ["/plugins", "/inbox"].includes(a.getAttribute("href"))) {
       e.preventDefault();
-      K.go("plugins");
+      K.go(a.getAttribute("href").slice(1));
       return true;
     }
     const goBtn = t.closest("[data-go]");
@@ -2427,7 +2469,7 @@ body.present #demoMenu { display: none; }
       ${item("指導", guideDone() ? "16分" : "まだ", guideDone() ? "text-emerald-600" : "text-neutral-400")}
       ${item("書類", `確定 ${confN} / 2`, confN === 2 ? "text-emerald-600" : "text-amber-700")}
       ${item("ドクターに相談", `${V.consults.length}件`, V.consults.length ? "text-rose-600" : "text-neutral-400")}
-      <button type="button" data-act="finish" class="${BTN_PRIMARY} ml-auto">${ic("circle-check", 18)}確認して完了</button>
+      ${V.completed ? `<button type="button" data-go="patient" class="${BTN_PRIMARY} ml-auto">患者詳細へ</button>` : `<button type="button" data-act="finish" class="${BTN_PRIMARY} ml-auto">${ic("circle-check", 18)}確認して完了</button>`}
     </div></footer>`;
   }
 
@@ -2437,6 +2479,7 @@ body.present #demoMenu { display: none; }
         chip: `<span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-600">今日の来院 ・ SPT 2回目</span>`,
         right: recBar(),
       })}
+      ${V.completed ? `<div class="flex items-center gap-2 border-b border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">${ic("circle-check", 18)}<span class="font-bold">この来院は完了しています</span><span class="text-xs">書類は確定済み。申し送りは次回の来院の最初に出ます</span><button type="button" data-go="patient" class="${BTN} ml-auto">患者詳細へ</button></div>` : ""}
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-200 px-4 py-2">
         <span class="text-xs text-neutral-500">歯周治療</span>${K.ui.stageStepper("SPT")}
         <span class="ml-auto text-xs text-neutral-500">プラグイン：プロービング検査・衛生士サブカルテ</span>
@@ -2603,6 +2646,8 @@ body.present #demoMenu { display: none; }
     }
     return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
       <header class="shrink-0 border-b border-neutral-200"><div class="flex min-h-12 items-center gap-x-3 py-1 mx-auto max-w-screen-2xl px-4">
+        <button type="button" data-go="home" class="inline-flex items-center gap-1 py-1 text-violet-600 hover:text-violet-500">${ic("chevron-left", 24)}<span class="text-sm">ホーム</span></button>
+        ${K.backPill(["home"])}
         <span class="flex size-8 items-center justify-center rounded-full bg-indigo-50 text-indigo-500">${ic("inbox", 18)}</span>
         <span class="text-base font-bold text-neutral-800">院内の連絡</span>
         <span class="rounded-full bg-violet-50 px-2 py-1 text-xs font-bold text-violet-700">院長（ドクター）の画面</span>
@@ -2669,6 +2714,31 @@ body.present #demoMenu { display: none; }
        ${visitBlock({ icon: "file-text", name: "書類", chip: "確定 2件", chipCls: "bg-emerald-50 text-emerald-700", body: "歯科衛生士の業務記録・歯科衛生実地指導の文書（患者さんにお渡し済み）", open: ["docs", "書類を開く"] })}
        ${V.handover || V.consults.length ? visitBlock({ icon: "note", name: "申し送り", chip: "次回に表示", chipCls: "bg-amber-50 text-amber-700", body: `${V.handover || ""}${V.consults.length ? `<div class="mt-1 text-xs text-rose-600">ドクターに相談：${V.consults.map((c) => c.sites.map((x) => H.siteName(x.p, x.pt)).join("、")).join(" ／ ")}</div>` : ""}` }) : ""}</div>`
     );
+  });
+
+  /* ───────── 実機の画面へのはめ込み（つながり） ───────── */
+  // 検査画面：今日の来院から開いたときは「今日の来院に戻る」、ほかの画面から来たときは「◯◯に戻る」
+  ["exam", "examnew"].forEach((n) =>
+    K.onShow(n, () => {
+      const grp = ROOT.querySelector('header a[href^="/patient"]')?.parentElement;
+      if (!grp || grp.querySelector("[data-navpill]")) return;
+      const pills = (V.active ? `<button type="button" data-go="visit" class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}今日の来院に戻る</button>` : "") + K.backPill();
+      if (pills) grp.insertAdjacentHTML("beforeend", `<span data-navpill data-plugin-ui class="flex items-center gap-1">${pills}</span>`);
+    })
+  );
+  // オーナーログイン：入口に戻る
+  K.onShow("ownerlogin", () => {
+    const top = ROOT.firstElementChild;
+    if (!top || top.querySelector("[data-navpill]")) return;
+    top.style.position = "relative";
+    top.insertAdjacentHTML("afterbegin", `<button type="button" data-navpill data-go="entry" data-plugin-ui class="absolute top-3 left-4 z-10 inline-flex items-center gap-1 py-1 text-violet-600 hover:text-violet-500">${ic("chevron-left", 24)}<span class="text-sm">戻る</span></button>`);
+  });
+  // ホーム：院内の連絡（返事待ちの数）
+  K.onShow("home", () => {
+    const w = ROOT.querySelector('header a[href="/wallet"]');
+    if (!w || ROOT.querySelector('header a[href="/inbox"]')) return;
+    const n = K.inbox.filter((m) => m.status !== "replied").length;
+    w.insertAdjacentHTML("beforebegin", `<a href="/inbox" data-plugin-ui class="${w.className}">${ic("inbox", 16)}<span>院内の連絡</span>${n ? `<span class="rounded-full bg-rose-500 px-1.5 text-[10px] font-bold text-white">${n}</span>` : ""}</a>`);
   });
 
   /* ───────── 入力 ───────── */
@@ -3793,7 +3863,8 @@ body.present #demoMenu { display: none; }
     if (a === "end-explain") {
       V.vids.forEach((v) => (v.playing = false));
       if (V.singleVid) V.singleVid.playing = false;
-      K.go(K.visit.active ? "visit" : "patient");
+      if (K.visit.active) K.go("visit");
+      else K.back();
       if (M.explained.length) K.toast(`説明の記録 ${M.explained.length}件を、書類と患者用レポートに入れました`);
       return true;
     }
