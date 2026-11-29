@@ -72,6 +72,10 @@ body.present #demoMenu { display: none; }
 <a href="#visit" data-go="visit">今日の来院<span class="tag">B</span></a>
 <a href="#docs" data-go="docs">書類の確認<span class="tag">B</span></a>
 <a href="#inbox" data-go="inbox">院内の連絡（院長）<span class="tag">B</span></a>
+<h2>完成形の企画（C・D：メディア・説明・レポート）</h2>
+<a href="#media" data-go="media">メディア庫（picmoR）<span class="tag">C</span></a>
+<a href="#explain" data-go="explain">患者説明（説明の記録）<span class="tag">C</span></a>
+<a href="#report" data-go="report">患者用レポート<span class="tag">D</span></a>
 <h2>衛生士プラグイン（企画デモ）</h2>
 <a href="#plugins" data-go="plugins">プラグインの管理（オーナー）<span class="tag">企画</span></a>
 <a href="#perio" data-go="perio">歯周治療の進み具合（SRP・SPT）<span class="tag">企画</span></a>
@@ -135,7 +139,7 @@ body.present #demoMenu { display: none; }
 <!-- 衛生士プラグイン（企画デモ）。画面の中身は src/plugins.js が作る。
      左の画面一覧に足す項目（build.py が読む）: [見出し, [[画面, 表示名, 札], ...]] -->
 <!--MENU
-[["完成形の企画（B：来院・書類・連絡）", [["visit", "今日の来院", "B"], ["docs", "書類の確認", "B"], ["inbox", "院内の連絡（院長）", "B"]]], ["衛生士プラグイン（企画デモ）", [["plugins", "プラグインの管理（オーナー）", "企画"], ["perio", "歯周治療の進み具合（SRP・SPT）", "企画"], ["guide", "指導の記録", "企画"], ["risk", "リスクとリコール間隔の目安", "企画"]]]]
+[["完成形の企画（B：来院・書類・連絡）", [["visit", "今日の来院", "B"], ["docs", "書類の確認", "B"], ["inbox", "院内の連絡（院長）", "B"]]], ["完成形の企画（C・D：メディア・説明・レポート）", [["media", "メディア庫（picmoR）", "C"], ["explain", "患者説明（説明の記録）", "C"], ["report", "患者用レポート", "D"]]], ["衛生士プラグイン（企画デモ）", [["plugins", "プラグインの管理（オーナー）", "企画"], ["perio", "歯周治療の進み具合（SRP・SPT）", "企画"], ["guide", "指導の記録", "企画"], ["risk", "リスクとリコール間隔の目安", "企画"]]]]
 -->
 
 <script id="seed-exams" type="application/json">{"toothInfo":{"17":{"rr":true},"18":{"mis":true},"28":{"mis":true},"36":{"imp":true},"38":{"mis":true},"48":{"pi":true},"65":{"milk":true}},"exams":[{"startedAt":"2026-06-01T01:00:00.000Z","note":"初回検査","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"12":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"13":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"14":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"15":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"16":{"pd6":{"mb":5,"b":4,"db":6,"ml":5,"l":4,"dl":6},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"sup6":{"db":1},"tm":{"one":2},"fi":{"b":2}},"17":{"pd6":{"mb":4,"b":4,"db":4,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"22":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"24":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1}},"26":{"pd6":{"mb":5,"b":4,"db":5,"ml":5,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":4,"b":3,"db":4,"ml":5,"l":3,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0}},"32":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"33":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"34":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"35":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"36":{"pd6":{"mb":5,"b":3,"db":4,"ml":4,"l":4,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":4,"b":4,"db":4,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"42":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"43":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1}},"44":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"45":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"46":{"pd6":{"mb":5,"b":4,"db":5,"ml":6,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"sup6":{"ml":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":4,"b":3,"db":5,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":5,"b":3,"db":4,"ml":4,"l":4,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}}}},{"startedAt":"2026-08-30T01:00:00.000Z","note":"再評価","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"12":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"13":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"14":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"15":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"16":{"pd6":{"mb":4,"b":3,"db":5,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":2}},"17":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"22":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0}},"24":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1}},"26":{"pd6":{"mb":3,"b":3,"db":4,"ml":3,"l":3,"dl":4},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"32":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"33":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"34":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"35":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"36":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":0}},"42":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"43":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1}},"44":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0}},"45":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"46":{"pd6":{"mb":4,"b":3,"db":4,"ml":5,"l":3,"dl":4},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}}}},{"startedAt":"2026-11-21T01:00:00.000Z","note":"定期検診","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"12":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"13":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0}},"14":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"15":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"16":{"pd6":{"mb":5,"b":4,"db":7,"ml":5,"l":4,"dl":6},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"sup6":{"db":1},"tm":{"one":2},"fi":{"b":2}},"17":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0}},"22":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"24":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1}},"26":{"pd6":{"mb":3,"b":2,"db":3,"ml":3,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":0,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":0,"dl":0}},"32":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"33":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"34":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"35":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"36":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0}},"42":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"43":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1}},"44":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"45":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"46":{"pd6":{"mb":5,"b":4,"db":5,"ml":6,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"sup6":{"ml":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}}}}]}
@@ -991,6 +995,7 @@ body.present #demoMenu { display: none; }
     cycle: 2, // 一回り何回の来院で回るか
     mode: "srp",
     today: {}, // "16:db" → 処置
+    detail: { anes: "なし", tools: { キュレット: true, 超音波スケーラー: false }, notes: { 出血が多い: false, 知覚過敏の訴え: false, 痛みの訴え: false } },
     prev: {}, // 前回（11/21 の SPT 1回目）に処置した所
     saved: false,
   });
@@ -1281,11 +1286,31 @@ body.present #demoMenu { display: none; }
     </div></div>`;
   }
 
+  // 処置の詳細（麻酔・器具・処置中の様子）。業務記録と次回の参考に使う
+  function detailText(short = false) {
+    const d = P.detail;
+    const tools = Object.entries(d.tools).filter(([, v]) => v).map(([k]) => k);
+    const notes = Object.entries(d.notes).filter(([, v]) => v).map(([k]) => k);
+    if (short) return `麻酔 ${d.anes}`;
+    return [`麻酔 ${d.anes}`, tools.length ? `器具 ${tools.join("・")}` : "", notes.length ? notes.join("・") : ""].filter(Boolean).join("／");
+  }
+  function perioDetailModal() {
+    const chips = (obj, name) => `<div class="mt-2 flex flex-wrap gap-2">${Object.entries(obj).map(([k, on]) => `<button type="button" data-pchip="${name}" aria-pressed="${on}" class="${TOGGLE(on)}">${k}</button>`).join("")}</div>`;
+    MODAL.innerHTML = MODAL_WRAP(
+      "処置の詳細",
+      `<div class="text-sm text-neutral-800">麻酔</div><div class="mt-2">${SEG([["なし", "なし"], ["表面麻酔", "表面麻酔"], ["浸潤麻酔", "浸潤麻酔"]], P.detail.anes, "anes")}</div>
+       <div class="mt-4 text-sm text-neutral-800">使った器具</div>${chips(P.detail.tools, "tools")}
+       <div class="mt-4 text-sm text-neutral-800">処置中の様子</div>${chips(P.detail.notes, "notes")}
+       <p class="mt-3 text-xs text-neutral-500">業務記録の「処置」と、次回の申し送りに入ります。選ぶだけで、書く必要はありません。</p>
+       <div class="mt-6 flex justify-end gap-2"><button type="button" class="${BTN_OUTLINE}">キャンセル</button><button type="button" data-act="perio-detail-save" class="${BTN_PRIMARY}">記録する</button></div>`
+    );
+  }
+
   function perioScreen() {
     return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
       ${clinicHeader({
         chip: `<span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-600">SPT ・ 処置の記録</span>`,
-        right: `<button class="${BTN}" type="button" data-act="handout">${ic("file-description", 16)}患者さん向け</button><button class="${BTN}" type="button" data-act="perio-setting">${ic("settings", 16)}処置の設定</button>`,
+        right: `<button class="${BTN}" type="button" data-act="perio-detail">${ic("clipboard-list", 16)}処置の詳細<span class="text-neutral-500">（${detailText(true)}）</span></button><button class="${BTN}" type="button" data-act="handout">${ic("file-description", 16)}患者さん向け</button><button class="${BTN}" type="button" data-act="perio-setting">${ic("settings", 16)}処置の設定</button>`,
       })}
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-200 px-4 py-2">
         ${stageStepper("SPT")}
@@ -1538,14 +1563,21 @@ body.present #demoMenu { display: none; }
   }
 
   /* ───────── プラグインの管理（オーナー） ───────── */
+  // 衛生士サブカルテの中の機能（医院ごとにオン・オフ）
+  const HYG_SUB = [
+    { id: "perio", name: "処置の記録（SRP・SPT の一回り）", desc: "直近の検査を下に敷いて、どこを・いつ・何をしたか。一回りの進み具合と処置後の反応", icon: "progress-check", screen: "perio" },
+    { id: "guide", name: "指導の記録", desc: "PCR の推移・清掃用具・指導の内容・患者さんの反応と目標", icon: "brush", screen: "guide" },
+    { id: "risk", name: "リスクとリコール間隔", desc: "検査と問診の値を医院の基準にあてはめた間隔の目安", icon: "shield-check", screen: "risk" },
+  ];
   const PLG_LIST = [
-    { id: "probing", name: "プロービング検査", desc: "検査表・音声入力・比較。KOEMO の土台です。", status: "利用中", fixed: true, icon: "dental" },
-    { id: "perio", name: "歯周治療の進み具合（SRP・SPT）", desc: "直近の検査を下に敷いて、どこを・いつ・何をしたかを記録。一回りの進み具合と処置後の反応が分かります。", status: "企画デモ", icon: "progress-check", screen: "perio" },
-    { id: "guide", name: "指導の記録（プラークコントロール）", desc: "PCR の推移、清掃用具、指導した内容と患者さんの反応。話して記録できます。", status: "企画デモ", icon: "brush", screen: "guide" },
-    { id: "risk", name: "リスクの記録とリコール間隔の目安", desc: "検査と問診の値を一覧にし、医院で決めた基準にあてはめて次の間隔の目安を出します。", status: "企画デモ", icon: "shield-check", screen: "risk" },
-    { id: "endo", name: "エンド（根管治療）サブカルテ", desc: "神戸先生と開発中。根管ごとの作業長・薬剤・経過。", status: "開発中", icon: "stethoscope" },
-    { id: "implant", name: "インプラントのメインテナンス", desc: "インプラント周りの検査の推移と清掃の記録。", status: "構想", icon: "heart-handshake" },
-    { id: "oral", name: "口腔機能（低下症・発達不全症）", desc: "かむ力・舌の力などの検査と訓練の記録。", status: "構想", icon: "chart-line" },
+    { id: "probing", name: "プロービング検査", desc: "検査表・音声入力・比較。", status: "利用中", fixed: true, icon: "dental", role: "衛生士" },
+    { id: "hygiene", name: "衛生士サブカルテ", desc: "衛生士の来院を1本で。処置・指導・リスクと、衛生士の書類（業務記録・実地指導の文書）のテンプレート、患者用レポートの部品。", status: "企画デモ", icon: "user", role: "衛生士", sub: HYG_SUB },
+    { id: "endo", name: "エンド（根管治療）サブカルテ", desc: "神戸先生と開発中。症例（患歯）ごとの根管構成・作業長・根充、紹介元への報告書。", status: "開発中", icon: "stethoscope", role: "ドクター" },
+    { id: "txplan", name: "治療計画書", desc: "歯式に計画を書き込み、段階・保険／自費の選択肢を説明。どのプラグインからも候補を受け取る。", status: "構想", icon: "list-check", role: "ドクター" },
+    { id: "perioDr", name: "ペリオ（ドクター）", desc: "診断・外科・再評価の判断。衛生士の「ドクターに相談」の受け手。", status: "準備中", icon: "report-medical", role: "ドクター" },
+    { id: "ortho", name: "矯正", desc: "規格写真・セファロ・経過の比較が中心（メディア庫の比較を使う）。", status: "準備中", icon: "photo", role: "ドクター" },
+    { id: "kids", name: "小児", desc: "生え変わり・むし歯のリスク・口腔機能の発達。保護者向けのレポート。", status: "準備中", icon: "heart-handshake", role: "ドクター" },
+    { id: "oral", name: "口腔機能（低下症・発達不全症）", desc: "7項目の検査と訓練の記録。", status: "構想", icon: "chart-line", role: "衛生士" },
   ];
   function pluginsScreen() {
     const chip = (s) =>
@@ -1553,21 +1585,28 @@ body.present #demoMenu { display: none; }
         利用中: "bg-emerald-50 text-emerald-700",
         企画デモ: "bg-indigo-50 text-indigo-600",
         開発中: "bg-amber-100 text-amber-700",
+        準備中: "bg-neutral-100 text-neutral-500",
         構想: "bg-neutral-100 text-neutral-500",
       })[s];
     return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
       ${ownerHeader("プラグイン", "puzzle")}
       <div class="min-h-0 flex-1"><div class="h-full overflow-y-auto bg-violet-50"><div class="mx-auto max-w-5xl px-8 pt-6 pb-12">
-        <div class="rounded-2xl border border-neutral-200 bg-white p-6"><h2 class="font-bold text-neutral-800">医院で使う機能を選ぶ</h2><p class="mt-2 text-sm text-neutral-500">入れた機能は、患者詳細（巻物）と「診療記録を作成」に出ます。外しても、記録したデータは消えません。</p></div>
+        <div class="rounded-2xl border border-neutral-200 bg-white p-6"><h2 class="font-bold text-neutral-800">医院で使う機能を選ぶ</h2><p class="mt-2 text-sm text-neutral-500">ベースに、医院で必要なプラグインを足して使います。入れた機能は「今日の来院」と患者詳細（巻物）に出ます。外しても、記録したデータは消えません。</p>
+          <div class="mt-4 rounded-xl bg-violet-50 px-4 py-3"><div class="text-xs font-bold text-violet-700">ベース（どの医院にも入っている）</div><div class="mt-2 flex flex-wrap gap-1.5">${["患者・巻物", "今日の来院", "体調・服薬", "申し送り・院内の連絡", "録音と時刻", "メディア庫（picmoR）", "患者説明（説明の記録）", "書類のエンジン", "患者用レポート・患者アプリ"].map((x) => `<span class="rounded-full bg-white px-2 py-0.5 text-xs text-neutral-700">${x}</span>`).join("")}</div></div></div>
         <ul class="mt-4 flex flex-col gap-3">${PLG_LIST.map((p) => {
-          const on = p.fixed || plugins[p.id];
-          const canToggle = !p.fixed && p.screen;
-          return `<li class="flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-5">
+          const on = p.fixed || (p.sub ? p.sub.some((s) => plugins[s.id]) : plugins[p.id]);
+          return `<li class="rounded-2xl border border-neutral-200 bg-white p-5"><div class="flex items-center gap-4">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-500">${ic(p.icon, 22)}</span>
-            <div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="font-bold text-neutral-800">${p.name}</span><span class="rounded-full px-2 py-0.5 text-xs font-bold ${chip(p.status)}">${p.status}</span></div><p class="mt-1 text-sm text-neutral-500">${p.desc}</p></div>
-            ${p.screen ? `<button type="button" data-go="${p.screen}" class="${BTN}">画面を見る</button>` : ""}
-            ${canToggle ? SWITCH(on, `plg-${p.id}`) : `<span class="w-9 text-center text-xs text-neutral-400">${p.fixed ? "標準" : ""}</span>`}
-          </li>`;
+            <div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="font-bold text-neutral-800">${p.name}</span><span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">${p.role}</span><span class="rounded-full px-2 py-0.5 text-xs font-bold ${chip(p.status)}">${p.status}</span></div><p class="mt-1 text-sm text-neutral-500">${p.desc}</p></div>
+            ${p.sub ? `<button type="button" data-go="visit" class="${BTN}">今日の来院を見る</button>` : ""}
+            ${p.sub ? SWITCH(on, `plg-${p.id}`) : `<span class="w-9 text-center text-xs text-neutral-400">${p.fixed ? "標準" : ""}</span>`}
+          </div>${
+            p.sub
+              ? `<ul class="mt-3 ml-14 flex flex-col overflow-hidden rounded-xl border border-neutral-200">${p.sub
+                  .map((s) => `<li class="flex items-center gap-3 border-t border-neutral-100 px-4 py-2.5 first:border-t-0"><span class="text-indigo-400">${ic(s.icon, 18)}</span><div class="min-w-0 flex-1"><div class="text-sm text-neutral-800">${s.name}</div><div class="text-xs text-neutral-500">${s.desc}</div></div><button type="button" data-go="${s.screen}" class="${BTN}">画面を見る</button>${SWITCH(!!plugins[s.id], `plg-${s.id}`)}</li>`)
+                  .join("")}</ul>`
+              : ""
+          }</li>`;
         }).join("")}</ul>
       </div></div></div>
     </div>`;
@@ -1603,6 +1642,15 @@ body.present #demoMenu { display: none; }
     });
     const prevN = Object.keys(P.prev).length;
     const add = (date, html) => byDate[date] && byDate[date].insertAdjacentHTML("beforeend", html);
+    // 治療の一連（コース）：いまどの段階か
+    const ul0 = lis[0]?.parentElement;
+    if (ul0 && !ROOT.querySelector("[data-course]")) {
+      const tt = totals();
+      ul0.insertAdjacentHTML(
+        "beforebegin",
+        `<div data-plugin-ui data-course class="mb-4 rounded-xl border border-indigo-200 bg-white px-4 py-3"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-xs font-bold text-neutral-500">治療の一連</span><span class="text-sm font-bold text-neutral-800">歯周治療</span>${stageStepper("SPT")}<span class="text-xs text-neutral-500">一回りの残り <b class="text-amber-700">${tt.rest}部位</b>${tt.next ? `（次は ${tt.next.name}）` : ""}</span><button type="button" data-go="visit" class="ml-auto inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}今日の来院を始める</button></div><div class="mt-1 text-xs text-neutral-400">ほかのプラグインを入れると、エンド（患歯ごと）・矯正などのコースもここに並びます</div></div>`
+      );
+    }
     if (plugins.perio) {
       add("11/21", visitBlock({ icon: "progress-check", name: "歯周治療の進み具合", chip: "SPT 1回目（2回で一回り）", body: `<div class="flex flex-wrap items-center gap-1">${blockChips(["ur", "ua", "la", "lr"])}<span class="ml-2 text-xs text-neutral-500">要処置 ${prevN}部位に SRP</span></div>`, open: ["perio", "処置記録を開く"] }));
       add("08/30", visitBlock({ icon: "progress-check", name: "歯周治療の進み具合", chip: "再評価 → SPT へ", chipCls: "bg-violet-50 text-violet-700", body: `残ったポケットに SRP（${reactions().length}部位）。11/21 の検査での反応は「処置記録を開く」の右下に出ます。`, open: ["perio", "処置記録を開く"] }));
@@ -1669,7 +1717,7 @@ body.present #demoMenu { display: none; }
     if (e.target.id === "guideGoal") G.goal = e.target.value;
   });
   K.ui = { ic, txt, BTN, BTN_PRIMARY, BTN_OUTLINE, TOGGLE, SEG, SWITCH, MODAL_WRAP, clinicHeader, ownerHeader, stageStepper, visitBlock, blockChips };
-  K.hyg = { EX, EX_DATE, INFO, BLOCKS6, TREAT, tr, totals, blockStat, blocks, reactions, siteName, toothName, sitesOf, need, key, pd, bop, missing, pcrOf, riskStats, riskRules, UPPER, LOWER, toothNo, act };
+  K.hyg = { detailText,EX, EX_DATE, INFO, BLOCKS6, TREAT, tr, totals, blockStat, blocks, reactions, siteName, toothName, sitesOf, need, key, pd, bop, missing, pcrOf, riskStats, riskRules, UPPER, LOWER, toothNo, act };
 
   /* ───────── 画面の登録 ───────── */
   const SCREENS = { perio: perioScreen, guide: guideScreen, risk: riskScreen, plugins: pluginsScreen };
@@ -1745,6 +1793,22 @@ body.present #demoMenu { display: none; }
         K.go(newKind);
         return true;
       }
+      // 処置の詳細
+      const pchip = t.closest("[data-pchip]");
+      if (pchip) {
+        const on = pchip.getAttribute("aria-pressed") !== "true";
+        pchip.setAttribute("aria-pressed", on);
+        pchip.className = TOGGLE(on);
+        return true;
+      }
+      if (btn?.dataset.act === "perio-detail-save") {
+        P.detail.anes = MODAL.querySelector('[data-seg="anes"] [aria-pressed="true"]')?.dataset.v || "なし";
+        $$("[data-pchip]", MODAL).forEach((b) => (P.detail[b.dataset.pchip][txt(b)] = b.getAttribute("aria-pressed") === "true"));
+        K.closeModal();
+        ROOT.innerHTML = perioScreen();
+        K.toast(`処置の詳細を記録しました（${detailText()}）`);
+        return true;
+      }
       // プラグインのモーダルの中
       if (btn?.dataset.act === "perio-setting-save") {
         const seg = (n) => MODAL.querySelector(`[data-seg="${n}"] [aria-pressed="true"]`)?.dataset.v;
@@ -1784,8 +1848,14 @@ body.present #demoMenu { display: none; }
       const name = sw.dataset.sw;
       if (name.startsWith("plg-")) {
         const id = name.slice(4);
-        plugins[id] = !plugins[id];
-        K.toast(`${PLG_LIST.find((p) => p.id === id).name}を${plugins[id] ? "入れました" : "外しました（データは残ります）"}`);
+        if (id === "hygiene") {
+          const on = !HYG_SUB.some((s) => plugins[s.id]);
+          HYG_SUB.forEach((s) => (plugins[s.id] = on));
+          K.toast(`衛生士サブカルテを${on ? "入れました" : "外しました（データは残ります）"}`);
+        } else {
+          plugins[id] = !plugins[id];
+          K.toast(`${HYG_SUB.find((p) => p.id === id).name}を${plugins[id] ? "入れました" : "外しました（データは残ります）"}`);
+        }
       } else if (name === "smoke") R.smoke = !R.smoke;
       else if (name === "dm") R.dm = !R.dm;
       ROOT.innerHTML = SCREENS[scr]();
@@ -1842,6 +1912,7 @@ body.present #demoMenu { display: none; }
       }
       if (actName === "voice") return perioVoice(), true;
       if (actName === "perio-setting") return perioSettingModal(), true;
+      if (actName === "perio-detail") return perioDetailModal(), true;
       if (actName === "handout") return handoutModal(), true;
       if (actName === "open-exam") {
         K.state.quad.exam = "ur";
@@ -1923,6 +1994,7 @@ body.present #demoMenu { display: none; }
       K.guide.note = "";
       K.guide.goal = "";
       K.inbox = K.inbox.filter((m) => m.seed);
+      K.media?.reset?.();
     },
   });
 
@@ -1985,6 +2057,15 @@ body.present #demoMenu { display: none; }
     const tt = hit ? T[hit[0]] : "10:00";
     return Number(tt.slice(3)) + (tt.startsWith("10") ? 0 : 60);
   };
+
+  // 説明の記録を書類に引用する（画像の縮小＋要約）
+  function explainCell(withTime) {
+    const ex = K.media ? K.media.explained : [];
+    if (!ex.length) return `<span class="text-neutral-400">なし</span>`;
+    return `<div class="flex flex-col gap-2">${ex
+      .map((e) => `<div class="flex items-start gap-2"><div class="flex w-24 shrink-0 gap-0.5">${e.ids.map((id) => `<div class="flex-1">${K.media.thumb(K.media.byId(id), "rounded")}</div>`).join("")}</div><div class="text-sm">${withTime ? `<span class="mr-1 text-xs tabular-nums text-neutral-500">${e.at}</span>` : ""}${e.sum}</div></div>`)
+      .join("")}</div>`;
+  }
 
   // 書類ごとの「足りない項目」
   function missingOf(doc) {
@@ -2061,8 +2142,13 @@ body.present #demoMenu { display: none; }
           )
         : rowWrap("todo", "指導", "", `<span class="text-neutral-500">前回の目標「朝の磨き残しを減らす」。話した内容は録音から指導の記録と書類に入ります。時間も自動で残ります。</span>`, `<button type="button" data-go="guide" class="${BTN_PRIMARY}">${ic("brush", 16)}指導の記録を開く</button>`)
     );
-    // 説明（段階 C で入る）
-    rows.push(rowWrap("later", "説明（写真・動画・X線）", "", `<span class="text-neutral-400">メディア庫（picmoR の動画・静止画、X線、口腔内写真）を使った説明は、次の段階でここに入ります。見せた画像と話した内容が結びついて、書類と患者用レポートに入ります。</span>`, `<span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-500">次の段階</span>`));
+    // 説明（メディア庫・説明の記録）
+    const ex = K.media ? K.media.explained : [];
+    rows.push(
+      ex.length
+        ? rowWrap("done", "説明（写真・動画・X線）", K.media.span(), `<div class="flex flex-wrap gap-2">${ex.slice(0, 4).map((e) => `<div class="w-20">${K.media.thumb(K.media.byId(e.ids[e.ids.length - 1]))}</div>`).join("")}</div><div class="mt-1 text-xs text-neutral-500">説明の記録 ${ex.length}件（見せた画像＋その間の会話）→ 書類と患者用レポートに入ります</div>`, `<button type="button" data-go="explain" class="${BTN}">${ic("photo", 16)}説明を続ける</button>`)
+        : rowWrap("todo", "説明（写真・動画・X線）", "", `<span class="text-neutral-500">今日のマイクロ動画（左下の SRP）が picmoR から届いています。見せた画像と話した内容が結びつき、書類と患者用レポートに入ります。</span>`, `<button type="button" data-go="media" class="${BTN}">${ic("photo", 16)}メディア庫</button><button type="button" data-act="explain-now" class="${BTN_PRIMARY}">${ic("player-play", 16)}説明を始める</button>`)
+    );
     // 次回の段取り
     const rb = restBlocks();
     const iv = nextInterval();
@@ -2097,6 +2183,7 @@ body.present #demoMenu { display: none; }
     ev.push([T.exam, "検査（11/21 を使用）", true]);
     if (treatN()) ev.push([T.treat, `処置 ${treatN()}部位`, true]);
     if (guideDone()) ev.push([`${T.guideS}〜${T.guideE}`, "指導（16分）", true]);
+    if (K.media?.explained.length) ev.push([K.media.span(), `説明（画像 ${K.media.explained.length}件）`, true]);
     if (V.nextInterval || V.handover) ev.push([T.next, "次回の段取り・申し送り", true]);
     V.consults.forEach(() => ev.push([T.next, "ドクターに相談", true]));
     if (V.confirmed.record && V.confirmed.guide) ev.push([T.end, "書類を確定", true]);
@@ -2119,7 +2206,7 @@ body.present #demoMenu { display: none; }
       <ul class="mt-2 flex flex-col">
         ${row("record", "歯科衛生士の業務記録")}
         ${row("guide", "実地指導の文書（患者さんへ）")}
-        <li class="flex items-center gap-2 border-t border-neutral-100 py-2"><span class="min-w-0 flex-1 truncate text-sm text-neutral-400">患者用レポート（自宅で見る）</span><span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-500">次の段階</span></li>
+        <li class="flex items-center gap-2 border-t border-neutral-100 py-2"><button type="button" data-go="report" class="min-w-0 flex-1 truncate text-left text-sm text-neutral-800 hover:text-indigo-600">患者用レポート（自宅で見る）</button>${K.media?.report.published ? `<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">公開済み</span>` : `<span class="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600">下書き</span>`}</li>
         <li class="flex items-center gap-2 border-t border-neutral-100 py-2"><button type="button" data-doc="consult" class="min-w-0 flex-1 truncate text-left text-sm text-neutral-800 hover:text-indigo-600">ドクターへの連絡</button><span class="rounded-full ${V.consults.length ? "bg-rose-50 text-rose-600" : "bg-neutral-100 text-neutral-500"} px-2 py-0.5 text-xs font-bold">${V.consults.length}件</span></li>
       </ul>
       <button type="button" data-go="docs" class="${BTN_OUTLINE} mt-3 w-full">${ic("file-text", 16)}書類を確認する</button>
@@ -2183,8 +2270,9 @@ body.present #demoMenu { display: none; }
         ${field("指示した歯科医師", "院長", "医院の設定")}
         ${V.health ? field("体調・服薬", V.health === "same" ? "変わりなし（糖尿病：HbA1c 7.2・10月 内科）" : `変化あり　${V.healthNote}`, "確認＋録音") : field("体調・服薬", "", "", { miss: true, missBody: `<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-amber-800">確認がまだです</span><span class="text-xs text-neutral-600">録音：「変わりないです。10月に内科で HbA1c が 7.2」</span><button type="button" data-act="health-same" class="${BTN}">「変わりなし」で入れる</button></div>` })}
         ${field("検査", `11/21 のプロービング検査を使用（4mm以上 ${s.deep4}部位・出血 ${s.bopPct}%・PCR ${H.pcrOf(2)}%）`, "検査")}
-        ${treatN() ? field("処置", `SPT 2回目　${treatText()}<div class="mt-1 text-xs text-neutral-500">${g.map((x) => x.sites.slice(0, 4).map((st) => H.siteName(st[0], st[1])).join("・") + (x.sites.length > 4 ? ` ほか${x.sites.length - 4}部位` : "")).join(" ／ ")}</div>`, "処置の記録") : field("処置", "", "", { miss: true, missBody: `<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-amber-800">処置の記録がありません</span><button type="button" data-go="perio" class="${BTN}">処置の記録を開く</button></div>` })}
+        ${treatN() ? field("処置", `SPT 2回目　${treatText()}<div class="mt-1 text-xs text-neutral-700">${H.detailText()}</div><div class="mt-1 text-xs text-neutral-500">${g.map((x) => x.sites.slice(0, 4).map((st) => H.siteName(st[0], st[1])).join("・") + (x.sites.length > 4 ? ` ほか${x.sites.length - 4}部位` : "")).join(" ／ ")}</div>`, "処置の記録") : field("処置", "", "", { miss: true, missBody: `<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-amber-800">処置の記録がありません</span><button type="button" data-go="perio" class="${BTN}">処置の記録を開く</button></div>` })}
         ${field("指導", `${T.guideS}〜${T.guideE}（16分）　${guideNote()}`, guideDone() && K.guide.note ? "指導の記録" : "録音から")}
+        ${field("説明", explainCell(true), K.media?.explained.length ? "説明の記録" : "")}
         ${field("患者さんの反応", reactTrue().join("、") || "—", "指導の記録")}
         ${field("次回", `${rb.length ? `SPT 3回目（${rb.map((b) => b.name).join("・")}）` : "再評価"}・間隔の目安 ${nextInterval()}`, V.nextInterval ? "次回の段取り" : "基準＋録音")}
         ${field("ドクターへの相談", V.consults.length ? V.consults.map((c) => `${c.sites.map((x) => H.siteName(x.p, x.pt)).join("、")}：${c.msg}`).join("<br>") : "なし", V.consults.length ? "院内の連絡" : "")}
@@ -2199,6 +2287,7 @@ body.present #demoMenu { display: none; }
       <table class="mt-4 w-full border-collapse border border-neutral-200">
         ${field("今日のお口の状態", `磨き残し ${pNow}%（前回 ${pPrev}%）。磨き残しの多い所：下の前歯の内側・右下の奥歯の内側`, "検査")}
         ${field("今日お伝えしたこと", (K.guide.note ? [K.guide.note] : GUIDE_SUMMARY).map((x) => `・${x}`).join("<br>"), K.guide.note ? "指導の記録" : "録音から")}
+        ${K.media?.explained.length ? field("今日見ていただいた画像", explainCell(false), "説明の記録") : ""}
         ${field("使っている道具", toolsTrue().join("、"), "指導の記録")}
         ${
           K.guide.goal
@@ -2223,12 +2312,13 @@ body.present #demoMenu { display: none; }
   }
 
   function transcriptPanel(doc) {
-    const use = { record: ["health", "treat", "guide", "next"], guide: ["guide", "goal"], consult: [] }[doc] || [];
+    const use = { record: ["health", "treat", "guide", "next", "explain"], guide: ["guide", "goal", "explain"], consult: [] }[doc] || [];
+    const lines = [...TRANSCRIPT, ...(K.media ? K.media.transcriptLines() : [])].sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0));
     return `<div class="flex h-full min-h-0 flex-col rounded-2xl border border-neutral-200 bg-white">
       <div class="border-b border-neutral-100 px-3 py-2"><div class="text-sm font-bold text-neutral-800">録音の文字起こし（抜粋）</div><div class="text-xs text-neutral-500">10:00〜10:30　色の付いた所が、この書類に使われています</div></div>
-      <ul class="min-h-0 flex-1 overflow-y-auto px-3 py-2">${TRANSCRIPT.map((l) => {
+      <ul class="min-h-0 flex-1 overflow-y-auto px-3 py-2">${lines.map((l) => {
         const on = use.includes(l.tag);
-        return `<li class="mb-1.5 rounded-lg px-2 py-1 text-sm ${on ? (l.tag === "goal" ? "bg-amber-50" : "bg-indigo-50") : ""}"><div class="flex items-center gap-2 text-[11px] text-neutral-500"><span class="tabular-nums">${l.t}</span><span class="${l.who === "衛生士" ? "text-indigo-600" : "text-neutral-600"}">${l.who}</span></div><div class="${on ? "text-neutral-800" : "text-neutral-500"}">${l.text}</div></li>`;
+        return `<li class="mb-1.5 rounded-lg px-2 py-1 text-sm ${on ? (l.tag === "goal" ? "bg-amber-50" : l.tag === "explain" ? "bg-emerald-50" : "bg-indigo-50") : ""}"><div class="flex items-center gap-2 text-[11px] text-neutral-500"><span class="tabular-nums">${l.t}</span><span class="${l.who === "衛生士" ? "text-indigo-600" : "text-neutral-600"}">${l.who}</span></div><div class="${on ? "text-neutral-800" : "text-neutral-500"}">${l.text}</div></li>`;
       }).join("")}</ul>
       <p class="border-t border-neutral-100 px-3 py-2 text-xs text-neutral-500">AI の下書きは、担当が確認してから確定します。</p>
     </div>`;
@@ -2249,7 +2339,7 @@ body.present #demoMenu { display: none; }
           ${navItem("record", "歯科衛生士の業務記録", st("record"))}
           ${navItem("guide", "実地指導の文書（患者さんへ）", st("guide"))}
           ${navItem("consult", "ドクターへの連絡", `<span class="rounded-full ${V.consults.length ? "bg-rose-50 text-rose-600" : "bg-neutral-100 text-neutral-500"} px-1.5 text-[11px] font-bold">${V.consults.length}件</span>`)}
-          <div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-neutral-400"><span class="min-w-0 flex-1">患者用レポート</span><span class="rounded-full bg-neutral-100 px-1.5 text-[11px] font-bold text-neutral-500">次の段階</span></div>
+          <button type="button" data-go="report" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-neutral-700 hover:bg-violet-50"><span class="min-w-0 flex-1">患者用レポート</span>${K.media?.report.published ? `<span class="rounded-full bg-emerald-50 px-1.5 text-[11px] font-bold text-emerald-700">公開済み</span>` : `<span class="rounded-full bg-indigo-50 px-1.5 text-[11px] font-bold text-indigo-600">下書き</span>`}</button>
           <p class="mt-auto px-3 pb-1 text-xs text-neutral-500">書類のテンプレートは衛生士サブカルテが持ち、組み立てはベースのエンジンが行います。</p>
         </div>
         <div class="flex min-h-0 flex-col rounded-2xl border border-neutral-200 bg-white">
@@ -2370,6 +2460,7 @@ body.present #demoMenu { display: none; }
     li.insertAdjacentHTML(
       "beforeend",
       `<div data-visit-sum>${visitBlock({ icon: "brush", name: "指導の記録", chip: `${T.guideS}〜${T.guideE}（16分）`, chipCls: "bg-emerald-50 text-emerald-700", body: `${guideNote()}　<b>目標：</b>${K.guide.goal || "—"}`, open: ["guide", "指導記録を開く"] })}
+       ${K.media?.explained.length ? visitBlock({ icon: "photo", name: "説明の記録", chip: `画像 ${K.media.explained.length}件`, chipCls: "bg-violet-50 text-violet-700", body: `<div class="flex flex-wrap gap-2">${K.media.explained.map((e) => `<div class="w-24">${K.media.thumb(K.media.byId(e.ids[e.ids.length - 1]))}<div class="mt-0.5 text-[11px] leading-snug text-neutral-600">${e.sum}</div></div>`).join("")}</div>`, open: ["report", "患者用レポート"] }) : ""}
        ${visitBlock({ icon: "file-text", name: "書類", chip: "確定 2件", chipCls: "bg-emerald-50 text-emerald-700", body: "歯科衛生士の業務記録・歯科衛生実地指導の文書（患者さんにお渡し済み）", open: ["docs", "書類を開く"] })}
        ${V.handover || V.consults.length ? visitBlock({ icon: "note", name: "申し送り", chip: "次回に表示", chipCls: "bg-amber-50 text-amber-700", body: `${V.handover || ""}${V.consults.length ? `<div class="mt-1 text-xs text-rose-600">ドクターに相談：${V.consults.map((c) => c.sites.map((x) => H.siteName(x.p, x.pt)).join("、")).join(" ／ ")}</div>` : ""}` }) : ""}</div>`
     );
@@ -2470,6 +2561,11 @@ body.present #demoMenu { display: none; }
         return true;
       }
       if (a === "consult") return consultModal(), true;
+      if (a === "explain-now") {
+        K.go("explain");
+        K.media.show(["f0601", "f1121"], "compare");
+        return true;
+      }
       const docBtn = t.closest("[data-doc]");
       if (docBtn) {
         V.docSel = docBtn.dataset.doc;
@@ -2544,6 +2640,506 @@ body.present #demoMenu { display: none; }
         return true;
       }
       if (a === "open-patient") return K.go("patient"), true;
+    }
+    return false;
+  });
+})();
+
+</script>
+<script>
+/* 完成形の企画デモ（段階 C・D）: メディア庫・患者説明（説明の記録）・患者用レポート
+ *
+ * 方針: 03_KOEMO/_資料/企画/KOEMO全体構成と衛生士機能のブラッシュアップ_20261129.md（§3-3〜§3-5・§8）
+ *   - メディア庫は picmoR ビューワーを KOEMO に組み込んだもの。並び（一覧 → 詳細・比較・5枚法）と操作は picmoR、見た目は KOEMO
+ *   - 説明中に「いつ・どの画像を出していたか」を記録し、その間の会話（文字起こし）を画像に結びつける → 書類と患者用レポートに引用
+ *   - 患者用レポートは医院が確認してから公開し、QR で渡す（自宅で見られる）
+ * 画像はすべてイラスト（実在の患者さんの画像は使わない）。会話は作り物。
+ */
+(() => {
+  "use strict";
+  const K = window.KOEMO;
+  const { ic, txt, BTN, BTN_PRIMARY, BTN_OUTLINE, TOGGLE, SWITCH, MODAL_WRAP, clinicHeader } = K.ui;
+  const H = K.hyg;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ROOT = $("#root");
+  const MODAL = $("#modalRoot");
+
+  /* ───────── イラスト（SVG） ───────── */
+  const mix = (a, b, t) => {
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [x, y] = [p(a), p(b)];
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  };
+  const gum = (lv) => mix("#f0a3a6", "#d2434f", lv);
+  // 口腔内写真（正面）。lv=0 引き締まった歯ぐき 〜 1 腫れて赤い
+  function oralFront(lv) {
+    const g = gum(lv), sw = 6 + lv * 10;
+    const up = [[78, 34], [112, 30], [142, 36], [178, 44], [222, 44], [258, 36], [288, 30], [322, 34]];
+    const lo = [[96, 30], [126, 28], [152, 30], [182, 34], [218, 34], [248, 30], [274, 28], [304, 30]];
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#3a1d1f"/>
+      <ellipse cx="200" cy="150" rx="190" ry="128" fill="#c9787b"/><ellipse cx="200" cy="150" rx="172" ry="112" fill="#5a2427"/>
+      <path d="M40 ${92 - sw} Q200 ${40 - sw} 360 ${92 - sw} L360 138 Q200 108 40 138Z" fill="${g}"/>
+      <path d="M48 ${210 + sw} Q200 ${262 + sw} 352 ${210 + sw} L352 172 Q200 196 48 172Z" fill="${g}"/>
+      ${up.map(([x, w]) => `<rect x="${x - w / 2}" y="${84 + Math.abs(200 - x) * 0.12}" width="${w - 3}" height="${64 - Math.abs(200 - x) * 0.1}" rx="9" fill="#f6f1e6" stroke="#d8cfbd"/>`).join("")}
+      ${lo.map(([x, w]) => `<rect x="${x - w / 2}" y="${156}" width="${w - 3}" height="${50 - Math.abs(200 - x) * 0.08}" rx="8" fill="#f2ecdf" stroke="#d8cfbd"/>`).join("")}
+      ${lv > 0.5 ? `<path d="M120 ${150} q8 6 16 0 M264 150 q8 6 16 0" stroke="#b33" stroke-width="3" fill="none"/>` : ""}
+    </svg>`;
+  }
+  function oralSide(lv, flip) {
+    const g = gum(lv);
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><g ${flip ? 'transform="translate(400 0) scale(-1 1)"' : ""}><rect width="400" height="300" fill="#3a1d1f"/>
+      <path d="M0 40 Q220 10 400 60 L400 250 Q220 290 0 260Z" fill="#c9787b"/><path d="M20 60 Q220 30 390 80 L390 230 Q220 270 20 240Z" fill="#5a2427"/>
+      <path d="M30 70 Q210 44 380 92 L380 140 Q210 104 30 128Z" fill="${g}"/><path d="M30 230 Q210 256 380 210 L380 170 Q210 196 30 180Z" fill="${g}"/>
+      ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${44 + i * 56}" y="${104 - i * 3}" width="${48 + i * 2}" height="${52 + i * 2}" rx="10" fill="#f6f1e6" stroke="#d8cfbd"/><rect x="${44 + i * 56}" y="${160 + i}" width="${48 + i * 2}" height="${44 + i}" rx="9" fill="#f2ecdf" stroke="#d8cfbd"/>`).join("")}
+    </g></svg>`;
+  }
+  function oralOcc(lv, upper) {
+    const g = gum(lv);
+    const pts = [...Array(14)].map((_, i) => {
+      const a = Math.PI * (0.06 + (0.88 * i) / 13);
+      return [200 - Math.cos(a) * 130, (upper ? 70 : 230) + (upper ? 1 : -1) * Math.sin(a) * 150];
+    });
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#3a1d1f"/>
+      <ellipse cx="200" cy="${upper ? 120 : 180}" rx="175" ry="150" fill="${g}"/><ellipse cx="200" cy="${upper ? 150 : 150}" rx="95" ry="70" fill="${upper ? "#d9868b" : "#c46a70"}"/>
+      ${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i < 3 || i > 10 ? 21 : 15}" fill="#f6f1e6" stroke="#d8cfbd"/>`).join("")}
+    </svg>`;
+  }
+  function pano() {
+    const tooth = (x, up) => `<path d="M${x} ${up ? 132 : 168} l26 0 l-4 ${up ? -58 : 58} l-18 0Z" fill="#bdbdbd" opacity=".85"/><rect x="${x - 2}" y="${up ? 130 : 146}" width="30" height="24" rx="6" fill="#eee"/>`;
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0d0d0d"/>
+      <path d="M20 90 Q200 10 380 90 L380 230 Q200 300 20 230Z" fill="#3a3a3a"/><path d="M50 120 Q200 70 350 120 L350 190 Q200 240 50 190Z" fill="#4c4c4c"/>
+      ${[...Array(12)].map((_, i) => tooth(48 + i * 26, true) + tooth(48 + i * 26, false)).join("")}
+      <text x="12" y="290" fill="#777" font-size="12" font-family="sans-serif">R</text></svg>`;
+  }
+  function dental(bone) {
+    const top = 210 - bone * 120;
+    const t = (x) => `<path d="M${x} 120 l58 0 l-8 140 l-12 0 l-8 -60 l-6 60 l-14 0Z" fill="#d6d6d6"/><rect x="${x - 6}" y="44" width="70" height="80" rx="16" fill="#f0f0f0"/><rect x="${x + 14}" y="58" width="30" height="34" rx="6" fill="#ffffff"/>`;
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#141414"/>
+      <rect x="0" y="${top}" width="400" height="${300 - top}" fill="#5b5b5b"/><path d="M0 ${top} Q100 ${top - 14} 200 ${top} T400 ${top}" fill="none" stroke="#7a7a7a" stroke-width="6"/>
+      ${t(70)}${t(170)}${t(270)}<text x="12" y="290" fill="#888" font-size="12" font-family="sans-serif">46</text></svg>`;
+  }
+  // マイクロスコープ（picmoR）の画面。calc=歯石あり
+  function micro(calc, id) {
+    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="vg${id}" cx="50%" cy="50%" r="50%"><stop offset="70%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".95"/></radialGradient><clipPath id="cp${id}"><circle cx="200" cy="150" r="148"/></clipPath></defs>
+      <rect width="400" height="300" fill="#000"/><g clip-path="url(#cp${id})"><rect width="400" height="300" fill="#7b2f36"/>
+      <path d="M40 300 L60 120 Q200 60 340 120 L360 300Z" fill="#efe6d2"/><path d="M90 180 Q200 150 310 180" fill="none" stroke="#e2d6bb" stroke-width="3"/>
+      <path d="M0 230 Q200 200 400 236 L400 300 L0 300Z" fill="#e48a8f"/>
+      ${calc ? `<path d="M120 214 q20 -16 40 -4 q16 -12 34 0 q22 -10 40 4 q14 -6 24 8 l-8 10 q-70 -6 -134 0Z" fill="#b08a3c"/><circle cx="168" cy="208" r="7" fill="#9b7430"/><circle cx="232" cy="210" r="6" fill="#9b7430"/>` : `<path d="M120 216 q80 -12 160 0" stroke="#f3ead7" stroke-width="6" fill="none"/>`}
+      <path d="M330 20 L250 200" stroke="#3b3b3b" stroke-width="12" stroke-linecap="round"/><path d="M250 200 q-8 18 -24 16" stroke="#555" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g><rect width="400" height="300" fill="url(#vg${id})"/></svg>`;
+  }
+
+  /* ───────── メディア（山田 一郎 様・架空） ───────── */
+  const MEDIA = [
+    { id: "f0601", kind: "oral5", label: "口腔内写真 5枚法", date: "06/01", time: "10:12", lv: 0.9, site: "全顎", tags: ["口腔内写真（初診）", "歯周病"] },
+    { id: "f1121", kind: "oral5", label: "口腔内写真 5枚法", date: "11/21", time: "10:20", lv: 0.15, site: "全顎", tags: ["口腔内写真（リコール）"] },
+    { id: "pano0601", kind: "pano", label: "パノラマ X線", date: "06/01", time: "10:05", site: "全顎", tags: ["X線"] },
+    { id: "d46a", kind: "dental", label: "デンタル X線 右下6", date: "06/01", time: "10:07", bone: 0.62, site: "右下6", tags: ["X線"] },
+    { id: "d46b", kind: "dental", label: "デンタル X線 右下6", date: "11/21", time: "10:24", bone: 0.62, site: "右下6", tags: ["X線", "比較・経過"] },
+    { id: "v0830", kind: "video", label: "マイクロ動画 SRP 右上", date: "08/30", time: "10:31", dur: "2:34", calc: true, site: "右上6", tags: ["SRP"], chapters: [["0:48", "歯石"], ["1:52", "SRP 後"]] },
+    { id: "v1128", kind: "video", label: "マイクロ動画 SRP 左下", date: "11/28", time: "10:11", dur: "1:48", calc: true, site: "左下6", tags: [], today: true, chapters: [["0:32", "歯石"], ["1:05", "根面"]] },
+    { id: "s1128a", kind: "micro", label: "マイクロ静止画 左下6", date: "11/28", time: "10:11", calc: true, site: "", tags: [], today: true },
+    { id: "s1128b", kind: "micro", label: "マイクロ静止画 左下6", date: "11/28", time: "10:14", calc: false, site: "", tags: [], today: true },
+  ];
+  const KIND = { oral5: "口腔内写真", pano: "X線", dental: "X線", video: "動画", micro: "静止画" };
+  const byId = (id) => MEDIA.find((m) => m.id === id);
+  function svgOf(m, view = "front") {
+    if (m.kind === "oral5") return view === "front" ? oralFront(m.lv) : view === "right" ? oralSide(m.lv, false) : view === "left" ? oralSide(m.lv, true) : oralOcc(m.lv, view === "upper");
+    if (m.kind === "pano") return pano();
+    if (m.kind === "dental") return dental(m.bone);
+    return micro(m.calc, m.id);
+  }
+  const thumb = (m, cls = "") =>
+    `<div class="relative overflow-hidden rounded-lg bg-black ${cls}" style="aspect-ratio:4/3">${svgOf(m)}${m.kind === "video" ? `<span class="absolute inset-0 flex items-center justify-center"><span class="flex size-9 items-center justify-center rounded-full bg-black/50 text-white">${ic("player-play", 18)}</span></span><span class="absolute right-1 bottom-1 rounded bg-black/60 px-1 text-[10px] text-white">${m.dur}</span>` : ""}</div>`;
+
+  // 説明で話したこと（作り物）。表示した画像・比較・動画のチャプターに結びつく
+  const SPEECH = {
+    "cmp:f0601:f1121": { lines: [["衛生士", "こちらが6月と先週の写真です。歯ぐきの腫れが引いて、引き締まってきました。"]], sum: "初診（06/01）と比べて、歯ぐきの腫れが引いて引き締まってきた", tags: ["比較・経過"], site: "" },
+    "cmp:d46a:d46b": { lines: [["衛生士", "レントゲンで見ると、骨の高さは6月から変わっていません。"]], sum: "右下6の骨の高さは、6月から変わっていない", tags: ["比較・経過"], site: "右下6" },
+    d46b: { lines: [["衛生士", "レントゲンで見ると、骨の高さは6月から変わっていません。"]], sum: "右下6の骨の高さは、6月から変わっていない", tags: ["比較・経過"], site: "右下6" },
+    "v1128@0:32": { lines: [["衛生士", "これが今日、左下の歯ぐきの中から取れた歯石です。"], ["患者", "こんなに付いてたんですね。"]], sum: "今日の SRP で、左下6の歯ぐきの中から取れた歯石（動画 0:32）", tags: ["SRP", "術中"], site: "左下6" },
+    v1128: { lines: [["衛生士", "これが今日、左下の歯ぐきの中から取れた歯石です。"], ["患者", "こんなに付いてたんですね。"]], sum: "今日の SRP で、左下6の歯ぐきの中から取れた歯石", tags: ["SRP", "術中"], site: "左下6" },
+    s1128a: { lines: [["衛生士", "歯ぐきの際に、茶色い歯石が付いていました。"]], sum: "左下6の歯ぐきの際に歯石が付いていた（処置前）", tags: ["術前"], site: "左下6" },
+    s1128b: { lines: [["衛生士", "取ったあとは、根の表面がつるつるになっています。"]], sum: "SRP のあと、根の表面が滑らかになった", tags: ["術後"], site: "左下6" },
+    f1121: { lines: [["衛生士", "先週の写真です。歯ぐきの色がきれいになってきました。"]], sum: "歯ぐきの色がきれいになってきた（11/21）", tags: [], site: "" },
+  };
+  const TIMES = ["10:22", "10:23", "10:24", "10:25", "10:26", "10:26", "10:27"];
+
+  /* ───────── 状態 ───────── */
+  const M = (K.media = {
+    MEDIA,
+    byId,
+    thumb,
+    svgOf,
+    explained: [], // { key, ids:[], at, sum, lines, tags, site, chapter, accepted:{} }
+    sel: [], // メディア庫で選んだもの（順番つき）
+    filter: "all",
+    view: { mode: "single", ids: ["f1121"], five: false, chapter: null, playing: false, prog: 0 },
+    mirror: true,
+    report: { published: false, blocks: { better: true, treated: true, images: true, goal: true, next: true } },
+    reset() {
+      M.explained = [];
+      M.sel = [];
+      M.view = { mode: "single", ids: ["f1121"], five: false, chapter: null, playing: false, prog: 0 };
+      M.report.published = false;
+      MEDIA.forEach((m) => m.today && ((m.tags = []), m.id !== "v1128" && (m.site = "")));
+    },
+    // 書類・文字起こしに入れる行（visit.js が使う）
+    transcriptLines() {
+      return M.explained.flatMap((e) => e.lines.map(([who, text]) => ({ t: e.at, who, text, tag: "explain" })));
+    },
+    span() {
+      return M.explained.length ? `${M.explained[0].at}〜${M.explained[M.explained.length - 1].at}` : "";
+    },
+  });
+
+  function recordExplain(key, ids, chapter) {
+    if (M.explained.find((e) => e.key === key)) return;
+    const sp = SPEECH[key] || null;
+    // 同じ画像をもう一度見せただけなら増やさない（比較で見せた画像を1面で開いた、など）。
+    // 動画のチャプターを開いたときは、その動画の記録をチャプターつきに置き換える
+    const same = M.explained.find((e) => ids.length === 1 && e.ids.includes(ids[0]));
+    if (same) {
+      if (chapter && sp && !same.chapter) Object.assign(same, { key, chapter, sum: sp.sum, lines: sp.lines, tags: sp.tags, site: sp.site });
+      return;
+    }
+    const at = TIMES[Math.min(M.explained.length, TIMES.length - 1)];
+    M.explained.push({ key, ids, at, chapter, sum: sp ? sp.sum : "（会話なし。見せただけ）", lines: sp ? sp.lines : [], tags: sp ? sp.tags : [], site: sp ? sp.site : "", accepted: {} });
+  }
+
+  /* ───────── メディア庫（一覧） ───────── */
+  function mediaHeader(chip, right = "") {
+    return clinicHeader({ chip: `<span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-600">${chip}</span>`, right });
+  }
+  function mediaScreen() {
+    const filt = [["all", "すべて"], ["oral5", "口腔内写真"], ["xray", "X線"], ["video", "動画"], ["micro", "静止画"]];
+    const list = MEDIA.filter((m) => M.filter === "all" || m.kind === M.filter || (M.filter === "xray" && (m.kind === "pano" || m.kind === "dental")));
+    const dates = [...new Set(list.map((m) => m.date))].sort().reverse();
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      ${mediaHeader("メディア庫", K.visit?.active ? recBarMini() : "")}
+      <div class="flex flex-wrap items-center gap-2 border-b border-neutral-200 px-4 py-2">
+        <div class="inline-flex rounded-full bg-indigo-100 p-1">${filt.map(([v, l]) => `<button type="button" data-filter="${v}" class="rounded-full px-3 py-1 text-sm ${M.filter === v ? "bg-indigo-400 text-white" : "text-neutral-800"}">${l}</button>`).join("")}</div>
+        <button type="button" class="${BTN}" data-act="tagfilter">${ic("list-check", 16)}部位・タグ</button>
+        <span class="ml-auto text-xs text-neutral-500">picmoR 連携：マイクロ動画・静止画は撮影するとここに届きます（動画は picmoR から再生）</span>
+      </div>
+      <div class="min-h-0 flex-1 overflow-y-auto bg-violet-50 px-4 py-3">${dates
+        .map(
+          (d) => `<div class="mb-4"><div class="mb-2 flex items-center gap-2"><span class="text-sm font-bold text-neutral-800">2026/${d}</span>${d === "11/28" ? `<span class="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600">今日</span>` : ""}</div>
+            <div class="grid grid-cols-5 gap-3">${list
+              .filter((m) => m.date === d)
+              .map((m) => {
+                const n = M.sel.indexOf(m.id);
+                return `<button type="button" data-media="${m.id}" class="group relative flex flex-col gap-1 rounded-xl bg-white p-1.5 text-left ${n >= 0 ? "ring-2 ring-indigo-400" : "border border-neutral-200 hover:ring-2 hover:ring-violet-200"}">
+                  ${thumb(m)}
+                  ${n >= 0 ? `<span class="absolute top-2.5 right-2.5 flex size-6 items-center justify-center rounded-full bg-indigo-500 text-xs font-bold text-white">${n + 1}</span>` : ""}
+                  <span class="absolute top-2.5 left-2.5 rounded bg-black/55 px-1.5 text-[10px] text-white">${KIND[m.kind]}</span>
+                  <span class="truncate px-1 text-xs font-bold text-neutral-800">${m.label}</span>
+                  <span class="flex items-center gap-1 px-1 text-[11px] text-neutral-500"><span class="tabular-nums">${m.date} ${m.time}</span>${m.site ? `<span class="truncate">・${m.site}</span>` : ""}</span>
+                  <span class="flex flex-wrap gap-0.5 px-1 pb-0.5">${m.tags.map((t) => `<span class="rounded bg-violet-50 px-1 text-[10px] text-violet-700">${t}</span>`).join("") || `<span class="text-[10px] text-amber-700">タグなし（説明の会話から候補が出ます）</span>`}</span>
+                </button>`;
+              })
+              .join("")}</div></div>`
+        )
+        .join("")}</div>
+      <footer class="shrink-0 border-t border-neutral-200 bg-white"><div class="flex items-center gap-3 px-4 py-2">
+        <span class="text-sm text-neutral-600">選んだ順に説明で使います</span><span class="text-sm font-bold text-indigo-600">${M.sel.length}件</span>
+        ${M.sel.length ? `<button type="button" data-act="clearsel" class="${BTN}">解除</button>` : ""}
+        <button type="button" data-act="cmp-sel" class="${BTN_OUTLINE} ml-auto ${M.sel.length === 2 ? "" : "opacity-50"}">比較（2件）</button>
+        <button type="button" data-act="start-explain" class="${BTN_PRIMARY}">${ic("player-play", 16)}説明を始める</button>
+      </div></footer>
+    </div>`;
+  }
+  function recBarMini() {
+    return `<div class="flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs"><span class="size-2.5 animate-pulse rounded-full bg-rose-500"></span><span class="font-bold text-rose-600">録音中</span></div>`;
+  }
+
+  /* ───────── 患者説明（表示と説明の記録） ───────── */
+  function viewer() {
+    const v = M.view;
+    const ms = v.ids.map(byId);
+    const label = (m, extra = "") => `<span class="absolute top-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-xs text-white">${m.label}　${m.date}${extra}</span>`;
+    if (v.mode === "compare" && ms.length === 2)
+      return `<div class="grid h-full grid-cols-2 gap-2">${ms.map((m) => `<div class="relative flex items-center justify-center overflow-hidden rounded-xl bg-black"><div class="w-full">${svgOf(m)}</div>${label(m)}</div>`).join("")}</div>`;
+    const m = ms[0];
+    if (m.kind === "oral5" && v.five)
+      return `<div class="grid h-full grid-cols-3 grid-rows-3 gap-1.5">${[["", ""], ["upper", "上顎"], ["", ""], ["right", "右側"], ["front", "正面"], ["left", "左側"], ["", ""], ["lower", "下顎"], ["", ""]]
+        .map(([vw, l]) => (vw ? `<div class="relative overflow-hidden rounded-lg bg-black">${svgOf(m, vw)}<span class="absolute bottom-1 left-1 rounded bg-black/55 px-1 text-[10px] text-white">${l}</span></div>` : `<div></div>`))
+        .join("")}</div>`;
+    if (m.kind === "video") {
+      const prog = v.chapter ? (v.chapter === "0:32" || v.chapter === "0:48" ? 30 : 60) : v.prog;
+      return `<div class="flex h-full flex-col gap-2"><div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-black"><div class="h-full" style="aspect-ratio:4/3">${micro(v.chapter ? m.calc && prog < 50 : m.calc, m.id + "v")}</div>${label(m, v.chapter ? `　${v.chapter}` : "")}<span class="absolute top-2 right-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">picmoR からストリーミング</span></div>
+        <div class="rounded-xl bg-white px-3 py-2"><div class="relative h-2 rounded-full bg-neutral-200"><div class="absolute inset-y-0 left-0 rounded-full bg-indigo-400" style="width:${prog}%"></div>${m.chapters.map(([t], i) => `<button type="button" data-chapter="${t}" class="absolute -top-1.5 size-5 -translate-x-1/2 rounded-full border-2 border-white bg-amber-400" style="left:${i === 0 ? 30 : 60}%" aria-label="チャプター ${t}"></button>`).join("")}</div>
+          <div class="mt-2 flex items-center gap-2 text-xs text-neutral-600"><button type="button" data-act="play" class="${BTN}">${ic(v.playing ? "player-pause" : "player-play", 14)}${v.playing ? "一時停止" : "再生"}</button><span>30秒戻す・10秒送る</span><span class="ml-auto">チャプター（撮影中に撮った静止画）：</span>${m.chapters.map(([t, l]) => `<button type="button" data-chapter="${t}" class="rounded-full px-2 py-0.5 ${v.chapter === t ? "bg-amber-400 font-bold text-white" : "bg-amber-50 text-amber-800"}">${t} ${l}</button>`).join("")}</div></div></div>`;
+    }
+    return `<div class="relative flex h-full items-center justify-center overflow-hidden rounded-xl bg-black"><div class="h-full" style="aspect-ratio:4/3">${svgOf(m)}</div>${label(m)}</div>`;
+  }
+
+  function explainLog() {
+    if (!M.explained.length)
+      return `<div class="flex h-full items-center justify-center text-sm text-neutral-400">画像を見せて話すと、ここに「説明の記録」が積み上がります（画像＋その間の会話の要約）</div>`;
+    return `<div class="flex h-full gap-2 overflow-x-auto">${M.explained
+      .map((e, i) => {
+        const ms = e.ids.map(byId);
+        return `<div class="flex w-72 shrink-0 gap-2 rounded-xl border border-neutral-200 bg-white p-2">
+          <div class="flex w-20 shrink-0 flex-col gap-1">${ms.slice(0, 2).map((m) => thumb(m)).join("")}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1 text-[11px] text-neutral-500"><span class="tabular-nums">${e.at}</span><span class="truncate">${ms.length === 2 ? "比較" : ms[0].label}${e.chapter ? ` ${e.chapter}` : ""}</span></div>
+            <div class="mt-0.5 text-xs leading-snug text-neutral-800">${e.sum}</div>
+            <div class="mt-1 flex flex-wrap gap-1">${e.site ? `<button type="button" data-accept="${i}:site" class="rounded-full px-1.5 text-[10px] ${e.accepted.site ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">${e.accepted.site ? "✓ " : "＋"}部位 ${e.site}</button>` : ""}${e.tags.map((t) => `<button type="button" data-accept="${i}:${t}" class="rounded-full px-1.5 text-[10px] ${e.accepted[t] ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">${e.accepted[t] ? "✓ " : "＋"}${t}</button>`).join("")}</div>
+          </div></div>`;
+      })
+      .join("")}</div>`;
+  }
+
+  function explainScreen() {
+    const v = M.view;
+    const rail = [...M.sel.map(byId), ...MEDIA.filter((m) => !M.sel.includes(m.id))]; // 選んだものを先頭に
+    const cur = byId(v.ids[0]);
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      ${mediaHeader("患者説明", `<label class="flex items-center gap-2 rounded-full border border-neutral-200 bg-white py-1 pr-1 pl-3 text-xs text-neutral-700">患者さん側の画面に映す ${SWITCH(M.mirror, "mirror")}</label>${K.visit?.active ? recBarMini() : ""}`)}
+      <div class="flex flex-wrap items-center gap-2 border-b border-neutral-200 px-4 py-2">
+        <div class="inline-flex rounded-full bg-indigo-100 p-1">${[["single", "1面"], ["compare", "比較"], ["five", "5枚法"]]
+          .map(([k, l]) => {
+            const on = k === "five" ? v.five && v.mode === "single" : k === "single" ? v.mode === "single" && !v.five : v.mode === "compare";
+            return `<button type="button" data-vmode="${k}" class="rounded-full px-3 py-1 text-sm ${on ? "bg-indigo-400 text-white" : "text-neutral-800"}">${l}</button>`;
+          })
+          .join("")}</div>
+        <button type="button" data-act="cmp-first" class="${BTN}">初診と比べる</button>
+        <button type="button" data-act="cmp-xray" class="${BTN}">X線を比べる</button>
+        <span class="ml-auto text-xs text-neutral-500">${cur ? `${cur.label} ${cur.date}` : ""}</span>
+        <button type="button" data-act="end-explain" class="${BTN_PRIMARY}">${ic("check", 16)}説明を終える</button>
+      </div>
+      <div class="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_9rem] gap-3 bg-violet-50 px-4 py-3">
+        <div class="min-h-0">${viewer()}</div>
+        <div class="flex min-h-0 flex-col gap-2 overflow-y-auto">${rail
+          .map((m) => `<button type="button" data-show="${m.id}" class="flex flex-col gap-0.5 rounded-lg p-1 text-left ${v.ids.includes(m.id) ? "bg-indigo-400 text-white" : "border border-neutral-200 bg-white text-neutral-600 hover:bg-violet-100"}">${thumb(m)}<span class="truncate text-[10px]">${m.date} ${KIND[m.kind]}</span></button>`)
+          .join("")}</div>
+      </div>
+      <div class="shrink-0 border-t border-neutral-200 bg-violet-50 px-4 py-2" style="height:9.5rem">
+        <div class="mb-1 flex items-center gap-2"><span class="text-sm font-bold text-neutral-800">説明の記録</span><span class="text-xs text-neutral-500">見せた画像と、その間に話した内容（録音から）。タグの候補はタップで付けます</span><span class="ml-auto text-xs font-bold text-indigo-600">${M.explained.length}件</span></div>
+        <div class="h-28">${explainLog()}</div>
+      </div>
+    </div>`;
+  }
+
+  /* ───────── 患者用レポート ───────── */
+  function qrSvg() {
+    let s = 7, cells = "";
+    for (let y = 0; y < 25; y++)
+      for (let x = 0; x < 25; x++) {
+        s = (s * 9301 + 49297) % 233280;
+        const fin = (x < 7 && y < 7) || (x > 17 && y < 7) || (x < 7 && y > 17);
+        if (fin) continue;
+        if (s / 233280 > 0.52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+      }
+    const f = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+    return `<svg viewBox="-1 -1 27 27" class="size-36" xmlns="http://www.w3.org/2000/svg"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/><g fill="#1f1d3a">${cells}${f(0, 0)}${f(18, 0)}${f(0, 18)}</g></svg>`;
+  }
+  function phoneReport() {
+    const b = M.report.blocks;
+    const s = H.riskStats();
+    const bop0 = (() => {
+      let n = 0, on = 0;
+      Object.entries(H.EX[0].examData).forEach(([p, d]) => {
+        if (H.INFO[p]?.mis || !d.bop6) return;
+        Object.values(d.bop6).forEach((v) => (n++, (on += v ? 1 : 0)));
+      });
+      return n ? Math.round((on / n) * 100) : 0;
+    })();
+    const ex = M.explained;
+    const t = H.totals();
+    const treated = Object.keys(K.perio.today).length;
+    const sec = (title, body) => `<div class="rounded-2xl bg-white p-3"><div class="text-[13px] font-bold text-indigo-600">${title}</div><div class="mt-1 text-[13px] leading-relaxed text-neutral-800">${body}</div></div>`;
+    return `<div class="mx-auto flex h-full w-[19rem] flex-col overflow-hidden rounded-[2rem] border-8 border-neutral-800 bg-violet-50">
+      <div class="shrink-0 bg-indigo-500 px-4 pt-3 pb-3 text-white"><div class="text-[11px] opacity-80">サンプル歯科医院</div><div class="text-base font-bold">山田 一郎 様の記録</div><div class="text-[11px] opacity-90">2026年11月28日　担当 ${K.state.staff}</div></div>
+      <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        ${b.better ? sec("前より良くなったこと", `歯ぐきからの出血は <b>${s.bopPct}%</b>（6月は ${bop0}%）に減りました。磨き残しも ${H.pcrOf(1)}% → <b>${H.pcrOf(2)}%</b> に。`) : ""}
+        ${b.treated ? sec("今日お手入れした所", treated ? `左側の奥歯の歯ぐきの中を、${treated}か所きれいにしました。${t.rest ? `残りは次回に。` : "これで一回りが終わりました。"}` : `<span class="text-neutral-400">（処置の記録がまだありません）</span>`) : ""}
+        ${b.images ? sec("今日見ていただいた画像", ex.length ? ex.map((e) => `<div class="mt-2 first:mt-0"><div class="overflow-hidden rounded-lg">${e.ids.length === 2 ? `<div class="grid grid-cols-2 gap-0.5">${e.ids.map((id) => thumb(byId(id), "rounded-none")).join("")}</div>` : thumb(byId(e.ids[0]), "rounded-none")}</div><div class="mt-1 text-[12px] text-neutral-700">${e.sum}</div></div>`).join("") : `<span class="text-neutral-400">（説明の記録がまだありません）</span>`) : ""}
+        ${b.goal ? sec("次回までの目標", K.guide.goal ? `<b>${K.guide.goal}</b>` : `<span class="text-amber-700">（目標がまだです）</span>`) : ""}
+        ${b.next ? sec("次回の予定", `歯ぐきのお手入れ（${H.blocks().filter((x, i) => t.stats[i].rest > 0).map((x) => x.name).join("・") || "検査と確認"}）　${K.visit?.nextInterval || H.riskRules().find((r) => r.hit).interval}後ごろ`) : ""}
+        <div class="pb-2 text-center text-[10px] text-neutral-400">この記録は医院が確認してから公開しています</div>
+      </div></div>`;
+  }
+  function reportScreen() {
+    const b = M.report.blocks;
+    const row = (k, name, src) => `<li class="flex items-center justify-between gap-2 border-t border-neutral-100 py-2.5 first:border-t-0"><div><div class="text-sm text-neutral-800">${name}</div><div class="text-xs text-neutral-500">${src}</div></div>${SWITCH(b[k], `rb-${k}`)}</li>`;
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      ${mediaHeader("患者用レポート ・ 11/28", K.visit?.active || K.visit?.completed ? `<button type="button" data-go="${K.visit?.active ? "docs" : "patient"}" class="${BTN}">${ic("file-text", 16)}${K.visit?.active ? "書類の確認" : "患者詳細"}</button>` : "")}
+      <div class="grid min-h-0 flex-1 grid-cols-[17rem_minmax(0,1fr)_17rem] gap-4 bg-violet-50 px-4 py-3">
+        <div class="flex min-h-0 flex-col gap-3">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-4"><h2 class="font-bold text-neutral-800">レポートに入れるもの</h2><p class="mt-1 text-xs text-neutral-500">各プラグインが部品を出し、ベースのエンジンが1枚にまとめます</p>
+            <ul class="mt-2">${row("better", "前より良くなったこと", "プロービング検査")}${row("treated", "今日お手入れした所", "衛生士サブカルテ（処置）")}${row("images", "今日見ていただいた画像", "説明の記録（メディア庫）")}${row("goal", "次回までの目標", "衛生士サブカルテ（指導）")}${row("next", "次回の予定", "今日の来院（次回の段取り）")}</ul></div>
+          <p class="px-1 text-xs text-neutral-500">やさしい言葉に言い換えています。「重症」などの判定の言葉は使いません。</p>
+        </div>
+        <div class="min-h-0 py-1">${phoneReport()}</div>
+        <div class="flex flex-col gap-3">
+          <div class="rounded-2xl border ${M.report.published ? "border-emerald-200" : "border-neutral-200"} bg-white p-4">
+            ${
+              M.report.published
+                ? `<div class="flex items-center gap-2 text-sm font-bold text-emerald-600">${ic("circle-check", 18)}公開しました</div><div class="mt-3 flex justify-center">${qrSvg()}</div><p class="mt-2 text-center text-xs text-neutral-600">患者さんのスマホで読み取ると、自宅でも見られます（患者アプリ）</p><div class="mt-3 flex gap-2"><button type="button" data-act="print-report" class="${BTN_OUTLINE} flex-1">${ic("printer", 16)}印刷</button><button type="button" data-act="unpublish" class="${BTN_OUTLINE} flex-1">公開をやめる</button></div>`
+                : `<h2 class="font-bold text-neutral-800">公開</h2><p class="mt-2 text-sm text-neutral-600">医院が内容を確認してから公開します。公開すると QR コードが出ます。</p><button type="button" data-act="publish" class="${BTN_PRIMARY} mt-3 w-full">${ic("check", 16)}確認して公開</button>`
+            }
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-4 text-xs text-neutral-600"><div class="font-bold text-neutral-800">患者アプリでは</div><ul class="mt-2 list-disc pl-4"><li>来院ごとのレポートが日付順に並ぶ</li><li>説明で見た画像と要約を見返せる</li><li>次の目標を家でも確認できる（行動変容）</li></ul></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ───────── 画面の登録 ───────── */
+  const SCREENS = { media: mediaScreen, explain: explainScreen, report: reportScreen };
+  Object.keys(SCREENS).forEach((name) => {
+    const t = document.createElement("template");
+    t.id = `s-${name}`;
+    t.innerHTML = "<div></div>";
+    document.body.appendChild(t);
+    K.onShow(name, () => {
+      if (!K.visit.active && !K.visit.completed) K.visit.start();
+      ROOT.innerHTML = SCREENS[name]();
+    });
+  });
+  const rerender = () => SCREENS[K.screen] && (ROOT.innerHTML = SCREENS[K.screen]());
+
+  function show(ids, mode = "single", opts = {}) {
+    Object.assign(M.view, { mode, ids, five: !!opts.five, chapter: opts.chapter || null });
+    rerender();
+    const key = mode === "compare" ? `cmp:${ids.join(":")}` : opts.chapter ? `${ids[0]}@${opts.chapter}` : ids[0];
+    // 話し終わったころに、会話がその画像に結びつく（デモ）
+    setTimeout(() => {
+      if (K.screen !== "explain") return;
+      if (SPEECH[key] || mode === "compare") {
+        recordExplain(key, ids, opts.chapter);
+        rerender();
+        K.toast("説明の記録に追加しました（画像＋会話）");
+      }
+    }, 900);
+  }
+
+  M.show = show;
+  let playTimer;
+  K.onClick((e) => {
+    const t = e.target;
+    const scr = K.screen;
+    if (MODAL.contains(t)) return false;
+    if (!["media", "explain", "report"].includes(scr)) return false;
+    const btn = t.closest("button");
+    const a = btn?.dataset.act;
+    if (a === "staff") return K.openModal("staff"), true;
+    if (a === "save") return K.toast("入力はその場で保存されています"), true;
+    const sw = t.closest("[data-sw]");
+    if (sw) {
+      const n = sw.dataset.sw;
+      if (n === "mirror") {
+        M.mirror = !M.mirror;
+        K.toast(M.mirror ? "患者さん側の画面に画像だけを映します" : "患者さん側の画面を消しました");
+      } else if (n.startsWith("rb-")) M.report.blocks[n.slice(3)] = !M.report.blocks[n.slice(3)];
+      rerender();
+      return true;
+    }
+
+    if (scr === "media") {
+      const f = t.closest("[data-filter]");
+      if (f) return (M.filter = f.dataset.filter), rerender(), true;
+      const mb = t.closest("[data-media]");
+      if (mb) {
+        const id = mb.dataset.media;
+        const i = M.sel.indexOf(id);
+        i >= 0 ? M.sel.splice(i, 1) : M.sel.push(id);
+        rerender();
+        return true;
+      }
+      if (a === "clearsel") return (M.sel = []), rerender(), true;
+      if (a === "tagfilter") return K.toast("部位（歯式）とタグで絞り込み（picmoR と同じ。デモでは省略）"), true;
+      if (a === "cmp-sel") {
+        if (M.sel.length !== 2) return K.toast("比較する2件を選んでください"), true;
+        K.go("explain");
+        show([...M.sel], "compare");
+        return true;
+      }
+      if (a === "start-explain") {
+        const first = M.sel[0] || "f1121";
+        Object.assign(M.view, { mode: "single", ids: [first], five: false, chapter: null });
+        K.go("explain");
+        show([first]);
+        return true;
+      }
+    }
+
+    if (scr === "explain") {
+      const sh = t.closest("[data-show]");
+      if (sh) {
+        const id = sh.dataset.show;
+        if (M.view.mode === "compare") {
+          const ids = M.view.ids.includes(id) ? M.view.ids : [M.view.ids[M.view.ids.length - 1], id];
+          show(ids.slice(-2), "compare");
+        } else show([id]);
+        return true;
+      }
+      const vm = t.closest("[data-vmode]");
+      if (vm) {
+        const k = vm.dataset.vmode;
+        if (k === "five") {
+          const m = byId(M.view.ids[0]).kind === "oral5" ? M.view.ids[0] : "f1121";
+          show([m], "single", { five: true });
+        } else if (k === "compare") show(M.view.ids.length === 2 ? M.view.ids : ["f0601", "f1121"], "compare");
+        else show([M.view.ids[M.view.ids.length - 1]]);
+        return true;
+      }
+      if (a === "cmp-first") return show(["f0601", "f1121"], "compare"), true;
+      if (a === "cmp-xray") return show(["d46a", "d46b"], "compare"), true;
+      const ch = t.closest("[data-chapter]");
+      if (ch) return show([M.view.ids[0]], "single", { chapter: ch.dataset.chapter }), true;
+      if (a === "play") {
+        M.view.playing = !M.view.playing;
+        clearInterval(playTimer);
+        if (M.view.playing)
+          playTimer = setInterval(() => {
+            if (K.screen !== "explain" || !M.view.playing) return clearInterval(playTimer);
+            M.view.prog = (M.view.prog + 4) % 100;
+            M.view.chapter = null;
+            rerender();
+          }, 250);
+        rerender();
+        return true;
+      }
+      const ac = t.closest("[data-accept]");
+      if (ac) {
+        const [i, k] = ac.dataset.accept.split(/:(.+)/);
+        const ex = M.explained[Number(i)];
+        ex.accepted[k] = !ex.accepted[k];
+        ex.ids.forEach((id) => {
+          const m = byId(id);
+          if (k === "site") m.site = ex.accepted[k] ? ex.site : m.site;
+          else if (ex.accepted[k] && !m.tags.includes(k)) m.tags.push(k);
+        });
+        rerender();
+        if (ex.accepted[k]) K.toast(`画像に「${k === "site" ? "部位 " + ex.site : k}」を付けました（後から探せます）`);
+        return true;
+      }
+      if (a === "end-explain") {
+        clearInterval(playTimer);
+        M.view.playing = false;
+        K.go(K.visit.active ? "visit" : "patient");
+        if (M.explained.length) K.toast(`説明の記録 ${M.explained.length}件を、書類と患者用レポートに入れました`);
+        return true;
+      }
+    }
+
+    if (scr === "report") {
+      if (a === "publish") {
+        if (!K.guide.goal) {
+          K.toast("次回までの目標がまだです。書類の確認で入れてから公開します");
+          return true;
+        }
+        M.report.published = true;
+        rerender();
+        K.toast("患者用レポートを公開しました");
+        return true;
+      }
+      if (a === "unpublish") return (M.report.published = false), rerender(), true;
+      if (a === "print-report") return K.toast("印刷用の PDF を作りました（デモ）"), true;
     }
     return false;
   });
