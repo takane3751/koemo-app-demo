@@ -68,6 +68,10 @@ body.present #demoMenu { display: none; }
 <a href="#compare" data-go="compare">検査の比較</a>
 <a href="#examnew" data-go="examnew">検査（新しい検査）</a>
 <a href="#exam" data-go="exam">検査（11/21 を開く）</a>
+<h2>完成形の企画（B：来院・書類・連絡）</h2>
+<a href="#visit" data-go="visit">今日の来院<span class="tag">B</span></a>
+<a href="#docs" data-go="docs">書類の確認<span class="tag">B</span></a>
+<a href="#inbox" data-go="inbox">院内の連絡（院長）<span class="tag">B</span></a>
 <h2>衛生士プラグイン（企画デモ）</h2>
 <a href="#plugins" data-go="plugins">プラグインの管理（オーナー）<span class="tag">企画</span></a>
 <a href="#perio" data-go="perio">歯周治療の進み具合（SRP・SPT）<span class="tag">企画</span></a>
@@ -131,7 +135,7 @@ body.present #demoMenu { display: none; }
 <!-- 衛生士プラグイン（企画デモ）。画面の中身は src/plugins.js が作る。
      左の画面一覧に足す項目（build.py が読む）: [見出し, [[画面, 表示名, 札], ...]] -->
 <!--MENU
-[["衛生士プラグイン（企画デモ）", [["plugins", "プラグインの管理（オーナー）", "企画"], ["perio", "歯周治療の進み具合（SRP・SPT）", "企画"], ["guide", "指導の記録", "企画"], ["risk", "リスクとリコール間隔の目安", "企画"]]]]
+[["完成形の企画（B：来院・書類・連絡）", [["visit", "今日の来院", "B"], ["docs", "書類の確認", "B"], ["inbox", "院内の連絡（院長）", "B"]]], ["衛生士プラグイン（企画デモ）", [["plugins", "プラグインの管理（オーナー）", "企画"], ["perio", "歯周治療の進み具合（SRP・SPT）", "企画"], ["guide", "指導の記録", "企画"], ["risk", "リスクとリコール間隔の目安", "企画"]]]]
 -->
 
 <script id="seed-exams" type="application/json">{"toothInfo":{"17":{"rr":true},"18":{"mis":true},"28":{"mis":true},"36":{"imp":true},"38":{"mis":true},"48":{"pi":true},"65":{"milk":true}},"exams":[{"startedAt":"2026-06-01T01:00:00.000Z","note":"初回検査","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"12":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"13":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"14":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"15":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"16":{"pd6":{"mb":5,"b":4,"db":6,"ml":5,"l":4,"dl":6},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"sup6":{"db":1},"tm":{"one":2},"fi":{"b":2}},"17":{"pd6":{"mb":4,"b":4,"db":4,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"22":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"24":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1}},"26":{"pd6":{"mb":5,"b":4,"db":5,"ml":5,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":4,"b":3,"db":4,"ml":5,"l":3,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0}},"32":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"33":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"34":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"35":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"36":{"pd6":{"mb":5,"b":3,"db":4,"ml":4,"l":4,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":4,"b":4,"db":4,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"42":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"43":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1}},"44":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"45":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"46":{"pd6":{"mb":5,"b":4,"db":5,"ml":6,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"sup6":{"ml":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":4,"b":3,"db":5,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":5,"b":3,"db":4,"ml":4,"l":4,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}}}},{"startedAt":"2026-08-30T01:00:00.000Z","note":"再評価","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"12":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"13":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"14":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"15":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"16":{"pd6":{"mb":4,"b":3,"db":5,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":2}},"17":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"22":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0}},"24":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1}},"26":{"pd6":{"mb":3,"b":3,"db":4,"ml":3,"l":3,"dl":4},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"32":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"33":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"34":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"35":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"36":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":0}},"42":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"43":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1}},"44":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0}},"45":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"46":{"pd6":{"mb":4,"b":3,"db":4,"ml":5,"l":3,"dl":4},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}}}},{"startedAt":"2026-11-21T01:00:00.000Z","note":"定期検診","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"12":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"13":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0}},"14":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"15":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"16":{"pd6":{"mb":5,"b":4,"db":7,"ml":5,"l":4,"dl":6},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"sup6":{"db":1},"tm":{"one":2},"fi":{"b":2}},"17":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0}},"22":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"24":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1}},"26":{"pd6":{"mb":3,"b":2,"db":3,"ml":3,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":0,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":0,"dl":0}},"32":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"33":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"34":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"35":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"36":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0}},"42":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"43":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1}},"44":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"45":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"46":{"pd6":{"mb":5,"b":4,"db":5,"ml":6,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"sup6":{"ml":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}}}}]}
@@ -902,7 +906,7 @@ body.present #demoMenu { display: none; }
 })();
 
 </script>
-<script>window.KOEMO_ICONS = {"ai": "<path d=\"M8 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M8 13h4\" /> <path d=\"M16 8v8\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />", "arrow-back-up": "<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />", "arrow-down": "<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />", "arrow-up": "<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />", "brush": "<path d=\"M3 21v-4a4 4 0 1 1 4 4h-4\" /> <path d=\"M21 3a16 16 0 0 0 -12.8 10.2\" /> <path d=\"M21 3a16 16 0 0 1 -10.2 12.8\" /> <path d=\"M10.6 9a9 9 0 0 1 4.4 4.4\" />", "calendar-event": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M16 3l0 4\" /> <path d=\"M8 3l0 4\" /> <path d=\"M4 11l16 0\" /> <path d=\"M8 15h2v2h-2l0 -2\" />", "chart-line": "<path d=\"M4 19l16 0\" /> <path d=\"M4 15l4 -6l4 2l4 -5l4 4\" />", "chevron-left": "<path d=\"M15 6l-6 6l6 6\" />", "circle-check": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />", "dental": "<path d=\"M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5\" /> <path d=\"M12 5.5l3 1.5\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "dots-vertical": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "eraser": "<path d=\"M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3\" /> <path d=\"M18 13.3l-6.3 -6.3\" />", "file-description": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 17h6\" /> <path d=\"M9 13h6\" />", "heart-handshake": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /> <path d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\" /> <path d=\"M12.5 15.5l2 2\" /> <path d=\"M15 13l2 2\" />", "history": "<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />", "info-circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 9h.01\" /> <path d=\"M11 12h1v4h1\" />", "list-check": "<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />", "message-circle": "<path d=\"M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1\" />", "microphone": "<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /> <path d=\"M5 10a7 7 0 0 0 14 0\" /> <path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" />", "note": "<path d=\"M13 20l7 -7\" /> <path d=\"M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "printer": "<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4\" />", "progress-check": "<path d=\"M10 20.777a8.942 8.942 0 0 1 -2.48 -.969\" /> <path d=\"M14 3.223a9.003 9.003 0 0 1 0 17.554\" /> <path d=\"M4.579 17.093a8.961 8.961 0 0 1 -1.227 -2.592\" /> <path d=\"M3.124 10.5c.16 -.95 .468 -1.85 .9 -2.675l.169 -.305\" /> <path d=\"M6.907 4.579a8.954 8.954 0 0 1 3.093 -1.356\" /> <path d=\"M9 12l2 2l4 -4\" />", "puzzle": "<path d=\"M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1\" />", "report-medical": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M10 14l4 0\" /> <path d=\"M12 12l0 4\" />", "send": "<path d=\"M10 14l11 -11\" /> <path d=\"M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "shield-check": "<path d=\"M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06\" /> <path d=\"M15 19l2 2l4 -4\" />", "sparkles": "<path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />", "stethoscope": "<path d=\"M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1\" /> <path d=\"M8 15a6 6 0 1 0 12 0v-3\" /> <path d=\"M11 3v2\" /> <path d=\"M6 3v2\" /> <path d=\"M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />", "toggle-right": "<path d=\"M14 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M2 12a6 6 0 0 1 6 -6h8a6 6 0 0 1 6 6a6 6 0 0 1 -6 6h-8a6 6 0 0 1 -6 -6\" />", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />", "users": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};</script>
+<script>window.KOEMO_ICONS = {"ai": "<path d=\"M8 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M8 13h4\" /> <path d=\"M16 8v8\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />", "arrow-back-up": "<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />", "arrow-down": "<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />", "arrow-right": "<path d=\"M5 12l14 0\" /> <path d=\"M13 18l6 -6\" /> <path d=\"M13 6l6 6\" />", "arrow-up": "<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />", "brush": "<path d=\"M3 21v-4a4 4 0 1 1 4 4h-4\" /> <path d=\"M21 3a16 16 0 0 0 -12.8 10.2\" /> <path d=\"M21 3a16 16 0 0 1 -10.2 12.8\" /> <path d=\"M10.6 9a9 9 0 0 1 4.4 4.4\" />", "calendar-event": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M16 3l0 4\" /> <path d=\"M8 3l0 4\" /> <path d=\"M4 11l16 0\" /> <path d=\"M8 15h2v2h-2l0 -2\" />", "calendar-plus": "<path d=\"M12.5 21h-6.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v5\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />", "chart-line": "<path d=\"M4 19l16 0\" /> <path d=\"M4 15l4 -6l4 2l4 -5l4 4\" />", "check": "<path d=\"M5 12l5 5l10 -10\" />", "chevron-left": "<path d=\"M15 6l-6 6l6 6\" />", "circle-check": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />", "circle-dashed": "<path d=\"M8.56 3.69a9 9 0 0 0 -2.92 1.95\" /> <path d=\"M3.69 8.56a9 9 0 0 0 -.69 3.44\" /> <path d=\"M3.69 15.44a9 9 0 0 0 1.95 2.92\" /> <path d=\"M8.56 20.31a9 9 0 0 0 3.44 .69\" /> <path d=\"M15.44 20.31a9 9 0 0 0 2.92 -1.95\" /> <path d=\"M20.31 15.44a9 9 0 0 0 .69 -3.44\" /> <path d=\"M20.31 8.56a9 9 0 0 0 -1.95 -2.92\" /> <path d=\"M15.44 3.69a9 9 0 0 0 -3.44 -.69\" />", "clipboard-check": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M9 14l2 2l4 -4\" />", "clipboard-list": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M9 12l.01 0\" /> <path d=\"M13 12l2 0\" /> <path d=\"M9 16l.01 0\" /> <path d=\"M13 16l2 0\" />", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />", "dental": "<path d=\"M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5\" /> <path d=\"M12 5.5l3 1.5\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "dots-vertical": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "eraser": "<path d=\"M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3\" /> <path d=\"M18 13.3l-6.3 -6.3\" />", "file-description": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 17h6\" /> <path d=\"M9 13h6\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "heart-handshake": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /> <path d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\" /> <path d=\"M12.5 15.5l2 2\" /> <path d=\"M15 13l2 2\" />", "heartbeat": "<path d=\"M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572\" /> <path d=\"M3 13h2l2 3l2 -6l1 3h3\" />", "history": "<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />", "inbox": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 13h3l3 3h4l3 -3h3\" />", "info-circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 9h.01\" /> <path d=\"M11 12h1v4h1\" />", "list-check": "<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />", "lock": "<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />", "message-2": "<path d=\"M8 9h8\" /> <path d=\"M8 13h6\" /> <path d=\"M9 18h-3a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-3l-3 3l-3 -3\" />", "message-circle": "<path d=\"M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1\" />", "microphone": "<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /> <path d=\"M5 10a7 7 0 0 0 14 0\" /> <path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" />", "note": "<path d=\"M13 20l7 -7\" /> <path d=\"M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7\" />", "photo": "<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />", "player-pause": "<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />", "player-play": "<path d=\"M7 4v16l13 -8l-13 -8\" />", "player-record": "<path d=\"M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "printer": "<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4\" />", "progress-check": "<path d=\"M10 20.777a8.942 8.942 0 0 1 -2.48 -.969\" /> <path d=\"M14 3.223a9.003 9.003 0 0 1 0 17.554\" /> <path d=\"M4.579 17.093a8.961 8.961 0 0 1 -1.227 -2.592\" /> <path d=\"M3.124 10.5c.16 -.95 .468 -1.85 .9 -2.675l.169 -.305\" /> <path d=\"M6.907 4.579a8.954 8.954 0 0 1 3.093 -1.356\" /> <path d=\"M9 12l2 2l4 -4\" />", "puzzle": "<path d=\"M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1\" />", "report-medical": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M10 14l4 0\" /> <path d=\"M12 12l0 4\" />", "send": "<path d=\"M10 14l11 -11\" /> <path d=\"M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "shield-check": "<path d=\"M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06\" /> <path d=\"M15 19l2 2l4 -4\" />", "sparkles": "<path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />", "stethoscope": "<path d=\"M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1\" /> <path d=\"M8 15a6 6 0 1 0 12 0v-3\" /> <path d=\"M11 3v2\" /> <path d=\"M6 3v2\" /> <path d=\"M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />", "toggle-right": "<path d=\"M14 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M2 12a6 6 0 0 1 6 -6h8a6 6 0 0 1 6 6a6 6 0 0 1 -6 6h-8a6 6 0 0 1 -6 -6\" />", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />", "users": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};</script>
 <script>
 /* 衛生士プラグイン（企画デモ）
  *
@@ -1047,6 +1051,7 @@ body.present #demoMenu { display: none; }
         <div class="flex flex-col"><span class="text-sm leading-snug font-bold text-indigo-500">0001</span><span class="align-baseline text-xs leading-snug text-neutral-800"><span class="font-bold">山田 一郎</span> 様</span></div>
         <div class="flex items-center gap-0.5 rounded-full bg-violet-50 p-0.5"><button type="button" class="rounded-full px-2 py-1 text-xs text-neutral-500 hover:bg-violet-100">11/21</button><div class="rounded-full border px-2 py-1 text-xs font-bold border-neutral-200 bg-white text-indigo-500">11/28</div><span class="rounded-full px-2 py-1 text-xs text-neutral-300">次回</span></div>
         ${chip}
+        ${K.visit?.active && !["visit", "docs"].includes(K.screen) ? `<button type="button" data-go="visit" class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}今日の来院に戻る</button>` : ""}
       </div>
       <div class="ml-auto flex items-center gap-x-1">
         <div class="flex items-center gap-x-1"><span class="text-xs text-neutral-500">担当</span><button class="${BTN}" type="button" data-act="staff">${ic("user", 16)}${K.state.staff}</button></div>
@@ -1414,6 +1419,7 @@ body.present #demoMenu { display: none; }
   const G = (K.guide = {
     tools: { "歯ブラシ（ふつう）": true, "歯間ブラシ SSS": true, "歯間ブラシ SS": false, フロス: false, タフトブラシ: true, 洗口剤: false },
     note: "",
+    goal: "",
     react: { "夜は歯間ブラシを使えている": true, "朝は時間がなく磨き残しが多い": true, "出血が減って本人も実感": false, "歯ブラシの毛先が開いている": false },
   });
   function pcrChart() {
@@ -1459,7 +1465,7 @@ body.present #demoMenu { display: none; }
             <textarea id="guideNote" rows="4" class="mt-3 block min-h-24 w-full px-3 py-2 text-base rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" placeholder="指導した内容（話して記録もできます）">${G.note}</textarea>
           </div>
           <div class="rounded-2xl border border-neutral-200 bg-white p-4"><h2 class="font-bold text-neutral-800">患者さんの反応・生活の変化</h2><div class="mt-3">${chips(G.react, "react")}</div>
-            <h2 class="mt-4 text-xs text-neutral-600">次回までの目標</h2><input class="mt-1 block w-full px-3 py-2 text-base rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" value="朝も歯間ブラシを1回。PCR 20%以下"></div>
+            <h2 class="mt-4 text-xs text-neutral-600">次回までの目標</h2><input id="guideGoal" class="mt-1 block w-full px-3 py-2 text-base rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" placeholder="例: 朝も歯間ブラシを1回。PCR 20%以下" value="${G.goal}"></div>
         </div>
       </div></div>
     </div>`;
@@ -1628,12 +1634,12 @@ body.present #demoMenu { display: none; }
   function decorateNewRecord() {
     const form = MODAL.querySelector("form");
     if (!form || form.querySelector("[data-plugin-ui]")) return;
-    const kinds = [["probing", "プロービング検査"]];
+    const kinds = [["visit", "今日の来院（まとめて進める）"], ["probing", "プロービング検査だけ"]];
     if (plugins.perio) kinds.push(["perio", "歯周治療の処置（SRP・SPT）"]);
     if (plugins.guide) kinds.push(["guide", "指導の記録"]);
     if (plugins.risk) kinds.push(["risk", "リスクとリコール間隔"]);
     if (kinds.length === 1) return;
-    newKind = "probing";
+    newKind = "visit";
     form.insertAdjacentHTML(
       "afterbegin",
       `<div data-plugin-ui class="mb-4"><div class="text-sm text-neutral-800">記録の種類</div><div class="mt-1 flex flex-wrap gap-2">${kinds
@@ -1656,6 +1662,14 @@ body.present #demoMenu { display: none; }
     iconWrap.innerHTML = ic("puzzle", Number(old?.getAttribute("width") || 24));
     src.after(a);
   }
+
+  /* ───────── 他のファイル（visit.js）に渡す部品と計算 ───────── */
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "guideNote") G.note = e.target.value;
+    if (e.target.id === "guideGoal") G.goal = e.target.value;
+  });
+  K.ui = { ic, txt, BTN, BTN_PRIMARY, BTN_OUTLINE, TOGGLE, SEG, SWITCH, MODAL_WRAP, clinicHeader, ownerHeader, stageStepper, visitBlock, blockChips };
+  K.hyg = { EX, EX_DATE, INFO, BLOCKS6, TREAT, tr, totals, blockStat, blocks, reactions, siteName, toothName, sitesOf, need, key, pd, bop, missing, pcrOf, riskStats, riskRules, UPPER, LOWER, toothNo, act };
 
   /* ───────── 画面の登録 ───────── */
   const SCREENS = { perio: perioScreen, guide: guideScreen, risk: riskScreen, plugins: pluginsScreen };
@@ -1727,6 +1741,7 @@ body.present #demoMenu { display: none; }
         if (sel && sel.value) K.state.staff = sel.options[sel.selectedIndex].text;
         if (newKind === "perio") P.today = {};
         K.closeModal();
+        if (newKind === "visit") K.visit?.start?.();
         K.go(newKind);
         return true;
       }
@@ -1858,6 +1873,677 @@ body.present #demoMenu { display: none; }
         }, 60);
         return true;
       }
+    }
+    return false;
+  });
+})();
+
+</script>
+<script>
+/* 完成形の企画デモ（段階 B）: 今日の来院・書類の確認・院内の連絡
+ *
+ * 方針: 03_KOEMO/_資料/企画/KOEMO全体構成と衛生士機能のブラッシュアップ_20261129.md（§3・§4・§8）
+ *   - 来院（今日の来院）・録音と時刻・書類のエンジン・申し送り・院内の連絡は「ベース」
+ *   - 処置・指導・リスクは衛生士サブカルテ（plugins.js の画面をそのまま使う）
+ * 実機には無い画面。見た目は実機の部品と同じクラス（Tailwind）で組む。
+ * クラスは文字列のまま書く（tools/build_css.mjs が拾う）。
+ *
+ * 架空の場面: 2026/11/28 10:00〜10:30、山田 一郎 様の SPT 2回目（前回 11/21 の検査と SPT 1回目のあと）。
+ * 録音・文字起こし・時刻はデモ用の作り物。
+ */
+(() => {
+  "use strict";
+  const K = window.KOEMO;
+  const { ic, txt, BTN, BTN_PRIMARY, BTN_OUTLINE, TOGGLE, SEG, SWITCH, MODAL_WRAP, clinicHeader, visitBlock } = K.ui;
+  const H = K.hyg;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ROOT = $("#root");
+  const MODAL = $("#modalRoot");
+
+  /* ───────── 状態 ───────── */
+  // 来院の中で起きたことの時刻（デモの時計。録音の文字起こしの時刻と同じものを使う）
+  const T = { start: "10:00", health: "10:02", exam: "10:04", treat: "10:09", guideS: "10:12", guideE: "10:28", next: "10:29", end: "10:30" };
+  const V = (K.visit = {
+    active: false,
+    completed: false,
+    rec: true,
+    health: null, // null | "same" | "changed"
+    healthNote: "",
+    guideOpened: false,
+    nextInterval: null, // "1か月" など
+    handover: "",
+    consults: [], // { sites:[{p,pt}], msg, at }
+    confirmed: { record: false, guide: false },
+    docSel: "record",
+    start() {
+      Object.assign(V, { active: true, completed: false, rec: true, health: null, healthNote: "", guideOpened: false, nextInterval: null, handover: "", consults: [], confirmed: { record: false, guide: false }, docSel: "record" });
+      K.perio.today = {};
+      K.perio.saved = false;
+      K.guide.note = "";
+      K.guide.goal = "";
+      K.inbox = K.inbox.filter((m) => m.seed);
+    },
+  });
+
+  // 院内の連絡（院長の一覧）。seed は最初から入っている他の患者さんの分
+  K.inbox = [
+    { id: "s1", seed: true, at: "11/27", from: "鈴木 一郎", patient: "0042 佐々木 美咲 様", title: "糖尿病の値が上がった（HbA1c 8.1）", msg: "内科で HbA1c が 8.1 になったそうです。SPT の間隔を短くするか相談させてください。", status: "replied", reply: "次回から2か月ごとにしましょう。内科への情報提供書を書きます。" },
+    { id: "s2", seed: true, at: "11/26", from: "佐藤 花子", patient: "0108 中村 健三 様", title: "右下7番 動揺度 2", msg: "前回 1 → 今回 2。かみ合わせの確認をお願いします。", status: "replied", reply: "次回の来院で咬合調整します。" },
+  ];
+
+  // 申し送り（前回 11/21 の来院から）
+  const PREV_HANDOVER = { at: "11/21", by: "佐藤 花子", text: "SPT 1回目で右側と前歯は済み。次回は左上・左下。朝の磨き残しが多い（下の前歯の内側）。" };
+
+  // 録音の文字起こし（作り物）。tag は書類のどの項目に使われるか
+  const TRANSCRIPT = [
+    { t: "10:01", who: "衛生士", text: "お変わりないですか？ お薬も同じですか？", tag: "health" },
+    { t: "10:01", who: "患者", text: "変わりないです。10月に内科で HbA1c が 7.2 でした。", tag: "health" },
+    { t: "10:09", who: "衛生士", text: "今日は左側の歯ぐきの中をきれいにしていきますね。", tag: "treat" },
+    { t: "10:13", who: "衛生士", text: "夜の歯間ブラシ、続けられていますね。", tag: "guide" },
+    { t: "10:14", who: "患者", text: "夜はやってるんですけど、朝は時間がなくて……", tag: "guide" },
+    { t: "10:17", who: "衛生士", text: "下の前歯の内側に磨き残しがあります。鏡で一緒に見てみましょう。", tag: "guide" },
+    { t: "10:21", who: "衛生士", text: "この細いブラシ（タフトブラシ）を、こう斜めに当ててください。", tag: "guide" },
+    { t: "10:26", who: "衛生士", text: "次までは、朝も歯間ブラシを1回やってみましょうか。", tag: "goal" },
+    { t: "10:27", who: "患者", text: "朝もやってみます。", tag: "goal" },
+    { t: "10:29", who: "衛生士", text: "次回は右側をきれいにしますね。3か月後くらいに。", tag: "next" },
+  ];
+  const GOAL_CANDIDATE = "朝も歯間ブラシを1回やってみる";
+  const GUIDE_SUMMARY = ["夜の歯間ブラシ（SSS）は続けられている", "朝は時間がなく、下の前歯の内側に磨き残し", "タフトブラシの当て方を鏡で一緒に確認した"];
+
+  /* ───────── 計算 ───────── */
+  const todayByBlock = () => {
+    const t = K.perio.today;
+    return H.BLOCKS6.map((b) => {
+      const sites = [];
+      b.teeth.forEach((p) => H.sitesOf(p).forEach((pt) => t[H.key(p, pt)] && sites.push([p, pt, t[H.key(p, pt)]])));
+      return { b, sites };
+    }).filter((x) => x.sites.length);
+  };
+  const treatN = () => Object.keys(K.perio.today).length;
+  const treatText = () => {
+    const g = todayByBlock();
+    if (!g.length) return "";
+    const kinds = [...new Set(g.flatMap((x) => x.sites.map((s) => H.tr(s[2]).label)))].join("・");
+    return `${kinds}　${g.map((x) => `${x.b.name} ${x.sites.length}部位`).join("、")}`;
+  };
+  const restBlocks = () => {
+    const t = H.totals();
+    return H.blocks().filter((b, i) => t.stats[i].rest > 0);
+  };
+  const ruleInterval = () => H.riskRules().find((r) => r.hit).interval;
+  const nextInterval = () => V.nextInterval || ruleInterval();
+  const guideNote = () => (K.guide.note ? K.guide.note : GUIDE_SUMMARY.join("。") + "。");
+  const guideDone = () => V.guideOpened || !!K.guide.note;
+  const reactTrue = () => Object.entries(K.guide.react).filter(([, v]) => v).map(([k]) => k);
+  const toolsTrue = () => Object.entries(K.guide.tools).filter(([, v]) => v).map(([k]) => k);
+  const worsened = () => H.reactions().filter((x) => x.d > 0);
+  const stats = () => H.riskStats();
+  const elapsedMin = () => {
+    const order = [["end", V.confirmed.record && V.confirmed.guide], ["next", !!V.nextInterval || !!V.handover], ["guideE", guideDone()], ["treat", treatN() > 0], ["health", !!V.health]];
+    const hit = order.find((o) => o[1]);
+    const tt = hit ? T[hit[0]] : "10:00";
+    return Number(tt.slice(3)) + (tt.startsWith("10") ? 0 : 60);
+  };
+
+  // 書類ごとの「足りない項目」
+  function missingOf(doc) {
+    const m = [];
+    if (doc === "record") {
+      if (!V.health) m.push("体調・服薬の確認");
+      if (!treatN()) m.push("処置の記録");
+    }
+    if (doc === "guide") {
+      if (!K.guide.goal) m.push("次回までの目標");
+    }
+    return m;
+  }
+
+  /* ───────── 部品 ───────── */
+  const statusIcon = (st) =>
+    st === "done"
+      ? `<span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">${ic("circle-check", 20)}</span>`
+      : st === "warn"
+        ? `<span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">${ic("alert-triangle", 18)}</span>`
+        : st === "later"
+          ? `<span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">${ic("lock", 16)}</span>`
+          : `<span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-neutral-50 text-neutral-300">${ic("circle-dashed", 20)}</span>`;
+  const srcChip = (s) => `<span class="shrink-0 rounded-full bg-violet-50 px-2 py-0.5 text-[11px] text-violet-700">${s}</span>`;
+  const timeChip = (s) => `<span class="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] tabular-nums text-neutral-600">${s}</span>`;
+
+  function recBar() {
+    const m = elapsedMin();
+    return V.rec
+      ? `<div class="flex items-center gap-2 rounded-full bg-rose-50 py-1 pr-1 pl-3 text-xs"><span class="size-2.5 animate-pulse rounded-full bg-rose-500"></span><span class="font-bold text-rose-600">録音中</span><span class="tabular-nums text-rose-700">${String(m).padStart(2, "0")}:${m ? "14" : "05"}</span><button type="button" data-act="rec" class="flex size-6 items-center justify-center rounded-full bg-white text-rose-500 hover:bg-rose-100" aria-label="録音を止める">${ic("player-pause", 14)}</button></div>`
+      : `<div class="flex items-center gap-2 rounded-full bg-neutral-100 py-1 pr-1 pl-3 text-xs"><span class="size-2.5 rounded-full bg-neutral-400"></span><span class="font-bold text-neutral-600">録音を一時停止中</span><button type="button" data-act="rec" class="flex size-6 items-center justify-center rounded-full bg-white text-neutral-600 hover:bg-violet-50" aria-label="録音を再開">${ic("player-record", 14)}</button></div>`;
+  }
+
+  /* ───────── ① 今日の来院 ───────── */
+  function rowWrap(st, title, time, body, actions = "") {
+    return `<li class="flex items-start gap-3 border-t border-neutral-100 px-4 py-3 first:border-t-0">
+      ${statusIcon(st)}
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2"><span class="font-bold text-neutral-800">${title}</span>${time ? timeChip(time) : ""}</div>
+        <div class="mt-1 text-sm text-neutral-700">${body}</div>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center justify-end gap-1">${actions}</div>
+    </li>`;
+  }
+
+  function visitRows() {
+    const s = stats();
+    const t = H.totals();
+    const rows = [];
+    // 体調・服薬（ベース）
+    rows.push(
+      V.health
+        ? rowWrap("done", "体調・服薬", T.health, V.health === "same" ? "変わりなし" : `<span class="font-bold text-amber-700">変化あり</span>　${V.healthNote || ""}`, `<button type="button" data-act="health-edit" class="${BTN}">直す</button>`)
+        : rowWrap("todo", "体調・服薬", "", `<span class="text-neutral-500">糖尿病あり（HbA1c 7.2・10月 内科）。毎回の確認は「変わりなし」をタップするだけ。</span>`, `<button type="button" data-act="health-same" class="${BTN_PRIMARY}">変わりなし</button><button type="button" data-act="health-edit" class="${BTN_OUTLINE}">変化あり</button>`)
+    );
+    // 検査（プロービング検査プラグイン）
+    rows.push(rowWrap("done", "検査", T.exam, `前回 11/21 の検査を使う　<span class="text-neutral-500">4mm以上 ${s.deep4}部位・出血 ${s.bopPct}%・PCR ${H.pcrOf(2)}%</span>`, `<button type="button" data-act="open-exam" class="${BTN}">${ic("dental", 16)}検査表を見る</button><button type="button" data-act="new-exam" class="${BTN}">部分検査をする</button>`));
+    // 処置（衛生士サブカルテ）
+    rows.push(
+      treatN()
+        ? rowWrap("done", "処置（SRP・SPT）", T.treat, `${treatText()}<div class="mt-1 text-xs text-neutral-500">一回りの残り ${t.rest}部位${t.next ? `（次は ${t.next.name} から）` : "・一回り完了"}</div>`, `<button type="button" data-go="perio" class="${BTN}">${ic("progress-check", 16)}処置の記録を開く</button>`)
+        : rowWrap("todo", "処置（SRP・SPT）", "", `<span class="text-neutral-500">今日の部位：${t.next ? restBlocks().slice(0, 2).map((b) => b.name).join("・") : "なし"}（申し送りより）。要処置 ${t.rest}部位が残っています。</span>`, `<button type="button" data-go="perio" class="${BTN_PRIMARY}">${ic("progress-check", 16)}処置の記録を開く</button>`)
+    );
+    // 指導（衛生士サブカルテ）
+    rows.push(
+      guideDone()
+        ? rowWrap(
+            K.guide.goal ? "done" : "warn",
+            "指導",
+            `${T.guideS}〜${T.guideE}（16分）`,
+            `${K.guide.note ? K.guide.note : `<span class="text-neutral-500">録音から：</span>${GUIDE_SUMMARY.join("／")}`}
+             <div class="mt-1 text-xs ${K.guide.goal ? "text-neutral-500" : "font-bold text-amber-700"}">${K.guide.goal ? `次回までの目標：${K.guide.goal}` : "次回までの目標がまだです（書類に必要）"}</div>`,
+            `<button type="button" data-go="guide" class="${BTN}">${ic("brush", 16)}指導の記録を開く</button>`
+          )
+        : rowWrap("todo", "指導", "", `<span class="text-neutral-500">前回の目標「朝の磨き残しを減らす」。話した内容は録音から指導の記録と書類に入ります。時間も自動で残ります。</span>`, `<button type="button" data-go="guide" class="${BTN_PRIMARY}">${ic("brush", 16)}指導の記録を開く</button>`)
+    );
+    // 説明（段階 C で入る）
+    rows.push(rowWrap("later", "説明（写真・動画・X線）", "", `<span class="text-neutral-400">メディア庫（picmoR の動画・静止画、X線、口腔内写真）を使った説明は、次の段階でここに入ります。見せた画像と話した内容が結びついて、書類と患者用レポートに入ります。</span>`, `<span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-500">次の段階</span>`));
+    // 次回の段取り
+    const rb = restBlocks();
+    const iv = nextInterval();
+    rows.push(
+      rowWrap(
+        V.nextInterval || V.handover ? "done" : "todo",
+        "次回の段取り",
+        V.nextInterval || V.handover ? T.next : "",
+        `<div class="flex flex-wrap items-center gap-2"><span class="text-neutral-600">次回</span><span class="font-bold">${rb.length ? `SPT 3回目（${rb.map((b) => b.name).join("・")}）` : "再評価（一回り完了）"}</span></div>
+         <div class="mt-2 flex flex-wrap items-center gap-2"><span class="text-neutral-600">間隔</span>${SEG([["1か月", "1か月"], ["1〜2か月", "1〜2か月"], ["3か月", "3か月"], ["6か月", "6か月"]], iv, "interval")}<span class="text-xs text-neutral-500">医院の基準の目安：${ruleInterval()}</span></div>
+         <textarea id="handover" rows="2" class="mt-2 block w-full px-3 py-2 text-sm rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" placeholder="次回への申し送り（次の担当が最初に見ます）">${V.handover}</textarea>
+         ${V.consults.length ? `<div class="mt-2 flex flex-wrap gap-1">${V.consults.map((c) => `<span class="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-600">ドクターに相談：${c.sites.map((x) => H.siteName(x.p, x.pt)).join("、")}</span>`).join("")}</div>` : ""}`,
+        `<button type="button" data-act="consult" class="${BTN}">${ic("message-2", 16)}ドクターに相談</button>`
+      )
+    );
+    return rows.join("");
+  }
+
+  function handoverCard() {
+    const reply = K.inbox.find((m) => m.mine && m.status === "replied");
+    return `<div class="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+      <div class="flex items-center gap-2 text-xs"><span class="flex size-5 items-center justify-center rounded-full bg-white text-amber-600">${ic("note", 14)}</span><span class="font-bold text-amber-800">申し送り</span><span class="text-amber-700">${PREV_HANDOVER.at} ${PREV_HANDOVER.by}</span></div>
+      <p class="mt-2 text-sm text-neutral-800">${PREV_HANDOVER.text}</p>
+      <div class="mt-2 flex flex-wrap gap-1"><span class="rounded-full bg-white px-2 py-0.5 text-xs text-neutral-700">糖尿病あり（HbA1c 7.2・10月 内科）</span><span class="rounded-full bg-white px-2 py-0.5 text-xs text-neutral-700">喫煙なし</span><span class="rounded-full bg-white px-2 py-0.5 text-xs text-neutral-700">録音の同意 書面あり（06/01）</span></div>
+      ${reply ? `<div class="mt-3 rounded-xl bg-white px-3 py-2 text-sm"><span class="font-bold text-indigo-600">院長の返事</span>　${reply.reply}</div>` : ""}
+    </div>`;
+  }
+
+  function timelineCard() {
+    const ev = [[T.start, "来院を開始・録音を開始", true]];
+    if (V.health) ev.push([T.health, "体調・服薬の確認", true]);
+    ev.push([T.exam, "検査（11/21 を使用）", true]);
+    if (treatN()) ev.push([T.treat, `処置 ${treatN()}部位`, true]);
+    if (guideDone()) ev.push([`${T.guideS}〜${T.guideE}`, "指導（16分）", true]);
+    if (V.nextInterval || V.handover) ev.push([T.next, "次回の段取り・申し送り", true]);
+    V.consults.forEach(() => ev.push([T.next, "ドクターに相談", true]));
+    if (V.confirmed.record && V.confirmed.guide) ev.push([T.end, "書類を確定", true]);
+    return `<div class="rounded-2xl border border-neutral-200 bg-white p-4">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-neutral-800">録音と時刻</h2>${srcChip("自動で残る")}</div>
+      <ol class="mt-2 flex flex-col">${ev.map((e) => `<li class="flex items-center gap-2 border-t border-neutral-100 py-1.5 text-sm first:border-t-0">${timeChip(e[0])}<span class="text-neutral-700">${e[1]}</span></li>`).join("")}</ol>
+      <p class="mt-2 text-xs text-neutral-500">指導の開始・終了の時刻は、手で書かずに録音から取ります（実地指導の業務記録に使う）。</p>
+    </div>`;
+  }
+
+  function docsCard() {
+    const row = (id, name, extra = "") => {
+      const miss = missingOf(id);
+      const conf = V.confirmed[id];
+      const st = conf ? `<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">確定</span>` : miss.length ? `<span class="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700">足りない ${miss.length}</span>` : `<span class="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600">下書きOK</span>`;
+      return `<li class="flex items-center gap-2 border-t border-neutral-100 py-2 first:border-t-0"><button type="button" data-doc="${id}" class="min-w-0 flex-1 truncate text-left text-sm text-neutral-800 hover:text-indigo-600">${name}</button>${st}</li>${extra}`;
+    };
+    return `<div class="rounded-2xl border border-neutral-200 bg-white p-4">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-neutral-800">書類の下書き</h2>${srcChip("録音＋記録から")}</div>
+      <ul class="mt-2 flex flex-col">
+        ${row("record", "歯科衛生士の業務記録")}
+        ${row("guide", "実地指導の文書（患者さんへ）")}
+        <li class="flex items-center gap-2 border-t border-neutral-100 py-2"><span class="min-w-0 flex-1 truncate text-sm text-neutral-400">患者用レポート（自宅で見る）</span><span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-500">次の段階</span></li>
+        <li class="flex items-center gap-2 border-t border-neutral-100 py-2"><button type="button" data-doc="consult" class="min-w-0 flex-1 truncate text-left text-sm text-neutral-800 hover:text-indigo-600">ドクターへの連絡</button><span class="rounded-full ${V.consults.length ? "bg-rose-50 text-rose-600" : "bg-neutral-100 text-neutral-500"} px-2 py-0.5 text-xs font-bold">${V.consults.length}件</span></li>
+      </ul>
+      <button type="button" data-go="docs" class="${BTN_OUTLINE} mt-3 w-full">${ic("file-text", 16)}書類を確認する</button>
+    </div>`;
+  }
+
+  function visitFooter() {
+    const confN = (V.confirmed.record ? 1 : 0) + (V.confirmed.guide ? 1 : 0);
+    const item = (l, v, cls = "") => `<div class="flex gap-2"><span class="text-neutral-600">${l}</span><span class="font-bold ${cls}">${v}</span></div>`;
+    return `<footer class="shrink-0 border-t border-neutral-200 bg-violet-50"><div class="flex flex-wrap items-center gap-x-5 gap-y-2 mx-auto max-w-screen-2xl px-4 py-2 text-sm">
+      ${item("経過", `${elapsedMin()}分`)}
+      ${item("処置", `${treatN()}部位`, "text-indigo-600")}
+      ${item("指導", guideDone() ? "16分" : "まだ", guideDone() ? "text-emerald-600" : "text-neutral-400")}
+      ${item("書類", `確定 ${confN} / 2`, confN === 2 ? "text-emerald-600" : "text-amber-700")}
+      ${item("ドクターに相談", `${V.consults.length}件`, V.consults.length ? "text-rose-600" : "text-neutral-400")}
+      <button type="button" data-act="finish" class="${BTN_PRIMARY} ml-auto">${ic("circle-check", 18)}確認して完了</button>
+    </div></footer>`;
+  }
+
+  function visitScreen() {
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      ${clinicHeader({
+        chip: `<span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-600">今日の来院 ・ SPT 2回目</span>`,
+        right: recBar(),
+      })}
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-200 px-4 py-2">
+        <span class="text-xs text-neutral-500">歯周治療</span>${K.ui.stageStepper("SPT")}
+        <span class="ml-auto text-xs text-neutral-500">プラグイン：プロービング検査・衛生士サブカルテ</span>
+      </div>
+      <div class="min-h-0 flex-1 overflow-y-auto bg-violet-50"><div class="mx-auto grid max-w-screen-2xl grid-cols-[minmax(0,1fr)_19rem] gap-4 px-4 py-4">
+        <div class="flex min-w-0 flex-col gap-4">
+          ${handoverCard()}
+          <div class="rounded-2xl border border-neutral-200 bg-white">
+            <div class="flex items-center justify-between px-4 pt-3"><h2 class="font-bold text-neutral-800">今日やること</h2><span class="text-xs text-neutral-500">順番は自由。処置しながらの指導も録音が拾います</span></div>
+            <ul class="mt-1 flex flex-col">${visitRows()}</ul>
+          </div>
+        </div>
+        <div class="flex flex-col gap-4">${timelineCard()}${docsCard()}</div>
+      </div></div>
+      ${visitFooter()}
+    </div>`;
+  }
+
+  /* ───────── ③ 書類の確認 ───────── */
+  function field(label, value, src, { miss = false, missBody = "" } = {}) {
+    if (miss)
+      return `<tr class="border-t border-neutral-200"><th class="w-36 bg-amber-50 px-3 py-2 text-left align-top text-xs font-bold text-amber-800">${label}</th><td class="bg-amber-50 px-3 py-2 text-sm" colspan="2">${missBody}</td></tr>`;
+    return `<tr class="border-t border-neutral-200"><th class="w-36 bg-neutral-50 px-3 py-2 text-left align-top text-xs font-bold text-neutral-600">${label}</th><td class="px-3 py-2 text-sm text-neutral-800">${value}</td><td class="w-32 px-2 py-2 text-right align-top whitespace-nowrap">${src ? srcChip(src) : ""}</td></tr>`;
+  }
+
+  function recordDoc() {
+    const s = stats();
+    const rb = restBlocks();
+    const g = todayByBlock();
+    return `<div class="text-center text-base font-bold text-neutral-800">歯科衛生士業務記録</div>
+      <div class="mt-1 text-center text-xs text-neutral-500">サンプル歯科医院</div>
+      <table class="mt-4 w-full border-collapse border border-neutral-200">
+        ${field("日付・時間", `2026/11/28　${T.start}〜${T.end}（30分）`, "録音から")}
+        ${field("患者", "0001　山田 一郎 様（51歳・男性）", "患者情報")}
+        ${field("担当の歯科衛生士", K.state.staff, "担当の選択")}
+        ${field("指示した歯科医師", "院長", "医院の設定")}
+        ${V.health ? field("体調・服薬", V.health === "same" ? "変わりなし（糖尿病：HbA1c 7.2・10月 内科）" : `変化あり　${V.healthNote}`, "確認＋録音") : field("体調・服薬", "", "", { miss: true, missBody: `<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-amber-800">確認がまだです</span><span class="text-xs text-neutral-600">録音：「変わりないです。10月に内科で HbA1c が 7.2」</span><button type="button" data-act="health-same" class="${BTN}">「変わりなし」で入れる</button></div>` })}
+        ${field("検査", `11/21 のプロービング検査を使用（4mm以上 ${s.deep4}部位・出血 ${s.bopPct}%・PCR ${H.pcrOf(2)}%）`, "検査")}
+        ${treatN() ? field("処置", `SPT 2回目　${treatText()}<div class="mt-1 text-xs text-neutral-500">${g.map((x) => x.sites.slice(0, 4).map((st) => H.siteName(st[0], st[1])).join("・") + (x.sites.length > 4 ? ` ほか${x.sites.length - 4}部位` : "")).join(" ／ ")}</div>`, "処置の記録") : field("処置", "", "", { miss: true, missBody: `<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-amber-800">処置の記録がありません</span><button type="button" data-go="perio" class="${BTN}">処置の記録を開く</button></div>` })}
+        ${field("指導", `${T.guideS}〜${T.guideE}（16分）　${guideNote()}`, guideDone() && K.guide.note ? "指導の記録" : "録音から")}
+        ${field("患者さんの反応", reactTrue().join("、") || "—", "指導の記録")}
+        ${field("次回", `${rb.length ? `SPT 3回目（${rb.map((b) => b.name).join("・")}）` : "再評価"}・間隔の目安 ${nextInterval()}`, V.nextInterval ? "次回の段取り" : "基準＋録音")}
+        ${field("ドクターへの相談", V.consults.length ? V.consults.map((c) => `${c.sites.map((x) => H.siteName(x.p, x.pt)).join("、")}：${c.msg}`).join("<br>") : "なし", V.consults.length ? "院内の連絡" : "")}
+        ${field("申し送り", V.handover || `<span class="text-neutral-400">（未記入）</span>`, V.handover ? "次回の段取り" : "")}
+      </table>`;
+  }
+
+  function guideDocBody() {
+    const pNow = H.pcrOf(2), pPrev = H.pcrOf(1);
+    return `<div class="text-center text-base font-bold text-neutral-800">歯みがきの記録（歯科衛生実地指導）</div>
+      <div class="mt-1 text-center text-xs text-neutral-500">山田 一郎 様　2026年11月28日　サンプル歯科医院</div>
+      <table class="mt-4 w-full border-collapse border border-neutral-200">
+        ${field("今日のお口の状態", `磨き残し ${pNow}%（前回 ${pPrev}%）。磨き残しの多い所：下の前歯の内側・右下の奥歯の内側`, "検査")}
+        ${field("今日お伝えしたこと", (K.guide.note ? [K.guide.note] : GUIDE_SUMMARY).map((x) => `・${x}`).join("<br>"), K.guide.note ? "指導の記録" : "録音から")}
+        ${field("使っている道具", toolsTrue().join("、"), "指導の記録")}
+        ${
+          K.guide.goal
+            ? field("次回までの目標", `<span class="font-bold">${K.guide.goal}</span>`, "指導の記録")
+            : field("次回までの目標", "", "", {
+                miss: true,
+                missBody: `<div class="font-bold text-amber-800">次回までの目標がまだです</div>
+                  <div class="mt-2 flex flex-wrap items-center gap-2"><span class="text-xs text-neutral-600">録音 10:26 から候補：</span><button type="button" data-act="use-goal" class="${BTN}">${ic("sparkles", 14)}「${GOAL_CANDIDATE}」を使う</button></div>
+                  <input id="docGoal" class="mt-2 block w-full px-3 py-1.5 text-sm rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" placeholder="自分で書く">`,
+              })
+        }
+        ${field("指導した歯科衛生士", `${K.state.staff}　${T.guideS}〜${T.guideE}（16分）`, "担当＋時刻")}
+      </table>
+      <p class="mt-3 text-xs text-neutral-500">患者さんにお渡しする文書です。やさしい言葉で書きます。</p>`;
+  }
+
+  function consultDocBody() {
+    const list = K.inbox.filter((m) => m.mine);
+    return `<div class="text-base font-bold text-neutral-800">ドクターへの連絡（この来院から）</div>
+      ${list.length ? `<ul class="mt-3 flex flex-col gap-2">${list.map((m) => `<li class="rounded-xl border border-neutral-200 p-3"><div class="flex items-center gap-2 text-sm"><span class="font-bold">${m.title}</span><span class="ml-auto rounded-full px-2 py-0.5 text-xs font-bold ${m.status === "replied" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-600"}">${m.status === "replied" ? "返事あり" : "院長の返事待ち"}</span></div><p class="mt-1 text-sm text-neutral-700">${m.msg}</p>${m.reply ? `<p class="mt-1 text-sm"><span class="font-bold text-indigo-600">院長</span>　${m.reply}</p>` : ""}</li>`).join("")}</ul>` : `<p class="mt-3 text-sm text-neutral-500">この来院からの相談はありません。「今日の来院」の次回の段取りにある「ドクターに相談」から送れます。</p>`}
+      <button type="button" data-go="inbox" class="${BTN_OUTLINE} mt-4">${ic("inbox", 16)}院内の連絡（院長の画面）を見る</button>`;
+  }
+
+  function transcriptPanel(doc) {
+    const use = { record: ["health", "treat", "guide", "next"], guide: ["guide", "goal"], consult: [] }[doc] || [];
+    return `<div class="flex h-full min-h-0 flex-col rounded-2xl border border-neutral-200 bg-white">
+      <div class="border-b border-neutral-100 px-3 py-2"><div class="text-sm font-bold text-neutral-800">録音の文字起こし（抜粋）</div><div class="text-xs text-neutral-500">10:00〜10:30　色の付いた所が、この書類に使われています</div></div>
+      <ul class="min-h-0 flex-1 overflow-y-auto px-3 py-2">${TRANSCRIPT.map((l) => {
+        const on = use.includes(l.tag);
+        return `<li class="mb-1.5 rounded-lg px-2 py-1 text-sm ${on ? (l.tag === "goal" ? "bg-amber-50" : "bg-indigo-50") : ""}"><div class="flex items-center gap-2 text-[11px] text-neutral-500"><span class="tabular-nums">${l.t}</span><span class="${l.who === "衛生士" ? "text-indigo-600" : "text-neutral-600"}">${l.who}</span></div><div class="${on ? "text-neutral-800" : "text-neutral-500"}">${l.text}</div></li>`;
+      }).join("")}</ul>
+      <p class="border-t border-neutral-100 px-3 py-2 text-xs text-neutral-500">AI の下書きは、担当が確認してから確定します。</p>
+    </div>`;
+  }
+
+  function docsScreen() {
+    const sel = V.docSel;
+    const navItem = (id, name, st) => `<button type="button" data-doc="${id}" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm ${sel === id ? "bg-indigo-50 font-bold text-indigo-600" : "text-neutral-700 hover:bg-violet-50"}"><span class="min-w-0 flex-1">${name}</span>${st}</button>`;
+    const st = (id) => (V.confirmed[id] ? `<span class="rounded-full bg-emerald-50 px-1.5 text-[11px] font-bold text-emerald-700">確定</span>` : missingOf(id).length ? `<span class="rounded-full bg-amber-50 px-1.5 text-[11px] font-bold text-amber-700">足りない ${missingOf(id).length}</span>` : `<span class="rounded-full bg-indigo-50 px-1.5 text-[11px] font-bold text-indigo-600">下書き</span>`);
+    const body = sel === "record" ? recordDoc() : sel === "guide" ? guideDocBody() : consultDocBody();
+    const canConfirm = sel === "record" || sel === "guide";
+    const miss = canConfirm ? missingOf(sel) : [];
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      ${clinicHeader({ chip: `<span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-600">書類の確認 ・ 11/28</span>`, right: `<button type="button" data-go="visit" class="${BTN}">${ic("list-check", 16)}今日の来院</button>` })}
+      <div class="grid min-h-0 flex-1 grid-cols-[14rem_minmax(0,1fr)_17rem] gap-3 bg-violet-50 px-4 py-3">
+        <div class="flex flex-col gap-1 rounded-2xl border border-neutral-200 bg-white p-2">
+          <div class="px-3 pt-1 pb-2 text-xs text-neutral-500">この来院の書類</div>
+          ${navItem("record", "歯科衛生士の業務記録", st("record"))}
+          ${navItem("guide", "実地指導の文書（患者さんへ）", st("guide"))}
+          ${navItem("consult", "ドクターへの連絡", `<span class="rounded-full ${V.consults.length ? "bg-rose-50 text-rose-600" : "bg-neutral-100 text-neutral-500"} px-1.5 text-[11px] font-bold">${V.consults.length}件</span>`)}
+          <div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-neutral-400"><span class="min-w-0 flex-1">患者用レポート</span><span class="rounded-full bg-neutral-100 px-1.5 text-[11px] font-bold text-neutral-500">次の段階</span></div>
+          <p class="mt-auto px-3 pb-1 text-xs text-neutral-500">書類のテンプレートは衛生士サブカルテが持ち、組み立てはベースのエンジンが行います。</p>
+        </div>
+        <div class="flex min-h-0 flex-col rounded-2xl border border-neutral-200 bg-white">
+          <div class="min-h-0 flex-1 overflow-y-auto px-6 py-5">${body}</div>
+          ${
+            canConfirm
+              ? `<div class="flex shrink-0 items-center gap-2 border-t border-neutral-100 px-4 py-2">
+                  ${V.confirmed[sel] ? `<span class="flex items-center gap-1 text-sm font-bold text-emerald-600">${ic("circle-check", 18)}確定しました</span>` : miss.length ? `<span class="text-sm font-bold text-amber-700">足りない項目：${miss.join("・")}</span>` : `<span class="text-sm text-neutral-500">内容を確認して確定してください</span>`}
+                  <button type="button" data-act="print" class="${BTN_OUTLINE} ml-auto">${ic("printer", 16)}${sel === "guide" ? "印刷して渡す" : "印刷"}</button>
+                  ${V.confirmed[sel] ? `<button type="button" data-act="unconfirm" class="${BTN_OUTLINE}">直す</button>` : `<button type="button" data-act="confirm" class="${BTN_PRIMARY} ${miss.length ? "opacity-50" : ""}">${ic("check", 16)}この内容で確定</button>`}
+                </div>`
+              : ""
+          }
+        </div>
+        ${transcriptPanel(sel)}
+      </div>
+    </div>`;
+  }
+
+  /* ───────── ⑤ 院内の連絡（院長の画面） ───────── */
+  let inboxSel = null;
+  function inboxScreen() {
+    const list = K.inbox;
+    if (!inboxSel || !list.find((m) => m.id === inboxSel)) inboxSel = list[0]?.id;
+    const m = list.find((x) => x.id === inboxSel);
+    const openN = list.filter((x) => x.status !== "replied").length;
+    const li = (x) => `<li><button type="button" data-msg="${x.id}" class="flex w-full flex-col gap-1 border-t border-neutral-100 px-4 py-3 text-left first:border-t-0 ${x.id === inboxSel ? "bg-indigo-50" : "hover:bg-violet-50"}">
+        <div class="flex items-center gap-2 text-xs"><span class="text-neutral-500">${x.at}</span><span class="text-neutral-600">${x.from}</span><span class="ml-auto rounded-full px-2 py-0.5 font-bold ${x.status === "replied" ? "bg-neutral-100 text-neutral-500" : "bg-rose-50 text-rose-600"}">${x.status === "replied" ? "返事済み" : "返事待ち"}</span></div>
+        <div class="text-sm font-bold text-neutral-800">${x.patient}</div>
+        <div class="truncate text-sm text-neutral-600">${x.title}</div>
+      </button></li>`;
+    let detail = `<p class="text-sm text-neutral-500">連絡はありません。</p>`;
+    if (m) {
+      const sitesTable = m.sites
+        ? `<table class="mt-3 w-full border-collapse text-sm"><thead><tr class="text-xs text-neutral-500"><th class="py-1 text-left font-normal">部位</th>${H.EX_DATE.map((d) => `<th class="py-1 text-right font-normal">${d}</th>`).join("")}<th class="py-1 text-right font-normal">処置</th></tr></thead><tbody>${m.sites
+            .map(
+              (x) => `<tr class="border-t border-neutral-100"><td class="py-1.5">${H.siteName(x.p, x.pt)}</td>${[0, 1, 2]
+                .map((e) => `<td class="py-1.5 text-right tabular-nums ${e === 2 ? "font-bold text-rose-600" : ""}">${H.pd(e, x.p, x.pt) ?? "—"}${H.bop(e, x.p, x.pt) ? `<span class="ml-1 rounded-full bg-rose-50 px-1 text-[11px] text-rose-600">出血</span>` : ""}</td>`)
+                .join("")}<td class="py-1.5 text-right text-xs text-neutral-500">08/30 SRP</td></tr>`
+            )
+            .join("")}</tbody></table>`
+        : "";
+      detail = `<div class="flex items-center gap-2"><span class="text-lg font-bold text-neutral-800">${m.patient}</span>${m.mine ? `<button type="button" data-act="open-patient" class="${BTN}">患者詳細を開く</button>` : ""}</div>
+        <div class="mt-1 text-xs text-neutral-500">${m.at}　衛生士 ${m.from} から</div>
+        <div class="mt-3 rounded-xl bg-violet-50 px-4 py-3"><div class="font-bold text-neutral-800">${m.title}</div><p class="mt-1 text-sm text-neutral-700">${m.msg}</p>${sitesTable}</div>
+        ${
+          m.status === "replied"
+            ? `<div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm"><span class="font-bold text-emerald-700">返事</span>　${m.reply}</div>`
+            : `<div class="mt-4"><div class="text-sm font-bold text-neutral-800">返事</div>
+                <div class="mt-2 flex flex-wrap gap-2">${["次回の再評価で判断します", "次回の来院で診ます", "外科も含めて相談しましょう", "このまま SPT で様子を見ます"].map((r) => `<button type="button" data-reply="${r}" class="${TOGGLE(false)}">${r}</button>`).join("")}</div>
+                <textarea id="replyText" rows="3" class="mt-2 block w-full px-3 py-2 text-sm rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" placeholder="返事を書く（選んだ文に足してもよい）"></textarea>
+                <div class="mt-2 flex justify-end"><button type="button" data-act="send-reply" class="${BTN_PRIMARY}">${ic("send", 16)}返事を送る</button></div>
+              </div>`
+        }
+        <p class="mt-4 text-xs text-neutral-500">返事は衛生士の「今日の来院」の申し送り欄と、次回の来院に出ます。</p>`;
+    }
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      <header class="shrink-0 border-b border-neutral-200"><div class="flex min-h-12 items-center gap-x-3 py-1 mx-auto max-w-screen-2xl px-4">
+        <span class="flex size-8 items-center justify-center rounded-full bg-indigo-50 text-indigo-500">${ic("inbox", 18)}</span>
+        <span class="text-base font-bold text-neutral-800">院内の連絡</span>
+        <span class="rounded-full bg-violet-50 px-2 py-1 text-xs font-bold text-violet-700">院長（ドクター）の画面</span>
+        <span class="ml-auto text-xs text-neutral-500">返事待ち <b class="text-rose-600">${openN}</b> 件</span>
+        ${V.active ? `<button type="button" data-go="visit" class="${BTN}">${ic("list-check", 16)}衛生士の「今日の来院」へ</button>` : ""}
+      </div></header>
+      <div class="grid min-h-0 flex-1 grid-cols-[20rem_minmax(0,1fr)] gap-3 bg-violet-50 px-4 py-3">
+        <ul class="min-h-0 overflow-y-auto rounded-2xl border border-neutral-200 bg-white">${list.map(li).join("")}</ul>
+        <div class="min-h-0 overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-6">${detail}</div>
+      </div>
+    </div>`;
+  }
+
+  /* ───────── モーダル ───────── */
+  function healthModal() {
+    const items = ["服薬が変わった", "血圧が高い", "体調がよくない", "妊娠している・可能性", "糖尿病の値が変わった", "その他"];
+    MODAL.innerHTML = MODAL_WRAP(
+      "体調・服薬の変化",
+      `<div class="flex flex-wrap gap-2">${items.map((x) => `<button type="button" data-hchip="${x}" aria-pressed="false" class="${TOGGLE(false)}">${x}</button>`).join("")}</div>
+       <textarea id="healthNote" rows="3" class="mt-3 block w-full px-3 py-2 text-sm rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400" placeholder="内容（話して記録もできます）"></textarea>
+       <label class="mt-3 flex items-center justify-between gap-2 text-sm text-neutral-700">ドクターにも知らせる ${SWITCH(false, "health-dr")}</label>
+       <div class="mt-6 flex justify-end gap-2"><button type="button" class="${BTN_OUTLINE}">キャンセル</button><button type="button" data-act="health-save" class="${BTN_PRIMARY}">記録する</button></div>`
+    );
+  }
+
+  function consultModal() {
+    const cand = worsened();
+    MODAL.innerHTML = MODAL_WRAP(
+      "ドクターに相談",
+      `<div class="text-sm text-neutral-600">相談する部位（前回処置した所で、深くなった部位を候補に出しています）</div>
+       <div class="mt-2 flex flex-wrap gap-2">${cand.map((x, i) => `<button type="button" data-csite="${x.p}:${x.pt}" aria-pressed="${i === 0}" class="${TOGGLE(i === 0)}">${H.siteName(x.p, x.pt)}　${x.a}→${x.b}mm${x.bopB ? "・出血" : ""}</button>`).join("") || `<span class="text-sm text-neutral-400">候補はありません</span>`}</div>
+       <textarea id="consultMsg" rows="3" class="mt-3 block w-full px-3 py-2 text-sm rounded-lg focus:outline-0 bg-white border border-neutral-300 focus:ring-1 focus:ring-violet-400">SRP のあとも深くなっています。再評価のときに、外科も含めて判断をお願いします。</textarea>
+       <label class="mt-3 flex items-center justify-between gap-2 text-sm text-neutral-700">急ぎ（今日の診療中に見てほしい）${SWITCH(false, "urgent")}</label>
+       <div class="mt-6 flex justify-end gap-2"><button type="button" class="${BTN_OUTLINE}">キャンセル</button><button type="button" data-act="consult-send" class="${BTN_PRIMARY}">${ic("send", 16)}院長に送る</button></div>`
+    );
+  }
+
+  /* ───────── 画面の登録 ───────── */
+  const SCREENS = { visit: visitScreen, docs: docsScreen, inbox: inboxScreen };
+  Object.keys(SCREENS).forEach((name) => {
+    const t = document.createElement("template");
+    t.id = `s-${name}`;
+    t.innerHTML = "<div></div>";
+    document.body.appendChild(t);
+    K.onShow(name, () => {
+      if ((name === "visit" || name === "docs") && !V.active && !V.completed) V.start();
+      ROOT.innerHTML = SCREENS[name]();
+    });
+  });
+  const rerender = () => SCREENS[K.screen] && (ROOT.innerHTML = SCREENS[K.screen]());
+  // 指導の画面を開いたら「指導をした」とみなす（デモ）。時刻は録音から
+  K.onShow("guide", () => V.active && (V.guideOpened = true));
+
+  // 来院を完了したら、患者詳細（巻物）の 11/28 に来院のまとめを足す
+  K.onShow("patient", () => {
+    if (!V.completed) return;
+    const h3 = $$("li[data-plugin-ui] h3", ROOT).find((h) => txt(h).startsWith("2026/11/28"));
+    const li = h3?.closest("li");
+    if (!li || li.querySelector("[data-visit-sum]")) return;
+    li.insertAdjacentHTML(
+      "beforeend",
+      `<div data-visit-sum>${visitBlock({ icon: "brush", name: "指導の記録", chip: `${T.guideS}〜${T.guideE}（16分）`, chipCls: "bg-emerald-50 text-emerald-700", body: `${guideNote()}　<b>目標：</b>${K.guide.goal || "—"}`, open: ["guide", "指導記録を開く"] })}
+       ${visitBlock({ icon: "file-text", name: "書類", chip: "確定 2件", chipCls: "bg-emerald-50 text-emerald-700", body: "歯科衛生士の業務記録・歯科衛生実地指導の文書（患者さんにお渡し済み）", open: ["docs", "書類を開く"] })}
+       ${V.handover || V.consults.length ? visitBlock({ icon: "note", name: "申し送り", chip: "次回に表示", chipCls: "bg-amber-50 text-amber-700", body: `${V.handover || ""}${V.consults.length ? `<div class="mt-1 text-xs text-rose-600">ドクターに相談：${V.consults.map((c) => c.sites.map((x) => H.siteName(x.p, x.pt)).join("、")).join(" ／ ")}</div>` : ""}` }) : ""}</div>`
+    );
+  });
+
+  /* ───────── 入力 ───────── */
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "handover") V.handover = e.target.value;
+    if (e.target.id === "docGoal") K.guide.goal = e.target.value;
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "handover" || e.target.id === "docGoal") rerender();
+  });
+
+  /* ───────── クリック ───────── */
+  K.onClick((e) => {
+    const t = e.target;
+    const scr = K.screen;
+    const btn = t.closest("button");
+
+    if (MODAL.contains(t)) {
+      if (!["visit", "docs", "inbox"].includes(scr)) return false;
+      const title = txt(MODAL.querySelector(".text-lg.font-bold"));
+      if (title === "検査担当を選ぶ" && btn && !btn.getAttribute("aria-label") && txt(btn) !== "キャンセル") {
+        K.state.staff = txt(btn);
+        K.closeModal();
+        rerender();
+        return true;
+      }
+      const chip = t.closest("[data-hchip],[data-csite]");
+      if (chip) {
+        const on = chip.getAttribute("aria-pressed") !== "true";
+        chip.setAttribute("aria-pressed", on);
+        chip.className = TOGGLE(on);
+        return true;
+      }
+      if (btn?.dataset.act === "health-save") {
+        const chosen = $$("[data-hchip][aria-pressed=true]", MODAL).map((b) => b.dataset.hchip);
+        V.health = "changed";
+        V.healthNote = [chosen.join("・"), $("#healthNote", MODAL).value].filter(Boolean).join("　") || "（内容は録音から）";
+        K.closeModal();
+        rerender();
+        K.toast("体調の変化を記録しました");
+        return true;
+      }
+      if (btn?.dataset.act === "consult-send") {
+        const sites = $$("[data-csite][aria-pressed=true]", MODAL).map((b) => {
+          const [p, pt] = b.dataset.csite.split(":");
+          return { p, pt };
+        });
+        if (!sites.length) return K.toast("相談する部位を選んでください"), true;
+        const msg = $("#consultMsg", MODAL).value;
+        V.consults.push({ sites, msg });
+        K.inbox.unshift({ id: `c${Date.now()}`, mine: true, at: "11/28", from: K.state.staff, patient: "0001 山田 一郎 様", title: `${sites.map((x) => H.siteName(x.p, x.pt)).join("、")} SRP 後も深い`, msg, sites, status: "open" });
+        K.closeModal();
+        rerender();
+        K.toast("院長の「院内の連絡」に送りました");
+        return true;
+      }
+      return false;
+    }
+
+    if (!["visit", "docs", "inbox"].includes(scr)) return false;
+    const a = btn?.dataset.act;
+
+    // 共通: 担当・保存（自動で保存されている）
+    if (a === "staff") return K.openModal("staff"), true;
+    if (a === "save") return K.toast("入力はその場で保存されています"), true;
+
+    if (scr === "visit" || scr === "docs") {
+      const seg = t.closest("[data-seg=interval] button");
+      if (seg) {
+        V.nextInterval = seg.dataset.v;
+        rerender();
+        return true;
+      }
+      if (a === "rec") {
+        V.rec = !V.rec;
+        rerender();
+        K.toast(V.rec ? "録音を再開しました" : "録音を一時停止しました（この間は書類に使われません）");
+        return true;
+      }
+      if (a === "health-same") {
+        V.health = "same";
+        rerender();
+        K.toast("体調・服薬：変わりなし");
+        return true;
+      }
+      if (a === "health-edit") return healthModal(), true;
+      if (a === "open-exam") {
+        K.state.quad.exam = "ur";
+        K.go("exam");
+        return true;
+      }
+      if (a === "new-exam") {
+        K.state.quad.examnew = "ur";
+        K.go("examnew");
+        return true;
+      }
+      if (a === "consult") return consultModal(), true;
+      const docBtn = t.closest("[data-doc]");
+      if (docBtn) {
+        V.docSel = docBtn.dataset.doc;
+        if (scr === "docs") rerender();
+        else K.go("docs");
+        return true;
+      }
+      if (a === "use-goal") {
+        K.guide.goal = GOAL_CANDIDATE;
+        rerender();
+        K.toast("録音の候補を目標に入れました");
+        return true;
+      }
+      if (a === "confirm") {
+        const miss = missingOf(V.docSel);
+        if (miss.length) return K.toast(`足りない項目があります：${miss.join("・")}`), true;
+        V.confirmed[V.docSel] = true;
+        const next = V.docSel === "record" && !V.confirmed.guide ? "guide" : V.docSel === "guide" && !V.confirmed.record ? "record" : V.docSel;
+        K.toast("確定しました");
+        V.docSel = next;
+        rerender();
+        return true;
+      }
+      if (a === "unconfirm") {
+        V.confirmed[V.docSel] = false;
+        rerender();
+        return true;
+      }
+      if (a === "print") return K.toast("印刷用の PDF を作りました（デモ）"), true;
+      if (a === "finish") {
+        if (!(V.confirmed.record && V.confirmed.guide)) {
+          V.docSel = !V.confirmed.record ? "record" : "guide";
+          K.go("docs");
+          K.toast("書類を確認・確定してから完了します");
+          return true;
+        }
+        V.completed = true;
+        V.active = false;
+        K.perio.saved = true;
+        K.go("patient");
+        K.toast("来院を完了しました。申し送りは次回の来院の最初に出ます");
+        return true;
+      }
+    }
+
+    if (scr === "inbox") {
+      const msgBtn = t.closest("[data-msg]");
+      if (msgBtn) {
+        inboxSel = msgBtn.dataset.msg;
+        rerender();
+        return true;
+      }
+      const rp = t.closest("[data-reply]");
+      if (rp) {
+        $$("[data-reply]", ROOT).forEach((b) => {
+          const on = b === rp;
+          b.setAttribute("aria-pressed", on);
+          b.className = TOGGLE(on);
+        });
+        return true;
+      }
+      if (a === "send-reply") {
+        const m = K.inbox.find((x) => x.id === inboxSel);
+        const chosen = $("[data-reply][aria-pressed=true]", ROOT)?.dataset.reply || "";
+        const extra = $("#replyText", ROOT).value.trim();
+        const reply = [chosen, extra].filter(Boolean).join("。");
+        if (!reply) return K.toast("返事を選ぶか書いてください"), true;
+        m.status = "replied";
+        m.reply = reply;
+        rerender();
+        K.toast("返事を送りました。衛生士の画面に出ます");
+        return true;
+      }
+      if (a === "open-patient") return K.go("patient"), true;
     }
     return false;
   });
