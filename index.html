@@ -52,9 +52,9 @@ body.present #demoMenu { display: none; }
 body[data-step="1"] [data-smin="2"], body[data-step="1"] [data-smin="3"], body[data-step="1"] [data-smin="4"],
 body[data-step="2"] [data-smin="3"], body[data-step="2"] [data-smin="4"],
 body[data-step="3"] [data-smin="4"] { display: none !important; }
-body[data-step="1"] :is([data-go="docs"], [data-go="visit"], [data-go="inbox"], [data-go="media"], [data-go="explain"], [data-go="report"], a[href="/inbox"]),
-body[data-step="2"] :is([data-go="visit"], [data-go="inbox"], [data-go="media"], [data-go="explain"], [data-go="report"], a[href="/inbox"]),
-body[data-step="3"] :is([data-go="media"], [data-go="explain"], [data-go="report"]) { display: none !important; }
+body[data-step="1"] :is([data-go="inbox"], [data-go="media"], [data-go="explain"], [data-go="report"], a[href="/inbox"]),
+body[data-step="2"] :is([data-go="inbox"], [data-go="media"], [data-go="explain"], [data-go="report"], a[href="/inbox"]),
+body[data-step="3"] :is([data-go="inbox"], [data-go="report"], a[href="/inbox"]) { display: none !important; }
 
 #stepSw { margin: 0 0 6px; padding: 10px; border-radius: 12px; background: #f3f1fd; }
 #stepSw .lab { font-size: 11px; font-weight: 700; color: #4f39f6; margin-bottom: 6px; }
@@ -79,7 +79,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
 <div id="stepSw">
 <div class="lab">開発のステップ</div>
 <div class="btns"><button type="button" data-setstep="1">1</button><button type="button" data-setstep="2">2</button><button type="button" data-setstep="3">3</button><button type="button" data-setstep="4">4</button></div>
-<p class="desc" data-desc="1">プロービング検査（音声入力あり）＋衛生士のサブカルテ（音声入力・録音なし）</p><p class="desc" data-desc="2">1 ＋ サブカルテの音声入力・保険の書類の自動作成</p><p class="desc" data-desc="3">2 ＋ 来院・書類・連絡</p><p class="desc" data-desc="4">3 ＋ メディア・説明・レポート</p>
+<p class="desc" data-desc="1">今日の診療の流れ（新規登録 → 本日の内容 → P検・SRP・OHI・清掃／予防ケア → 患者説明 → 確認）を手入力で</p><p class="desc" data-desc="2">1 ＋ 音声入力・書類の AI 下書き</p><p class="desc" data-desc="3">2 ＋ メディア連携（患者説明で写真・X線・マイクロ）</p><p class="desc" data-desc="4">3 ＋ 全録 → 説明の記録・書類・患者用レポート</p>
 </div>
 <h2 data-smin="1">入口・オーナー</h2>
 <a href="#entry" data-go="entry" data-smin="1" data-new="1">入口</a>
@@ -96,20 +96,24 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
 <a href="#compare" data-go="compare" data-smin="1" data-new="1">検査の比較</a>
 <a href="#examnew" data-go="examnew" data-smin="1" data-new="1">検査（新しい検査）</a>
 <a href="#exam" data-go="exam" data-smin="1" data-new="1">検査（11/21 を開く）</a>
-<h2 data-smin="1">衛生士のサブカルテ</h2>
-<a href="#plugins" data-go="plugins" data-smin="1" data-new="1">プラグインの管理（オーナー）</a>
-<a href="#perio" data-go="perio" data-smin="1" data-new="1">処置の記録（SRP・PMTC など）</a>
-<a href="#guide" data-go="guide" data-smin="1" data-new="1">OHI（指導）</a>
-<a href="#risk" data-go="risk" data-smin="1" data-new="1">リスクとリコール間隔の目安</a>
-<h2 data-smin="2">保険の書類（ステップ2）</h2>
-<a href="#docs" data-go="docs" data-smin="2" data-new="2">保険の書類（自動で作成）</a>
-<h2 data-smin="3">来院・書類・連絡（ステップ3）</h2>
-<a href="#visit" data-go="visit" data-smin="3" data-new="3">今日の来院</a>
-<a href="#inbox" data-go="inbox" data-smin="3" data-new="3">院内の連絡（院長）</a>
-<h2 data-smin="4">メディア・説明・レポート（ステップ4）</h2>
-<a href="#media" data-go="media" data-smin="4" data-new="4">メディア庫（picmoR）</a>
-<a href="#explain" data-go="explain" data-smin="4" data-new="4">患者説明（説明の記録）</a>
+<h2 data-smin="1">今日の診療（衛生士）</h2>
+<a href="#register" data-go="register" data-smin="1" data-new="1">① 新規患者登録</a>
+<a href="#today" data-go="today" data-smin="1" data-new="1">② 本日の内容を選ぶ</a>
+<a href="#examnew" data-go="examnew" data-smin="1" data-new="1">③ P検</a>
+<a href="#perio" data-go="perio" data-smin="1" data-new="1">③ SRP</a>
+<a href="#guide" data-go="guide" data-smin="1" data-new="1">③ OHI（歯列のイラスト）</a>
+<a href="#care" data-go="care" data-smin="1" data-new="1">③ 清掃・予防ケア</a>
+<a href="#talk" data-go="talk" data-smin="1" data-new="1">④ 患者説明・渡す資料</a>
+<a href="#wrap" data-go="wrap" data-smin="1" data-new="1">⑤ 確認（記録・算定・書類）</a>
+<h2 data-smin="1">オーナー</h2>
+<a href="#plugins" data-go="plugins" data-smin="1" data-new="1">プラグインの管理</a>
+<a href="#risk" data-go="risk" data-smin="1" data-new="1">リスクとリコール間隔（任意）</a>
+<h2 data-smin="3">メディア連携（ステップ3）</h2>
+<a href="#media" data-go="media" data-smin="3" data-new="3">メディア庫（picmoR）</a>
+<a href="#explain" data-go="explain" data-smin="3" data-new="3">picmoR のビューワー</a>
+<h2 data-smin="4">全録・レポート（ステップ4）</h2>
 <a href="#report" data-go="report" data-smin="4" data-new="4">患者用レポート</a>
+<a href="#inbox" data-go="inbox" data-smin="4" data-new="4">院内の連絡（院長）</a>
 <div class="note"><b>iPad で全画面</b>：URL の末尾に <b>#present</b> を付けると、この一覧を消して実画面だけになります。ステップは入口の画面の下でも切り替えられます（URL なら <b>#present&amp;step=2</b>）。</div>
 </nav>
 <div id="stage"><div id="frame"><div id="root"></div><div id="modalRoot"></div><div id="toastRoot"></div></div></div>
@@ -168,7 +172,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
 <!-- 衛生士プラグイン（企画デモ）。画面の中身は src/plugins.js が作る。
      左の画面一覧に足す項目（build.py が読む）: [見出し, [[画面, 表示名, ステップ], ...]] -->
 <!--MENU
-[["衛生士のサブカルテ", [["plugins", "プラグインの管理（オーナー）", 1], ["perio", "処置の記録（SRP・PMTC など）", 1], ["guide", "OHI（指導）", 1], ["risk", "リスクとリコール間隔の目安", 1]]], ["保険の書類（ステップ2）", [["docs", "保険の書類（自動で作成）", 2]]], ["来院・書類・連絡（ステップ3）", [["visit", "今日の来院", 3], ["inbox", "院内の連絡（院長）", 3]]], ["メディア・説明・レポート（ステップ4）", [["media", "メディア庫（picmoR）", 4], ["explain", "患者説明（説明の記録）", 4], ["report", "患者用レポート", 4]]]]
+[["今日の診療（衛生士）", [["register", "① 新規患者登録", 1], ["today", "② 本日の内容を選ぶ", 1], ["examnew", "③ P検", 1], ["perio", "③ SRP", 1], ["guide", "③ OHI（歯列のイラスト）", 1], ["care", "③ 清掃・予防ケア", 1], ["talk", "④ 患者説明・渡す資料", 1], ["wrap", "⑤ 確認（記録・算定・書類）", 1]]], ["オーナー", [["plugins", "プラグインの管理", 1], ["risk", "リスクとリコール間隔（任意）", 1]]], ["メディア連携（ステップ3）", [["media", "メディア庫（picmoR）", 3], ["explain", "picmoR のビューワー", 3]]], ["全録・レポート（ステップ4）", [["report", "患者用レポート", 4], ["inbox", "院内の連絡（院長）", 4]]]]
 -->
 
 <script id="seed-exams" type="application/json">{"toothInfo":{"17":{"rr":true},"18":{"mis":true},"28":{"mis":true},"36":{"imp":true},"38":{"mis":true},"48":{"pi":true},"65":{"milk":true}},"exams":[{"startedAt":"2026-06-01T01:00:00.000Z","note":"初回検査","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"12":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"13":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"14":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"15":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"16":{"pd6":{"mb":5,"b":4,"db":6,"ml":5,"l":4,"dl":6},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"sup6":{"db":1},"tm":{"one":2},"fi":{"b":2}},"17":{"pd6":{"mb":4,"b":4,"db":4,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"22":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"24":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1}},"26":{"pd6":{"mb":5,"b":4,"db":5,"ml":5,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":4,"b":3,"db":4,"ml":5,"l":3,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0}},"32":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"33":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"34":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"35":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"36":{"pd6":{"mb":5,"b":3,"db":4,"ml":4,"l":4,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":4,"b":4,"db":4,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"42":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"43":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":1}},"44":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":1,"dl":0}},"45":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":1}},"46":{"pd6":{"mb":5,"b":4,"db":5,"ml":6,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"sup6":{"ml":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":4,"b":3,"db":5,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":5,"b":3,"db":4,"ml":4,"l":4,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":1,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}}}},{"startedAt":"2026-08-30T01:00:00.000Z","note":"再評価","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"12":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"13":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"14":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"15":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"16":{"pd6":{"mb":4,"b":3,"db":5,"ml":4,"l":3,"dl":5},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":2}},"17":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":1,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1}},"22":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0}},"24":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1}},"26":{"pd6":{"mb":3,"b":3,"db":4,"ml":3,"l":3,"dl":4},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"pcr6":{"mb":0,"b":1,"db":1,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"32":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"33":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1}},"34":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"35":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"36":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":0}},"42":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"43":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":1}},"44":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":1,"l":0,"dl":0}},"45":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"46":{"pd6":{"mb":4,"b":3,"db":4,"ml":5,"l":3,"dl":4},"bop6":{"mb":1,"b":0,"db":1,"ml":1,"l":0,"dl":1},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":1,"dl":1},"gr1":{"one":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":3,"b":2,"db":4,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":1,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}}}},{"startedAt":"2026-11-21T01:00:00.000Z","note":"定期検診","examData":{"11":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"12":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"13":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0}},"14":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"15":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"16":{"pd6":{"mb":5,"b":4,"db":7,"ml":5,"l":4,"dl":6},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"sup6":{"db":1},"tm":{"one":2},"fi":{"b":2}},"17":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"21":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0}},"22":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"23":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"24":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1}},"26":{"pd6":{"mb":3,"b":2,"db":3,"ml":3,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"fi":{"b":1}},"27":{"pd6":{"mb":3,"b":2,"db":3,"ml":4,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":0,"dl":0},"gr1":{"one":1}},"31":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":0,"dl":0}},"32":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"33":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1}},"34":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"35":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"36":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"37":{"pd6":{"mb":3,"b":3,"db":3,"ml":3,"l":2,"dl":4},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":1},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1},"gr1":{"one":1}},"41":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0}},"42":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}},"43":{"pd6":{"mb":2,"b":2,"db":2,"ml":3,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":1}},"44":{"pd6":{"mb":3,"b":2,"db":2,"ml":2,"l":2,"dl":2},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":0,"ml":1,"l":0,"dl":0}},"45":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":1,"db":0,"ml":0,"l":1,"dl":0}},"46":{"pd6":{"mb":5,"b":4,"db":5,"ml":6,"l":4,"dl":5},"bop6":{"mb":1,"b":1,"db":1,"ml":1,"l":1,"dl":1},"pcr6":{"mb":0,"b":0,"db":0,"ml":0,"l":1,"dl":0},"gr1":{"one":1},"sup6":{"ml":1},"tm":{"one":1},"fi":{"b":1}},"47":{"pd6":{"mb":2,"b":2,"db":3,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":1},"gr1":{"one":1},"fi":{"b":1}},"48":{"pd6":{"mb":4,"b":2,"db":3,"ml":3,"l":3,"dl":3},"bop6":{"mb":1,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":1,"b":0,"db":0,"ml":1,"l":0,"dl":0},"gr1":{"one":1}},"65":{"pd6":{"mb":2,"b":2,"db":2,"ml":2,"l":2,"dl":3},"bop6":{"mb":0,"b":0,"db":0,"ml":0,"l":0,"dl":0},"pcr6":{"mb":0,"b":0,"db":1,"ml":0,"l":0,"dl":0}}}}]}
@@ -221,13 +225,13 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   }
 
   /* ───────────────── 開発のステップ ─────────────────
-   * 1: プロービング検査（音声入力あり）＋衛生士のサブカルテ（音声入力・録音なし）
-   * 2: 1 ＋ サブカルテの音声入力・保険の書類の自動作成
-   * 3: 2 ＋ 来院・書類・連絡
-   * 4: 3 ＋ メディア・説明・レポート
+   * 1: 今日の診療の流れ（新規登録 → 本日の内容 → P検・SRP・OHI・清掃／予防ケア → 患者説明 → 確認）を手入力で
+   * 2: 1 ＋ 音声入力・書類の AI 下書き
+   * 3: 2 ＋ メディア連携（患者説明で写真・X線・マイクロ）
+   * 4: 3 ＋ 全録 → 説明の記録・書類・患者用レポート・院内の連絡
    * 画面や部品は data-smin="N"（N 以上で出す）、画面は SCREEN_STEP で出し分ける（隠すのは demo.css） */
-  const SCREEN_STEP = { docs: 2, visit: 3, inbox: 3, media: 4, explain: 4, report: 4 };
-  const STEP_NAME = { 2: "保険の書類", 3: "来院・書類・連絡", 4: "メディア・説明・レポート" };
+  const SCREEN_STEP = { media: 3, explain: 3, report: 4, inbox: 4, visit: 4, docs: 4 };
+  const STEP_NAME = { 2: "音声入力・書類の AI 下書き", 3: "メディア連携", 4: "全録・患者用レポート" };
   KOEMO.SCREEN_STEP = SCREEN_STEP;
   KOEMO.step = 1;
   KOEMO.stepOk = (name) => (SCREEN_STEP[name] || 1) <= KOEMO.step;
@@ -1102,7 +1106,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
     saved: false,
   });
   // エンドは先生用の単体試作で固めてから戻す（2026-12-14 にデモから外した）
-  const plugins = (K.plugins = { perio: true, guide: true, risk: true, endo: false });
+  const plugins = (K.plugins = { perio: true, care: true, guide: true, risk: true, endo: false });
 
   const blocks = () => (P.blk === 6 ? BLOCKS6 : BLOCKS4);
   const sitesOf = (p) => [...bucPts(p), ...linPts(p)];
@@ -1997,9 +2001,10 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   /* ───────── プラグインの管理（オーナー） ───────── */
   // 衛生士サブカルテの中の機能（医院ごとにオン・オフ）
   const HYG_SUB = [
-    { id: "perio", name: "処置の記録（SRP・SPT の一回り）", desc: "直近の検査を下に敷いて、どこを・いつ・何をしたか。一回りの進み具合と処置後の反応", icon: "progress-check", screen: "perio" },
-    { id: "guide", name: "OHI（指導の記録）", desc: "歯式の図に磨き残し・勧めた用具・歯間ブラシのサイズ・一言コメント。そのまま患者さんに渡せる1枚に", icon: "brush", screen: "guide" },
-    { id: "risk", name: "リスクとリコール間隔", desc: "検査と問診の値を医院の基準にあてはめた間隔の目安", icon: "shield-check", screen: "risk" },
+    { id: "perio", name: "SRP", desc: "使った器具（超音波・ハンド・両方）と部位（ブロックか歯）。直近の P検の深さを見ながら", icon: "progress-check", screen: "perio" },
+    { id: "guide", name: "OHI（口腔衛生指導）", desc: "歯列のイラストで、どの歯間（頬側・舌側）に何の器具とサイズを勧めたか。直近の P検のプラークを参考に表示", icon: "brush", screen: "guide" },
+    { id: "care", name: "清掃・予防ケア", desc: "PMTC（器具・ペーストの RDA）・トリートメント剤・フッ化物（ゲル＝全体／バーニッシュ＝部分）", icon: "sparkles", screen: "care" },
+    { id: "risk", name: "リスクとリコール間隔（任意）", desc: "検査と問診の値を医院の基準にあてはめた間隔の目安", icon: "shield-check", screen: "risk" },
   ];
   const PLG_LIST = [
     { id: "probing", name: "プロービング検査", desc: "検査表・音声入力・比較。", status: "利用中", fixed: true, icon: "dental", role: "衛生士" },
@@ -2012,10 +2017,10 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
     { id: "oral", name: "口腔機能（低下症・発達不全症）", desc: "7項目の検査と訓練の記録。", status: "構想", icon: "chart-line", role: "衛生士" },
   ];
   const HYG_DESC = {
-    1: "処置（SRP・縁上・PMTC・フッ化物）・OHI（指導）・リスクとリコール間隔をタップで記録します。",
-    2: "処置・OHI・リスクをタップか音声で記録。記録から保険の書類（業務記録・実地指導の文書）を自動で作ります。",
-    3: "衛生士の来院を1本で。処置・指導・リスクと、衛生士の書類（業務記録・実地指導の文書）のテンプレート。",
-    4: "衛生士の来院を1本で。処置・指導・リスクと、衛生士の書類のテンプレート、患者用レポートの部品。",
+    1: "今日の診療（本日の内容 → P検・SRP・OHI・清掃／予防ケア → 患者説明 → 確認）をタップと手入力で記録します。",
+    2: "1 に、各記録のメモの音声入力と、記録から保険の書類（業務記録など）の AI 下書きが加わります。",
+    3: "2 に、患者説明で picmoR の写真・X線・マイクロと検査結果を並べる機能が加わります。",
+    4: "3 に、全録（録音と時刻）から書類・説明の記録・患者用レポートを作る機能が加わります。",
   };
   function pluginsScreen() {
     PLG_LIST.find((p) => p.id === "hygiene").desc = HYG_DESC[K.step];
@@ -2030,14 +2035,14 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
     return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
       ${ownerHeader("プラグイン", "puzzle")}
       <div class="min-h-0 flex-1"><div class="h-full overflow-y-auto bg-violet-50"><div class="mx-auto max-w-5xl px-8 pt-6 pb-12">
-        <div class="rounded-2xl border border-neutral-200 bg-white p-6"><h2 class="font-bold text-neutral-800">医院で使う機能を選ぶ</h2><p class="mt-2 text-sm text-neutral-500">ベースに、医院で必要なプラグインを足して使います。入れた機能は${K.step >= 3 ? "「今日の来院」と" : ""}患者詳細（巻物）に出ます。外しても、記録したデータは消えません。</p>
-          <div class="mt-4 rounded-xl bg-violet-50 px-4 py-3"><div class="text-xs font-bold text-violet-700">ベース（どの医院にも入っている）</div><div class="mt-2 flex flex-wrap gap-1.5">${[["患者・巻物", 1], ["書類のエンジン", 2], ["今日の来院", 3], ["体調・服薬", 3], ["申し送り・院内の連絡", 3], ["録音と時刻", 3], ["メディア庫（picmoR）", 4], ["患者説明（説明の記録）", 4], ["患者用レポート・患者アプリ", 4]].filter(([, n]) => n <= K.step).map(([x]) => x).map((x) => `<span class="rounded-full bg-white px-2 py-0.5 text-xs text-neutral-700">${x}</span>`).join("")}</div></div></div>
+        <div class="rounded-2xl border border-neutral-200 bg-white p-6"><h2 class="font-bold text-neutral-800">医院で使う機能を選ぶ</h2><p class="mt-2 text-sm text-neutral-500">ベースに、医院で必要なプラグインを足して使います。入れた機能は「本日の内容」と患者詳細（巻物）に出ます。外しても、記録したデータは消えません。</p>
+          <div class="mt-4 rounded-xl bg-violet-50 px-4 py-3"><div class="text-xs font-bold text-violet-700">ベース（どの医院にも入っている）</div><div class="mt-2 flex flex-wrap gap-1.5">${[["患者・巻物", 1], ["今日の診療の流れ", 1], ["患者説明・渡す資料", 1], ["書類のエンジン", 1], ["音声入力（AI）", 2], ["メディア庫（picmoR）", 3], ["録音と時刻（全録）", 4], ["説明の記録", 4], ["患者用レポート・患者アプリ", 4], ["院内の連絡", 4]].filter(([, n]) => n <= K.step).map(([x]) => x).map((x) => `<span class="rounded-full bg-white px-2 py-0.5 text-xs text-neutral-700">${x}</span>`).join("")}</div></div></div>
         <ul class="mt-4 flex flex-col gap-3">${PLG_LIST.map((p) => {
           const on = p.fixed || (p.sub ? p.sub.some((s) => plugins[s.id]) : plugins[p.id]);
           return `<li class="rounded-2xl border border-neutral-200 bg-white p-5"><div class="flex items-center gap-4">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-500">${ic(p.icon, 22)}</span>
             <div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="font-bold text-neutral-800">${p.name}</span><span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">${p.role}</span><span class="rounded-full px-2 py-0.5 text-xs font-bold ${chip(p.status)}">${p.status}</span></div><p class="mt-1 text-sm text-neutral-500">${p.desc}</p></div>
-            ${p.sub ? `<button type="button" data-go="visit" class="${BTN}">今日の来院を見る</button>` : ""}
+            ${p.sub ? `<button type="button" data-flowstart class="${BTN}">今日の診療を見る</button>` : ""}
             ${p.open ? `<button type="button" data-go="${p.open[0]}" class="${BTN}">${p.open[1]}</button>` : ""}
             ${p.sub || p.toggle ? SWITCH(on, `plg-${p.id}`) : `<span class="w-9 text-center text-xs text-neutral-400">${p.fixed ? "標準" : ""}</span>`}
           </div>${
@@ -2089,11 +2094,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
       const tt = totals();
       ul0.insertAdjacentHTML(
         "beforebegin",
-        `<div data-plugin-ui data-course class="mb-4 rounded-xl border border-indigo-200 bg-white px-4 py-3"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-xs font-bold text-neutral-500">治療の一連</span><span class="text-sm font-bold text-neutral-800">歯周治療</span>${stageStepper("SPT")}<span class="text-xs text-neutral-500">一回りの残り <b class="text-amber-700">${tt.rest}部位</b>${tt.next ? `（次は ${tt.next.name}）` : ""}</span><span class="ml-auto flex items-center gap-1">${
-          K.step >= 3
-            ? `<button type="button" data-go="media" class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("photo", 14)}メディア庫</button><button type="button" data-go="visit" class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}${K.visit?.completed ? "今日の来院（完了）を見る" : K.visit?.active ? "今日の来院に戻る（途中）" : "今日の来院を始める"}</button>`
-            : `${plugins.guide ? `<button type="button" data-go="guide" class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("brush", 14)}OHI（指導）</button>` : ""}${plugins.risk ? `<button type="button" data-go="risk" class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("shield-check", 14)}リスク</button>` : ""}<button type="button" data-go="docs" class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("file-text", 14)}保険の書類</button><button type="button" data-go="perio" class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("progress-check", 14)}今日の処置を記録する</button>`
-        }</span></div>${plugins.endo ? "" : `<div class="mt-1 text-xs text-neutral-400">ほかのプラグインを入れると、エンド（患歯ごと）・矯正などのコースもここに並びます</div>`}</div>`
+        `<div data-plugin-ui data-course class="mb-4 rounded-xl border border-indigo-200 bg-white px-4 py-3"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-xs font-bold text-neutral-500">治療の一連</span><span class="text-sm font-bold text-neutral-800">歯周治療</span>${stageStepper("SPT")}<span class="text-xs text-neutral-500">一回りの残り <b class="text-amber-700">${tt.rest}部位</b>${tt.next ? `（次は ${tt.next.name}）` : ""}</span><span class="ml-auto flex items-center gap-1">${K.step >= 3 ? `<button type="button" data-go="media" class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-700 hover:bg-violet-50">${ic("photo", 14)}メディア庫</button>` : ""}<button type="button" data-flowstart class="inline-flex items-center gap-1 rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">${ic("list-check", 14)}${K.flow?.done && !K.flow.patient.isNew ? "今日の診療（終了）を見る" : K.flow?.active && !K.flow.patient.isNew ? "今日の診療に戻る" : "今日の診療を始める"}</button></span></div>${plugins.endo ? "" : `<div class="mt-1 text-xs text-neutral-400">ほかのプラグインを入れると、エンド（患歯ごと）・矯正などのコースもここに並びます</div>`}</div>`
       );
     }
     if (plugins.perio) {
@@ -2127,13 +2128,9 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   function decorateNewRecord() {
     const form = MODAL.querySelector("form");
     if (!form || form.querySelector("[data-plugin-ui]")) return;
-    const kinds = K.step >= 3 ? [["visit", "今日の来院（まとめて進める）"], ["probing", "プロービング検査だけ"]] : [["probing", "プロービング検査"]];
-    if (plugins.perio) kinds.push(["perio", "歯周治療の処置（SRP・SPT）"]);
-    if (plugins.guide) kinds.push(["guide", "OHI（指導）"]);
-    if (plugins.risk) kinds.push(["risk", "リスクとリコール間隔"]);
+    const kinds = [["flow", "今日の診療（内容を選んで進める）"], ["probing", "プロービング検査だけ"]];
     if (plugins.endo) kinds.push(["endo", "エンド（根管治療）の来院"]);
-    if (kinds.length === 1) return;
-    newKind = K.step >= 3 ? "visit" : "probing";
+    newKind = "flow";
     form.insertAdjacentHTML(
       "afterbegin",
       `<div data-plugin-ui class="mb-4"><div class="text-sm text-neutral-800">記録の種類</div><div class="mt-1 flex flex-wrap gap-2">${kinds
@@ -2155,7 +2152,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
     const old = iconWrap.querySelector("svg");
     iconWrap.innerHTML = ic("puzzle", Number(old?.getAttribute("width") || 24));
     src.after(a);
-    if (K.step < 3) return;
+    if (K.step < 4) return;
     const b = src.cloneNode(true);
     b.setAttribute("href", "/inbox");
     const lv = [...b.querySelectorAll("span.block")];
@@ -2174,7 +2171,8 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   K.hyg = { treatList, treatCount, detailText, EX, EX_DATE, INFO, BLOCKS6, TREAT, tr, totals, blockStat, blocks, reactions, siteName, toothName, sitesOf, need, key, pd, bop, missing, pcrOf, riskStats, riskRules, UPPER, LOWER, toothNo, act };
 
   /* ───────── 画面の登録 ───────── */
-  const SCREENS = { perio: perioScreen, guide: guideScreen, risk: riskScreen, plugins: pluginsScreen };
+  // SRP（perio）・OHI（guide）は 12/15 に作り直した（src/flow.js：今日の診療の流れ）。ここの perioScreen・guideScreen は旧版で使っていない
+  const SCREENS = { risk: riskScreen, plugins: pluginsScreen };
   Object.keys(SCREENS).forEach((name) => {
     const t = document.createElement("template");
     t.id = `s-${name}`;
@@ -2188,7 +2186,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   K.onShow("patient", decoratePatient);
   // 検査の比較に、同じ2回の口腔内写真（5枚法）を並べる入口（12/11 大野さん：「こんなに歯肉が変わった」を見せたい）
   K.onShow("compare", () => {
-    if (!K.viewer || K.step < 4 || ROOT.querySelector("[data-cmpphoto]")) return;
+    if (!K.viewer || K.step < 3 || ROOT.querySelector("[data-cmpphoto]")) return;
     const bar = [...ROOT.querySelectorAll("div")].find((d) => d.className.includes("border-b") && txt(d).startsWith("表示する検査項目"));
     if (!bar) return;
     const views = [["front", "正面"], ["right", "右側"], ["left", "左側"], ["upper", "上顎"], ["lower", "下顎"]];
@@ -2204,10 +2202,10 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   K.onShow("owner", decorateOwner);
   // 入口の画面の下に、デモ用の「開発のステップ」の切り替え（iPad の全画面でも切り替えられるように）
   const STEP_DESC = {
-    1: "プロービング検査（音声入力あり）＋ 衛生士のサブカルテ（タップで記録）",
-    2: "＋ サブカルテの音声入力・保険の書類の自動作成",
-    3: "＋ 今日の来院・書類・院内の連絡（録音と時刻）",
-    4: "＋ メディア庫・患者説明・患者用レポート",
+    1: "今日の診療の流れ（新規登録 → 本日の内容 → P検・SRP・OHI・清掃／予防ケア → 患者説明 → 確認）を手入力で",
+    2: "＋ 音声入力（各記録のメモ）・書類の AI 下書き",
+    3: "＋ メディア連携（患者説明で写真・X線・マイクロと検査結果を並べる）",
+    4: "＋ 全録（録音と時刻）→ 説明の記録・書類・患者用レポート",
   };
   K.onShow("entry", () => {
     const card = ROOT.querySelector(".w-md");
@@ -2276,7 +2274,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
       const title = txt(MODAL.querySelector(".text-lg.font-bold"));
       const btn = t.closest("button");
       // プラグインの画面で検査担当を選び直したとき（実機のモーダルを借りている）
-      if (title === "検査担当を選ぶ" && btn && !btn.getAttribute("aria-label") && ["perio", "guide", "risk"].includes(K.screen)) {
+      if (title === "検査担当を選ぶ" && btn && !btn.getAttribute("aria-label") && ["risk"].includes(K.screen)) {
         K.state.staff = txt(btn);
         K.closeModal();
         ROOT.innerHTML = SCREENS[K.screen]();
@@ -2292,8 +2290,12 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
         e.preventDefault();
         const sel = MODAL.querySelector("select");
         if (sel && sel.value) K.state.staff = sel.options[sel.selectedIndex].text;
-        if (newKind === "perio") P.today = {};
         K.closeModal();
+        if (newKind === "flow") {
+          K.flow.begin();
+          K.go("today");
+          return true;
+        }
         if (newKind === "visit") K.visit?.start?.();
         if (newKind === "endo") {
           K.visit?.setRole?.("dr");
@@ -2358,7 +2360,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
       return false;
     }
 
-    if (!["perio", "guide", "risk", "plugins"].includes(scr)) return false;
+    if (!["risk", "plugins"].includes(scr)) return false;
     const btn = t.closest("button");
     const actName = btn?.dataset.act;
 
@@ -3152,7 +3154,7 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
   });
   // ホーム：院内の連絡（返事待ちの数）
   K.onShow("home", () => {
-    if (K.step < 3) return;
+    if (K.step < 4) return;
     const w = ROOT.querySelector('header a[href="/wallet"]');
     if (!w || ROOT.querySelector('header a[href="/inbox"]')) return;
     const n = K.inbox.filter((m) => m.status !== "replied").length;
@@ -4411,6 +4413,1141 @@ body[data-step="2"] #demoMenu a[data-new="2"]::after, body[data-step="3"] #demoM
 
 </script>
 <script>
+
+</script>
+<script>
+/* 今日の診療（衛生士）の流れ — 2026-12-15
+ *
+ *   ① 新規患者登録 → ② 本日行う内容を選ぶ（P検・SRP・OHI・清掃／予防ケア）
+ *   → ③ 選んだ記録をタブで切り替えながら記録 → ④ 患者説明（検査結果と写真・X線・マイクロを並べる・渡す資料の印刷）
+ *   → ⑤ 診療の終わりに、記録と保険の算定・書類を確認
+ *
+ * 最初は全部タップと手入力で仕上げる。AI（音声入力・全録からの書類の自動作成）は、
+ * 同じ記録（下の F の中の構造化したデータ）とメモ欄を「AI が埋める」形で足していく：
+ *   ステップ2：各記録のメモ・書類に音声と AI の下書き／ステップ3：患者説明に picmoR の写真・X線・マイクロ
+ *   ステップ4：全録（録音と時刻）→ 説明の記録・書類・患者用レポート
+ *
+ * 12/11 大野さん・12/15 髙根さんの指示：
+ *   - SRP は器具（超音波・ハンド・両方）と部位（ブロックか歯）を残す。超音波でブロックごとに消し込み、ハンドで歯ごとに
+ *   - 縁上スケーリングは SRP で同じことをするので記録しない。デブライドメント・洗浄も記録しない。「要処置」の判定もしない
+ *   - 清掃・予防ケア：PMTC（器具・ペーストの RDA は任意）・トリートメント剤（やったか）・フッ化物（ゲル＝全体／バーニッシュ＝部分・オレンジ）
+ *   - OHI は歯列のイラスト（上下の歯列。数字と上下左右は出さない）。歯間ごと（頬側・舌側）に「器具とサイズを選んで → 歯間をタップ」
+ *     直近の P検のプラークを参考に表示する
+ *   - どの記録にも、右下にメモ
+ * 実機には無い画面。見た目は実機の部品と同じクラス（Tailwind）。クラスは文字列のまま書く（tools/build_css.mjs が拾う）。
+ */
+(() => {
+  "use strict";
+  const K = window.KOEMO;
+  const { ic, txt, BTN, BTN_PRIMARY, BTN_OUTLINE, SEG, MODAL_WRAP } = K.ui;
+  const H = K.hyg;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ROOT = $("#root");
+  const MODAL = $("#modalRoot");
+  const { EX, EX_DATE, INFO, BLOCKS6, UPPER, LOWER, missing, act, pd, bop, toothNo } = H;
+  const LAST = 2; // 直近の検査（11/21）
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const isRight = (p) => p[0] === "1" || p[0] === "4";
+  const badge = (p) => {
+    const i = INFO[act(p)] || {};
+    return i.rr ? "残根" : i.pi ? "半埋伏" : i.imp ? "Imp" : act(p) !== p ? "乳歯" : "";
+  };
+  const QN = { 1: "右上", 2: "左上", 3: "左下", 4: "右下" };
+  const toothName = (p) => `${QN[p[0]]}${toothNo(p)}`;
+  const kindOf = (p) => (+p[1] <= 3 ? "前歯" : +p[1] <= 5 ? "小臼歯" : "大臼歯");
+  const present = (p) => !missing(p);
+  const ALL = [...UPPER, ...LOWER];
+  const bucPts = (p) => (isRight(p) ? ["db", "b", "mb"] : ["mb", "b", "db"]);
+  const linPts = (p) => (isRight(p) ? ["dl", "l", "ml"] : ["ml", "l", "dl"]);
+
+  /* ───────── 患者 ───────── */
+  const YAMADA = { no: "0001", name: "山田 一郎", kana: "やまだ いちろう", birth: "1975-04-12", sex: "男性", age: 51, isNew: false, hist: "糖尿病（HbA1c 7.2・10月 内科）", smoke: "なし", chief: "" };
+  const NEW_DEFAULT = () => ({ no: "0002", name: "高橋 美咲", kana: "たかはし みさき", birth: "1988-09-03", sex: "女性", tel: "090-0000-0000", age: 38, isNew: true, histMap: { 糖尿病: false, 高血圧: false, 心疾患: false, "骨粗しょう症（服薬）": false, 妊娠中: false }, meds: "", smoke: "なし", chief: "歯ぐきから血が出る", consent: true });
+
+  /* ───────── 記録のメニュー ───────── */
+  const MENUS = [
+    { id: "pk", label: "P検", long: "プロービング検査（P検）", screen: "examnew", icon: "dental", desc: "ポケット・出血・排膿・プラーク・動揺度など。音声入力あり" },
+    { id: "srp", label: "SRP", long: "SRP", screen: "perio", icon: "progress-check", plg: "perio", desc: "使った器具（超音波・ハンド・両方）と部位（ブロックか歯）" },
+    { id: "ohi", label: "OHI", long: "OHI（口腔衛生指導）", screen: "guide", icon: "brush", plg: "guide", desc: "どの歯間に、何の器具（歯間ブラシのサイズ・フロス）を勧めたか" },
+    { id: "care", label: "清掃・予防ケア", long: "清掃・予防ケア", screen: "care", icon: "sparkles", plg: "care", desc: "PMTC・トリートメント剤・フッ化物（ゲル／バーニッシュ）" },
+  ];
+  const menuOn = (m) => !m.plg || K.plugins?.[m.plg] !== false;
+
+  /* ───────── 状態 ───────── */
+  const F = (K.flow = {
+    active: false,
+    done: false,
+    patient: YAMADA,
+    menu: { pk: true, srp: true, ohi: true, care: true },
+    visited: {},
+    // SRP：歯 → { us: 超音波, hand: ハンド }
+    srp: {},
+    srpTool: "us",
+    // 清掃・予防ケア：処置 → { all: 全体, teeth: { 歯: true } }
+    care: { pmtc: { all: false, teeth: {} }, treat: { all: false, teeth: {} }, gel: { all: false, teeth: {} }, varnish: { all: false, teeth: {} } },
+    careItem: "pmtc",
+    pmtcTools: { ラバーカップ: true, ブラシ: false, エアフロー: false, チップ: false },
+    rda: "記録しない",
+    treatName: "リナメル",
+    // OHI：歯間 "16-15-b"（頬側）／"-l"（舌側・口蓋側）→ { t: "ib"（歯間ブラシ）, s: サイズ }／{ t: "fl" }／{ t: "stop" }（やめた）
+    gaps: {},
+    tuft: {},
+    ohiTool: { t: "ib", s: "SS" },
+    brush: "テーパード毛",
+    memo: { pk: "", srp: "", ohi: "", care: "", talk: "" },
+    talk: { panes: ["rec:exam", null], focus: 1, shown: [], print: { exam: true, ohi: true, treat: false }, printed: false },
+    wrap: { ohiMin: "", start: "", end: "", checked: {}, exam: "精密", ai: false },
+    begin(pt = YAMADA) {
+      Object.assign(F, {
+        active: true, done: false, patient: pt, visited: {},
+        srp: {}, srpTool: "us",
+        care: { pmtc: { all: false, teeth: {} }, treat: { all: false, teeth: {} }, gel: { all: false, teeth: {} }, varnish: { all: false, teeth: {} } },
+        careItem: "pmtc", gaps: {}, tuft: {}, ohiTool: { t: "ib", s: "SS" },
+        memo: { pk: "", srp: "", ohi: "", care: "", talk: "" },
+        talk: { panes: ["rec:exam", null], focus: 1, shown: [], print: { exam: true, ohi: true, treat: false }, printed: false },
+        wrap: { ohiMin: "", start: "", end: "", checked: {}, exam: "精密", ai: false },
+      });
+      // 初診は P検・OHI・清掃から。2回目以降（SPT）は全部
+      F.menu = pt.isNew ? { pk: true, srp: false, ohi: true, care: true } : { pk: true, srp: true, ohi: true, care: true };
+    },
+  });
+  const ensure = () => F.active || F.done || F.begin(YAMADA);
+
+  /* ───────── 前回の記録（架空・山田 一郎 様のときだけ） ───────── */
+  // 11/21（SPT 1回目）：右上・上の前歯・下の前歯・右下を超音波（頬側・舌側とも）。深い所（6mm以上）のある側はハンドも
+  const PREV_SRP = (() => {
+    const m = {};
+    BLOCKS6.filter((b) => ["ur", "ua", "la", "lr"].includes(b.id)).forEach((b) =>
+      b.teeth.filter(present).forEach((p) => {
+        const deep = (pts) => pts.some((pt) => (pd(LAST, p, pt) ?? 0) >= 6 || (pd(1, p, pt) ?? 0) >= 6);
+        m[p] = { b: { us: true, hand: deep(bucPts(p)) }, l: { us: true, hand: deep(linPts(p)) } };
+      })
+    );
+    return m;
+  })();
+  // 08/30（佐藤）の OHI
+  const PREV_GAPS = { "16-15-b": { t: "ib", s: "S" }, "15-14-b": { t: "ib", s: "S" }, "26-27-b": { t: "ib", s: "S" }, "47-46-b": { t: "ib", s: "SSS" }, "46-45-b": { t: "ib", s: "SSS" }, "46-45-l": { t: "ib", s: "SSS" }, "45-44-b": { t: "ib", s: "SS" }, "35-36-b": { t: "ib", s: "SS" }, "36-37-b": { t: "ib", s: "SS" }, "42-41-l": { t: "fl" }, "41-31-l": { t: "fl" }, "31-32-l": { t: "fl" } };
+  const PREV_TUFT = { 47: true, 37: true, 41: true, 31: true };
+  const prevSrp = (p) => (F.patient.isNew ? null : PREV_SRP[p]);
+  const prevGap = (k) => (F.patient.isNew ? null : PREV_GAPS[k]);
+  const gapVal = (k) => (k in F.gaps ? F.gaps[k] : prevGap(k));
+  const tuftVal = (p) => (p in F.tuft ? F.tuft[p] : !F.patient.isNew && !!PREV_TUFT[p]);
+
+  /* ───────── 計算 ───────── */
+  // SRP は歯ごとに頬側（b）と舌側・口蓋側（l）を分けて持つ：F.srp[歯] = { b: { us, hand }, l: { us, hand } }
+  const srpSide = (p, sd) => F.srp[p]?.[sd] || {};
+  const srpOf = (p) => {
+    const b = srpSide(p, "b"), l = srpSide(p, "l");
+    return { us: !!(b.us || l.us), hand: !!(b.hand || l.hand) };
+  };
+  const isUpperTooth = (p) => p[0] === "1" || p[0] === "2" || p[0] === "5" || p[0] === "6";
+  const sideName = (sd, upper) => (sd === "b" ? "頬側" : upper ? "口蓋側" : "舌側");
+  const srpTeeth = () => ALL.filter((p) => srpOf(p).us || srpOf(p).hand);
+  const careOn = (item, p) => present(p) && (F.care[item].all || !!F.care[item].teeth[p]);
+  const careUsed = (item) => F.care[item].all || Object.values(F.care[item].teeth).some(Boolean);
+  const gapsToday = () => Object.entries(F.gaps).filter(([, v]) => v.t !== "stop");
+  const tuftToday = () => Object.entries(F.tuft).filter(([, v]) => v).map(([p]) => p);
+  const has = {
+    pk: () => !!F.visited.examnew,
+    srp: () => srpTeeth().length > 0,
+    ohi: () => gapsToday().length > 0 || Object.keys(F.tuft).length > 0 || Object.keys(F.gaps).length > 0,
+    care: () => Object.keys(F.care).some(careUsed),
+  };
+  function examStats(e) {
+    let n = 0, sum = 0, b = 0, d4 = 0, d6 = 0;
+    Object.entries(EX[e].examData).forEach(([p, d]) => {
+      if (INFO[p]?.mis || !d.pd6) return;
+      Object.entries(d.pd6).forEach(([pt, v]) => {
+        n++;
+        sum += v;
+        if (d.bop6?.[pt]) b++;
+        if (v >= 4) d4++;
+        if (v >= 6) d6++;
+      });
+    });
+    return { ppd: (sum / n).toFixed(1), bop: Math.round((b / n) * 100), pcr: H.pcrOf(e), d4, d6 };
+  }
+  const SIZES = ["SSSS", "SSS", "SS", "S", "M", "L", "LL"];
+  const SIZE_HEX = { SSSS: "#c6005c", SSS: "#ff637e", SS: "#ff8904", S: "#f0b100", M: "#00bc7d", L: "#00a6f4", LL: "#155dfc", F: "#8e51ff" };
+  const gapLabel = (v) => (v.t === "fl" ? "フロス" : `歯間ブラシ ${v.s}`);
+  const gapName = (k) => {
+    const [a, b, side] = k.split("-");
+    const up = a[0] === "1" || a[0] === "2";
+    return `${toothName(a)}と${toothName(b).slice(2)}の間（${side === "b" ? "頬側" : up ? "口蓋側" : "舌側"}）`;
+  };
+  // 指導の中身を道具ごとにまとめる（書類・患者さんに渡す1枚で使う）
+  function ohiGroups(all = true) {
+    const keys = new Set([...Object.keys(F.gaps), ...(all && !F.patient.isNew ? Object.keys(PREV_GAPS) : [])]);
+    const g = {};
+    keys.forEach((k) => {
+      const v = gapVal(k);
+      if (!v || v.t === "stop") return;
+      const l = gapLabel(v);
+      (g[l] ||= []).push(k);
+    });
+    return g;
+  }
+  function srpSummary() {
+    const t = srpTeeth();
+    const by = { 前歯: 0, 小臼歯: 0, 大臼歯: 0 };
+    let us = 0, hand = 0, both = 0;
+    t.forEach((p) => {
+      by[kindOf(p)]++;
+      const v = srpOf(p);
+      if (v.us && v.hand) both++;
+      else if (v.us) us++;
+      else hand++;
+    });
+    const blocks = BLOCKS6.map((b) => {
+      const pr = b.teeth.filter(present);
+      const sides = ["b", "l"].map((sd) => ({ sd, n: pr.filter((p) => srpSide(p, sd).us || srpSide(p, sd).hand).length })).filter((x) => x.n);
+      return { b, sides, all: pr.length, upper: isUpperTooth(b.teeth[0]) };
+    }).filter((x) => x.sides.length);
+    return { n: t.length, by, us, hand, both, blocks };
+  }
+  const srpBlockText = (x) => `${x.b.name}（${x.sides.map((y) => sideName(y.sd, x.upper) + (y.n === x.all ? "" : ` ${y.n}/${x.all}本`)).join("・")}）`;
+  const srpText = () => {
+    const s = srpSummary();
+    if (!s.n) return "なし";
+    return s.blocks.map(srpBlockText).join("、") + `　超音波のみ ${s.us}本・ハンドのみ ${s.hand}本・両方 ${s.both}本`;
+  };
+  const CARE = {
+    pmtc: { btn: "PMTC", label: "PMTC", hex: "#00a6f4", on: "border-sky-600 bg-sky-500 text-white", chip: "bg-sky-500 text-white", soft: "border-sky-200 bg-sky-50", text: "text-sky-600", short: "P" },
+    treat: { btn: "トリートメント剤", label: "トリートメント剤", hex: "#00bc7d", on: "border-emerald-600 bg-emerald-500 text-white", chip: "bg-emerald-500 text-white", soft: "border-emerald-200 bg-emerald-50", text: "text-emerald-600", short: "T" },
+    gel: { btn: "フッ化物ゲル", label: "フッ化物 ゲル", hex: "#8e51ff", on: "border-violet-600 bg-violet-500 text-white", chip: "bg-violet-500 text-white", soft: "border-violet-200 bg-violet-50", text: "text-violet-600", short: "G" },
+    varnish: { btn: "バーニッシュ", label: "フッ化物 バーニッシュ", hex: "#ff6900", on: "border-orange-600 bg-orange-500 text-white", chip: "bg-orange-500 text-white", soft: "border-orange-200 bg-orange-50", text: "text-orange-600", short: "V" },
+  };
+  const careText = (item) => {
+    const c = F.care[item];
+    if (c.all) return "全体";
+    const t = Object.keys(c.teeth).filter((p) => c.teeth[p]);
+    if (!t.length) return "";
+    const full = BLOCKS6.filter((b) => b.teeth.filter(present).every((p) => c.teeth[p]));
+    const rest = t.filter((p) => !full.some((b) => b.teeth.includes(p)));
+    return [...full.map((b) => b.name), ...rest.map(toothName)].join("・");
+  };
+  const careLine = (item) => {
+    const w = careText(item);
+    if (!w) return "";
+    if (item === "pmtc") return `PMTC（${w}）器具：${Object.keys(F.pmtcTools).filter((k) => F.pmtcTools[k]).join("・") || "—"}${F.rda !== "記録しない" ? `・ペースト RDA ${F.rda}` : ""}`;
+    if (item === "treat") return `トリートメント剤 ${F.treatName}（${w}）`;
+    return `${CARE[item].label}（${w}）`;
+  };
+  const careAllText = () => Object.keys(CARE).map(careLine).filter(Boolean);
+
+  /* ───────── 共通の部品 ───────── */
+  const recMenus = () => MENUS.filter((m) => F.menu[m.id] && menuOn(m));
+  const ORDER = () => ["today", ...recMenus().map((m) => m.screen), "talk", "wrap"];
+  const LABEL = { today: "本日の内容", examnew: "P検", perio: "SRP", guide: "OHI", care: "清掃・予防ケア", talk: "患者説明", wrap: "確認" };
+  const doneOf = (id) => ({ examnew: has.pk(), perio: has.srp(), guide: has.ohi(), care: has.care(), talk: F.talk.shown.length > 0 || F.talk.printed })[id];
+  function flowTabs(cur, compact = false) {
+    const pill = (id) => {
+      const on = cur === id;
+      const d = doneOf(id);
+      return on
+        ? `<span class="rounded-full bg-white px-3 py-1 text-xs font-bold whitespace-nowrap text-indigo-600 shadow-sm">${LABEL[id]}</span>`
+        : `<button type="button" data-go="${id}" class="inline-flex items-center gap-0.5 rounded-full px-3 py-1 text-xs whitespace-nowrap ${d ? "text-neutral-800" : "text-neutral-500"} hover:bg-violet-100">${d ? ic("check", 12, "text-emerald-500") : ""}${LABEL[id]}</button>`;
+    };
+    const step = (id, n) => {
+      const on = cur === id;
+      return on
+        ? `<span class="rounded-full bg-indigo-400 px-3 py-1 text-xs font-bold whitespace-nowrap text-white">${n}${LABEL[id]}</span>`
+        : `<button type="button" data-go="${id}" class="rounded-full px-2 py-1 text-xs whitespace-nowrap text-neutral-600 hover:bg-violet-100">${n}${LABEL[id]}</button>`;
+    };
+    const sep = `<span class="text-neutral-300">${ic("chevron-left", 12, "rotate-180")}</span>`;
+    const recs = `<div class="flex items-center gap-0.5 rounded-full p-0.5 ${recMenus().some((m) => m.screen === cur) ? "bg-indigo-100" : "bg-violet-50"}">${compact ? "" : `<span class="px-1.5 text-[11px] text-neutral-500">記録</span>`}${recMenus().map((m) => pill(m.screen)).join("")}</div>`;
+    return `<div class="flex items-center gap-1" data-flowtabs>${compact ? "" : step("today", "") + sep}${recs}${sep}${step("talk", "")}${sep}${step("wrap", "")}</div>`;
+  }
+  function nextBtn(cur) {
+    const o = ORDER();
+    const i = o.indexOf(cur);
+    if (cur === "wrap") return F.done ? "" : `<button type="button" data-flow="finish" class="${BTN_PRIMARY}">${ic("circle-check", 16)}診療を終える</button>`;
+    const n = o[i + 1];
+    return n ? `<button type="button" data-go="${n}" class="inline-flex min-h-8 items-center gap-1 rounded-full bg-indigo-400 px-3 text-xs font-bold whitespace-nowrap text-white hover:bg-indigo-500">次へ：${LABEL[n]}${ic("chevron-left", 14, "rotate-180")}</button>` : "";
+  }
+  const recChip = () => (K.step >= 4 && F.active ? `<span class="flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs"><span class="size-2 animate-pulse rounded-full bg-rose-500"></span><b class="text-rose-600">全録中</b></span>` : "");
+  function flowHeader(cur) {
+    const pt = F.patient;
+    return `<header class="shrink-0 border-b border-neutral-200"><div class="flex min-h-12 items-center gap-x-3 py-1 px-4">
+      <button type="button" data-flow="exit" class="inline-flex shrink-0 items-center justify-center py-1 text-violet-600 hover:text-violet-500">${ic("chevron-left", 22)}<span class="text-sm">${pt.isNew ? "患者検索" : "診療一覧"}</span></button>
+      <div class="flex shrink-0 flex-col"><span class="text-sm leading-snug font-bold text-indigo-500">${pt.no}</span><span class="text-xs leading-snug whitespace-nowrap text-neutral-800"><span class="font-bold">${esc(pt.name)}</span> 様</span></div>
+      <span class="shrink-0 rounded-full border border-neutral-200 px-2 py-1 text-xs font-bold text-indigo-500">11/28</span>
+      <div class="min-w-0 flex-1 overflow-x-auto">${flowTabs(cur)}</div>
+      ${recChip()}
+      <button class="${BTN} shrink-0" type="button" data-act="staff">${ic("user", 16)}${K.state.staff}</button>
+      <span class="shrink-0">${nextBtn(cur)}</span>
+    </div></header>`;
+  }
+  const page = (cur, body) => `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>${flowHeader(cur)}<div class="min-h-0 flex-1 overflow-hidden bg-violet-50">${body}</div></div>`;
+  // 記録の画面：左＝図、右＝道具とまとめ、右下＝メモ
+  const recLayout = (cur, left, right, memoId, memoPh) =>
+    page(
+      cur,
+      `<div class="grid h-full grid-cols-[minmax(0,1fr)_19rem] gap-3 px-4 py-3">
+        <div class="min-h-0 overflow-y-auto" data-scroll="L">${left}</div>
+        <div class="flex min-h-0 flex-col gap-3"><div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto" data-scroll="R">${right}</div>${memoBox(memoId, memoPh)}</div>
+      </div>`
+    );
+  const card = (title, body, extra = "", cls = "") => `<div class="rounded-2xl border border-neutral-200 bg-white p-3 ${cls}">${title ? `<div class="mb-2 flex items-center justify-between gap-2"><h2 class="text-sm font-bold text-neutral-800">${title}</h2>${extra}</div>` : ""}${body}</div>`;
+  // メモ（どの記録にも右下に）。ステップ2からは話して入れられる（AI が文字にする）
+  function memoBox(id, ph) {
+    return `<div class="shrink-0 rounded-2xl border border-neutral-200 bg-white p-3">
+      <div class="flex items-center justify-between"><h2 class="flex items-center gap-1 text-sm font-bold text-neutral-800">${ic("note", 16, "text-indigo-400")}メモ</h2>${K.step >= 2 ? `<button type="button" data-memovoice="${id}" class="${BTN}">${ic("microphone", 14)}話して入れる</button>` : ""}</div>
+      <textarea data-memo="${id}" rows="3" class="mt-2 block w-full resize-none rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm focus:ring-1 focus:ring-violet-400 focus:outline-0" placeholder="${ph}">${esc(F.memo[id])}</textarea>
+    </div>`;
+  }
+  const MEMO_VOICE = {
+    srp: "左下6の遠心は出血が多め。ハンドで丁寧に。知覚過敏の訴えなし。",
+    care: "PMTC は全体。左下の奥歯の内側に着色。リナメルを全体に。",
+    ohi: "夜の歯間ブラシは続いている。朝は時間がなく、下の前歯の内側に磨き残し。ワンタフトの当て方を鏡で確認した。",
+    talk: "6月と比べて歯ぐきの腫れが引いたことを写真で説明。右下6の骨の高さは変わっていないことを X 線で説明。",
+    pk: "",
+  };
+
+  /* ───────── 歯の表（SRP・清掃／予防ケアで共通。上下2段・6ブロック） ───────── */
+  const BLK_UP = ["ur", "ua", "ul"].map((id) => BLOCKS6.find((b) => b.id === id));
+  const BLK_LO = ["lr", "la", "ll"].map((id) => BLOCKS6.find((b) => b.id === id));
+  const blockTeeth = (b) => (b.teeth.some((p) => p[0] === "1" || p[0] === "2") ? UPPER : LOWER).filter((p) => b.teeth.includes(p));
+  function toothGrid(cellFn, headFn) {
+    const jaw = (blocks, lower) =>
+      `<div class="flex gap-2">${blocks
+        .map((b) => {
+          const t = blockTeeth(b);
+          const cells = `<div class="grid gap-1" style="grid-template-columns:repeat(${t.length},minmax(0,1fr))">${t.map((p) => cellFn(p, lower)).join("")}</div>`;
+          return `<div class="flex min-w-0 flex-col gap-1" style="flex:${t.length} 1 0">${lower ? cells + headFn(b, lower) : headFn(b, lower) + cells}</div>`;
+        })
+        .join("")}</div>`;
+    return `<div class="flex flex-col gap-3">${jaw(BLK_UP, false)}<div class="border-t border-dashed border-neutral-300"></div>${jaw(BLK_LO, true)}</div>`;
+  }
+  // P検の深さ（参考）：1点ぶん
+  function depthPt(p, pt) {
+    const v = pd(LAST, p, pt);
+    const b = bop(LAST, p, pt);
+    const cls = v >= 6 ? "bg-rose-200 font-bold text-rose-800" : v >= 4 ? "bg-amber-100 font-bold text-amber-800" : "text-neutral-400";
+    return `<span class="relative flex h-5 items-center justify-center rounded-sm text-xs leading-none ${cls}">${v ?? ""}${b ? `<i class="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-rose-500"></i>` : ""}</span>`;
+  }
+  const numTag = (p) => `<span class="flex items-center gap-0.5 text-lg leading-none font-bold text-neutral-700">${toothNo(p)}${badge(p) ? `<span class="text-[9px] font-normal text-violet-600">${badge(p)}</span>` : ""}</span>`;
+  const missCell = (p) => `<div class="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-neutral-100 py-2 text-[10px] text-neutral-400"><span class="text-lg">${toothNo(p)}</span>欠損</div>`;
+
+  /* ───────── ③-2 SRP ───────── */
+  // 頬側と舌側（口蓋側）は分けて作業するので、タップも分ける（12/15 髙根さん）。
+  // 歯のマスは検査表と同じ向き：上の歯＝上半分が頬側・下半分が口蓋側／下の歯＝上半分が舌側・下半分が頬側。真ん中の歯番号のタップは両側
+  const TOOL = {
+    us: { label: "超音波", short: "超", big: "border-indigo-500 bg-indigo-400 text-white", idle: "border-indigo-200 bg-white text-indigo-700", chip: "bg-indigo-400 text-white", prev: "border border-dashed border-indigo-300 text-indigo-400", band: "bg-indigo-400 text-white", hint: "ブロックの「頬側」「口蓋側・舌側」をタップで、ブロックごとに消し込み" },
+    hand: { label: "ハンド", short: "ハ", big: "border-teal-600 bg-teal-500 text-white", idle: "border-teal-200 bg-white text-teal-700", chip: "bg-teal-500 text-white", prev: "border border-dashed border-teal-300 text-teal-500", band: "bg-teal-500 text-white", hint: "歯の頬側・舌側の半分をタップで1本ずつ（歯番号のタップで両側）" },
+  };
+  const srpBg = (v) => (v.us && v.hand ? "border-violet-300" : v.us ? "border-indigo-300 bg-indigo-50" : v.hand ? "border-teal-300 bg-teal-50" : "border-neutral-200 bg-white");
+  const srpBgStyle = (v) => (v.us && v.hand ? ` style="background:linear-gradient(135deg,#eef2ff 0 50%,#f0fdfa 50% 100%)"` : "");
+  function srpHalf(p, sd, ro) {
+    const v = srpSide(p, sd), pv = prevSrp(p)?.[sd] || {};
+    const chip = (k) => (v[k] ? `<span class="rounded px-1.5 text-xs leading-5 font-bold ${TOOL[k].chip}">${TOOL[k].short}</span>` : !ro && pv[k] ? `<span class="rounded px-1 text-[11px] leading-4 ${TOOL[k].prev}">${TOOL[k].short}</span>` : "");
+    const depth = ro ? "" : `<div class="grid w-full grid-cols-3 gap-px">${(sd === "b" ? bucPts(p) : linPts(p)).map((pt) => depthPt(p, pt)).join("")}</div>`;
+    const tag = ro ? "div" : "button";
+    return `<${tag}${ro ? "" : ` type="button" data-srph="${p}:${sd}" aria-label="${toothName(p)} ${sideName(sd, isUpperTooth(p))}"`} class="flex w-full flex-col items-center gap-1 rounded-lg border-2 px-0.5 py-1 ${srpBg(v)} ${ro ? "" : "hover:border-violet-400"}"${srpBgStyle(v)}>${depth}<span class="flex h-5 items-center gap-0.5">${chip("us")}${chip("hand")}</span></${tag}>`;
+  }
+  function srpCell(p, ro) {
+    if (missing(p)) return missCell(p);
+    const upper = isUpperTooth(p);
+    const num = ro ? `<div class="flex justify-center py-0.5">${numTag(p)}</div>` : `<button type="button" data-srpt="${p}" class="flex justify-center rounded-md py-0.5 hover:bg-violet-100">${numTag(p)}</button>`;
+    const [a, b] = upper ? ["b", "l"] : ["l", "b"];
+    return `<div class="flex flex-col items-stretch gap-0.5">${srpHalf(p, a, ro)}${num}${srpHalf(p, b, ro)}</div>`;
+  }
+  function srpHead(b, lower, ro) {
+    const t = b.teeth.filter(present);
+    const upper = !lower;
+    const sideBtn = (sd) => {
+      const n = (k) => t.filter((p) => srpSide(p, sd)[k]).length;
+      const st = ["us", "hand"].filter((k) => n(k)).map((k) => `<span class="rounded px-1 text-[10px] font-bold ${TOOL[k].chip}">${TOOL[k].short}${n(k) === t.length ? "" : ` ${n(k)}/${t.length}`}</span>`).join("");
+      const cur = F.srpTool !== "erase" && t.length && t.every((p) => srpSide(p, sd)[F.srpTool]);
+      const tag = ro ? "div" : "button";
+      return `<${tag}${ro ? "" : ` type="button" data-srpb="${b.id}:${sd}"`} class="flex min-h-9 min-w-0 flex-1 items-center gap-1 rounded-lg border px-2 text-left ${cur ? "border-transparent bg-indigo-100" : "border-neutral-200 bg-white"} ${ro ? "" : "hover:bg-violet-100"}"><span class="text-xs font-bold whitespace-nowrap text-neutral-700">${sideName(sd, upper)}</span>${st}</${tag}>`;
+    };
+    const pv = !ro && !F.patient.isNew && t.some((p) => PREV_SRP[p]) ? `<span class="ml-auto text-[10px] text-neutral-400">前回 11/21</span>` : "";
+    // 歯のマスの並び（上の歯＝頬側が上／下の歯＝頬側が下）に合わせる
+    const btns = upper ? sideBtn("b") + sideBtn("l") : sideBtn("l") + sideBtn("b");
+    return `<div class="flex flex-col gap-1"><div class="flex items-center gap-1 px-1"><span class="text-sm font-bold whitespace-nowrap text-neutral-700">${b.name}</span>${pv}</div><div class="flex gap-1">${btns}</div></div>`;
+  }
+  const srpChart = (ro = false) => toothGrid((p) => srpCell(p, ro), (b, lower) => srpHead(b, lower, ro));
+  function srpScreen() {
+    ensure();
+    const t = F.srpTool;
+    const band = t === "erase" ? `<div class="flex items-center gap-2 rounded-xl bg-neutral-600 px-3 py-2 text-sm text-white">${ic("eraser", 18)}<b>消す</b><span class="text-xs text-neutral-200">タップしたブロック・歯（頬側／舌側）の今日の記録を消します</span></div>` : `<div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm ${TOOL[t].band}"><span class="rounded-full bg-white/25 px-2 py-0.5 text-xs">いま</span><b class="text-base">${TOOL[t].label}</b><span class="text-xs opacity-90">${TOOL[t].hint}。もう一度タップで外す</span></div>`;
+    const s = srpSummary();
+    const left = `<div class="flex flex-col gap-2">${band}
+      ${card("", `<div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-500"><span>歯のマスは<b class="text-neutral-700">外側が頬側</b>（上の歯は上半分・下の歯は下半分）。数字は <b class="text-neutral-700">${EX_DATE[LAST]} の P検</b></span><span class="flex items-center gap-1"><span class="inline-block h-3 w-4 rounded-sm bg-amber-100"></span>4〜5mm</span><span class="flex items-center gap-1"><span class="inline-block h-3 w-4 rounded-sm bg-rose-200"></span>6mm以上</span><span class="flex items-center gap-1"><i class="inline-block size-1.5 rounded-full bg-rose-500"></i>出血</span>${F.patient.isNew ? "" : `<span class="flex items-center gap-1"><span class="rounded border border-dashed border-indigo-300 px-1 text-[10px] text-indigo-400">超</span>前回（11/21）</span>`}</div>${srpChart()}`)}
+    </div>`;
+    const toolBtn = (k, sub) => `<button type="button" data-srptool="${k}" aria-pressed="${t === k}" class="flex h-16 w-full flex-col items-start justify-center rounded-2xl border-2 px-4 text-left ${t === k ? TOOL[k].big : TOOL[k].idle}"><span class="text-lg leading-tight font-bold">${TOOL[k].label}</span><span class="text-[11px] ${t === k ? "opacity-90" : "text-neutral-500"}">${sub}</span></button>`;
+    const right = `${card("器具を選んで → タップ", `<div class="flex flex-col gap-2">${toolBtn("us", "ブロックの頬側・舌側ごとに消し込み")}${toolBtn("hand", "歯の頬側・舌側ごとにチェック")}<div class="flex items-center gap-2"><button type="button" data-srptool="erase" class="${BTN} ${t === "erase" ? "border-neutral-600 bg-neutral-600 text-white" : ""}">${ic("eraser", 14)}消す</button><span class="text-[11px] leading-snug text-neutral-500">超音波の所にハンドを重ねると「両方」</span></div></div>`)}
+      ${card("今日の SRP", s.n ? `<div class="grid grid-cols-3 gap-1 text-center">${["前歯", "小臼歯", "大臼歯"].map((k) => `<div class="rounded-lg bg-violet-50 py-1"><div class="text-[11px] text-neutral-500">${k}</div><div class="text-lg font-bold text-neutral-800">${s.by[k]}<span class="text-xs font-normal">本</span></div></div>`).join("")}</div><div class="mt-2 flex flex-wrap gap-1 text-xs"><span class="rounded bg-indigo-50 px-1.5 py-0.5 text-indigo-700">超音波のみ ${s.us}</span><span class="rounded bg-teal-50 px-1.5 py-0.5 text-teal-700">ハンドのみ ${s.hand}</span><span class="rounded bg-violet-50 px-1.5 py-0.5 text-violet-700">両方 ${s.both}</span><span class="text-[10px] text-neutral-400">（歯の数）</span></div><ul class="mt-2 flex flex-col gap-0.5 text-xs text-neutral-600">${s.blocks.map((x) => `<li>${srpBlockText(x)}</li>`).join("")}</ul>` : `<p class="text-xs leading-relaxed text-neutral-500">まだありません。${F.patient.isNew ? "" : "前回（11/21）は右上・上の前歯・下の前歯・右下。今日は残りの左側から。"}</p>`)}`;
+    return recLayout("perio", left, right, "srp", "例：左下6の遠心は出血が多い。知覚過敏の訴えなし");
+  }
+  function srpSet(p, sd, k, on) {
+    const all = { b: { ...srpSide(p, "b") }, l: { ...srpSide(p, "l") } };
+    all[sd][k] = on;
+    ["b", "l"].forEach((x) => { if (!all[x].us && !all[x].hand) delete all[x]; });
+    if (Object.keys(all).length) F.srp[p] = all;
+    else delete F.srp[p];
+  }
+  function srpErase(p, sd) {
+    if (!F.srp[p]) return;
+    delete F.srp[p][sd];
+    if (!F.srp[p].b && !F.srp[p].l) delete F.srp[p];
+  }
+
+  /* ───────── ③-4 清掃・予防ケア ───────── */
+  function careCell(p, ro) {
+    if (missing(p)) return missCell(p);
+    const on = Object.keys(CARE).filter((k) => careOn(k, p));
+    const tag = ro ? "div" : "button";
+    const sel = !ro && F.careItem !== "erase" && careOn(F.careItem, p);
+    return `<${tag}${ro ? "" : ` type="button" data-caret="${p}"`} class="flex min-h-24 flex-col items-center gap-1.5 rounded-xl border-2 px-0.5 py-2 ${sel ? CARE[F.careItem].soft : "border-neutral-200 bg-white"} ${ro ? "" : "hover:border-violet-300"}">
+      ${numTag(p)}<span class="flex flex-wrap justify-center gap-0.5">${on.map((k) => `<span class="rounded px-1.5 text-xs leading-5 font-bold ${CARE[k].chip}">${CARE[k].short}</span>`).join("")}</span>
+    </${tag}>`;
+  }
+  function careHead(b, lower, ro) {
+    const t = b.teeth.filter(present);
+    const tag = ro ? "div" : "button";
+    const cur = F.careItem !== "erase" && t.every((p) => careOn(F.careItem, p));
+    return `<${tag}${ro ? "" : ` type="button" data-careb="${b.id}"`} class="flex min-h-10 items-center gap-1 rounded-lg border px-2 text-left ${cur ? CARE[F.careItem].soft : "border-neutral-200 bg-white"} ${ro ? "" : "hover:bg-violet-100"}"><span class="text-sm font-bold whitespace-nowrap text-neutral-700">${b.name}</span></${tag}>`;
+  }
+  const careChart = (ro = false) => toothGrid((p) => careCell(p, ro), (b, lower) => careHead(b, lower, ro));
+  function careScreen() {
+    ensure();
+    const it = F.careItem;
+    const c = CARE[it];
+    const band =
+      it === "erase"
+        ? `<div class="flex items-center gap-2 rounded-xl bg-neutral-600 px-3 py-2 text-sm text-white">${ic("eraser", 18)}<b>消す</b><span class="text-xs text-neutral-200">タップしたブロック・歯の今日の記録を消します</span></div>`
+        : `<div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white" style="background:${c.hex}"><span class="rounded-full bg-white/25 px-2 py-0.5 text-xs">いま</span><b class="text-base">${it === "treat" ? `トリートメント剤（${F.treatName}）` : c.label}</b><span class="text-xs opacity-90">${F.care[it].all ? "全体に記録しています" : "「全体」か、ブロック名・歯をタップで部分的に"}</span>
+           <button type="button" data-act="care-all" class="ml-auto rounded-full ${F.care[it].all ? "bg-white font-bold" : "bg-white/25 text-white"} px-3 py-1 text-xs" ${F.care[it].all ? `style="color:${c.hex}"` : ""}>${F.care[it].all ? "全体 ✓" : "全体に記録"}</button></div>`;
+    const left = `<div class="flex flex-col gap-2">${band}${card("", `<div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-500">${Object.entries(CARE).map(([k, v]) => `<span class="flex items-center gap-1"><span class="rounded px-1 text-[10px] font-bold ${v.chip}">${v.short}</span>${v.label}</span>`).join("")}</div>${careChart()}`)}</div>`;
+    const itemBtn = (k, sub) => `<button type="button" data-careitem="${k}" class="flex min-h-14 flex-col items-start justify-center rounded-2xl border-2 px-3 text-left ${it === k ? CARE[k].on : "border-neutral-200 bg-white text-neutral-800"}"><span class="text-sm leading-tight font-bold">${CARE[k].btn}</span><span class="text-[10px] ${it === k ? "opacity-90" : "text-neutral-500"}">${sub}${careUsed(k) ? ` ✓` : ""}</span></button>`;
+    const opt =
+      it === "pmtc"
+        ? `<div class="text-xs font-bold text-neutral-700">使った器具</div><div class="mt-1 flex flex-wrap gap-1">${Object.keys(F.pmtcTools).map((k) => `<button type="button" data-pmtctool="${k}" class="rounded-lg border-2 px-2 py-1 text-xs ${F.pmtcTools[k] ? "border-sky-400 bg-sky-50 font-bold text-sky-700" : "border-neutral-200 bg-white text-neutral-700"}">${k}</button>`).join("")}</div>
+           <div class="mt-3 flex items-center justify-between"><span class="text-xs font-bold text-neutral-700">ペースト（RDA）</span><span class="text-[10px] text-neutral-400">任意・医院の設定で外せます</span></div><div class="mt-1 flex flex-wrap gap-1">${["記録しない", "〜40", "40〜70", "70〜"].map((v) => `<button type="button" data-rda="${v}" class="rounded-full px-2.5 py-1 text-xs ${F.rda === v ? "bg-sky-500 font-bold text-white" : "bg-neutral-100 text-neutral-700"}">${v}</button>`).join("")}</div>`
+        : it === "treat"
+          ? `<div class="text-xs font-bold text-neutral-700">使った剤</div><div class="mt-1 flex flex-wrap gap-1">${["リナメル", "ほかの剤"].map((v) => `<button type="button" data-treatname="${v}" class="rounded-full px-2.5 py-1 text-xs ${F.treatName === v ? "bg-emerald-500 font-bold text-white" : "bg-neutral-100 text-neutral-700"}">${v}</button>`).join("")}</div><p class="mt-2 text-[11px] leading-relaxed text-neutral-500">やったかどうかを残します。全体か、ブロック・歯ごと。</p>`
+          : it === "gel"
+            ? `<p class="text-[11px] leading-relaxed text-neutral-500">ゲルは基本は<b>全体</b>。「全体に記録」を押すだけです（インプラントの歯も含めて記録。外すときは歯をタップ）。</p>`
+            : it === "varnish"
+              ? `<p class="text-[11px] leading-relaxed text-neutral-500">バーニッシュは基本は<b>部分</b>。塗った歯（またはブロック名）をタップします。</p>`
+              : `<p class="text-[11px] text-neutral-500">消したいブロック・歯をタップ</p>`;
+    const lines = careAllText();
+    const right = `${card("処置を選んで → 全体か、タップ", `<div class="grid grid-cols-2 gap-1.5">${itemBtn("pmtc", "器具・RDA")}${itemBtn("treat", "やったか")}${itemBtn("gel", "基本は全体")}${itemBtn("varnish", "基本は部分")}</div><button type="button" data-careitem="erase" class="${BTN} mt-2 ${it === "erase" ? "border-neutral-600 bg-neutral-600 text-white" : ""}">${ic("eraser", 14)}消す</button>`)}
+      ${it === "erase" ? "" : card(it === "treat" ? "トリートメント剤" : CARE[it].label, opt)}
+      ${card("今日の清掃・予防ケア", lines.length ? `<ul class="flex flex-col gap-1 text-xs text-neutral-700">${lines.map((l) => `<li>・${l}</li>`).join("")}</ul>` : `<p class="text-xs text-neutral-500">まだありません</p>`)}`;
+    return recLayout("care", left, right, "care", "例：左下の奥歯の内側に着色。リナメルは全体に");
+  }
+
+  /* ───────── ③-3 OHI（歯列のイラスト） ─────────
+   * 上の歯列（∩）と下の歯列（∪）を咬合面から見た図。数字・上下左右は出さない（患者さんにも渡すため）。
+   * 歯の中のバツの4区画は、直近の P検のプラーク（参考）。歯と歯の間に頬側・舌側の2つの点 → 器具とサイズを選んでタップ。 */
+  const DIM = {
+    U: { 1: [8.6, 7.2], 2: [6.6, 6.4], 3: [7.6, 8.0], 4: [7.0, 9.0], 5: [6.6, 9.0], 6: [10.2, 11.0], 7: [9.2, 10.8], 8: [8.6, 10.2] },
+    L: { 1: [5.6, 6.0], 2: [6.0, 6.4], 3: [6.9, 7.6], 4: [7.0, 7.8], 5: [7.1, 8.2], 6: [11.0, 10.4], 7: [10.4, 10.0], 8: [10.0, 9.6] },
+  };
+  const KPX = 4.6, GAP = 2.4 * KPX;
+  const ARCH = {};
+  function archGeom(upper) {
+    if (ARCH[upper]) return ARCH[upper];
+    const D = upper ? 196 : 186, W = upper ? 196 : 182, PW = 2.3;
+    // 右半分（x≥0）の曲線を細かく取り、弧の長さで歯を並べる
+    const pts = [];
+    let s = 0, pv = null;
+    for (let i = 0; i <= 3000; i++) {
+      const x = (W * 1.12 * i) / 3000;
+      const y = -D * (1 - Math.pow(x / W, PW));
+      if (pv) s += Math.hypot(x - pv[0], y - pv[1]);
+      pts.push([x, y, s]);
+      pv = [x, y];
+    }
+    const at = (sv) => {
+      let lo = 0, hi = pts.length - 1;
+      while (hi - lo > 1) {
+        const m = (lo + hi) >> 1;
+        if (pts[m][2] < sv) lo = m;
+        else hi = m;
+      }
+      const a = pts[lo], b = pts[hi];
+      const r = (sv - a[2]) / (b[2] - a[2] || 1);
+      const dx = b[0] - a[0], dy = b[1] - a[1], dl = Math.hypot(dx, dy) || 1;
+      return { x: a[0] + dx * r, y: a[1] + dy * r, tx: dx / dl, ty: dy / dl };
+    };
+    const dim = DIM[upper ? "U" : "L"];
+    // half: +1＝画面の右（上顎は 2x、下顎は 3x）、-1＝画面の左（1x・4x）
+    const frame = (q, half) => {
+      let ux = q.tx * half, uy = q.ty; // 遠心の向き
+      let vx = half > 0 ? q.ty : -q.ty, vy = -q.tx; // 頬側（外側）の向き
+      let x = q.x * half, y = q.y;
+      if (!upper) (y = -y, uy = -uy, vy = -vy);
+      return { x, y, ux, uy, vx, vy };
+    };
+    const teeth = {}, contacts = [];
+    [-1, 1].forEach((half) => {
+      const quad = upper ? (half < 0 ? "1" : "2") : half < 0 ? "4" : "3";
+      let cur = GAP / 2;
+      for (let d = 1; d <= 8; d++) {
+        const [w, h] = dim[d].map((v) => v * KPX);
+        const f = frame(at(cur + w / 2), half);
+        teeth[quad + d] = { ...f, w, h };
+        cur += w;
+        if (d < 8) contacts.push({ a: quad + d, b: quad + (d + 1), ...frame(at(cur + GAP / 2), half), half });
+        cur += GAP;
+      }
+    });
+    contacts.push({ a: upper ? "11" : "41", b: upper ? "21" : "31", ...frame(at(0), 1), mid: true });
+    ARCH[upper] = { teeth, contacts };
+    return ARCH[upper];
+  }
+  // 歯間のキー（表示の並び＝UPPER／LOWER の順で左→右）
+  const gapKey = (c, side) => {
+    const order = c.a[0] === "1" || c.a[0] === "2" ? UPPER : LOWER;
+    const [p, q] = order.indexOf(c.a) < order.indexOf(c.b) ? [c.a, c.b] : [c.b, c.a];
+    return `${p}-${q}-${side}`;
+  };
+  function marker(k, x, y, ro) {
+    const v = gapVal(k), today = k in F.gaps;
+    let vis;
+    if (!v) vis = ro ? "" : `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#b5b5b5" stroke-width="1.4"/>`;
+    else if (v.t === "stop") vis = ro ? "" : `<text x="${x}" y="${y}" font-size="17" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">×</text>`;
+    else {
+      const lab = v.t === "fl" ? "F" : v.s;
+      const col = SIZE_HEX[v.t === "fl" ? "F" : v.s];
+      const w = 13 + lab.length * 8.2;
+      vis = today || ro
+        ? `<rect x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" rx="11" fill="${col}"/><text x="${x}" y="${y + 0.5}" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${lab}</text>`
+        : `<rect x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" rx="11" fill="#fff" stroke="${col}" stroke-width="1.6" stroke-dasharray="3.5 2.5"/><text x="${x}" y="${y + 0.5}" font-size="13.5" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">${lab}</text>`;
+    }
+    if (ro) return vis;
+    return `<g data-gap="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/>${vis}</g>`;
+  }
+  function archSvg(upper, ro = false, idp = "a") {
+    const { teeth, contacts } = archGeom(upper);
+    const order = upper ? UPPER : LOWER;
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    const grow = (x, y) => ((minX = Math.min(minX, x)), (maxX = Math.max(maxX, x)), (minY = Math.min(minY, y)), (maxY = Math.max(maxY, y)));
+    const parts = [], marks = [], defs = [];
+    order.forEach((p) => {
+      const t = teeth[p];
+      const { w, h } = t;
+      const m = `matrix(${t.ux} ${t.uy} ${t.vx} ${t.vy} ${t.x} ${t.y})`;
+      grow(t.x - 34, t.y - 34), grow(t.x + 34, t.y + 34);
+      const r = Math.min(w, h) * 0.36;
+      if (missing(p)) {
+        parts.push(`<g transform="${m}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="#f5f5f5" stroke="#c4c4c4" stroke-dasharray="3 3"/></g>`);
+        return;
+      }
+      const d = EX[LAST].examData[act(p)]?.pcr6 || {};
+      const buc = d.b, lin = d.l, mes = d.mb || d.ml, dis = d.db || d.dl;
+      const pl = "#7fdcb8";
+      const cid = `cl${idp}${p}`;
+      defs.push(`<clipPath id="${cid}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}"/></clipPath>`);
+      const tri = (pts, on) => (on ? `<polygon points="${pts}" fill="${pl}"/>` : "");
+      const W2 = w / 2, H2 = h / 2;
+      const imp = INFO[act(p)]?.imp;
+      const tuft = tuftVal(p), tuftT = p in F.tuft;
+      parts.push(`<g ${ro ? "" : `data-ohitooth="${p}" style="cursor:pointer"`} transform="${m}">
+        <rect x="${-W2}" y="${-H2}" width="${w}" height="${h}" rx="${r}" fill="${imp ? "#ececec" : "#fffdf8"}"/>
+        <g clip-path="url(#${cid})">${tri(`${-W2},${H2} ${W2},${H2} 0,0`, buc)}${tri(`${-W2},${-H2} ${W2},${-H2} 0,0`, lin)}${tri(`${W2},${-H2} ${W2},${H2} 0,0`, dis)}${tri(`${-W2},${-H2} ${-W2},${H2} 0,0`, mes)}
+          <path d="M${-W2} ${-H2} L${W2} ${H2} M${W2} ${-H2} L${-W2} ${H2}" stroke="#d4d4d4" stroke-width=".8"/></g>
+        <rect x="${-W2}" y="${-H2}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${tuft ? "#8e51ff" : "#525252"}" stroke-width="${tuft ? 2.6 : 1.4}" ${tuft && !tuftT && !ro ? 'stroke-dasharray="4 2.5"' : ""}/>
+      </g>`);
+      if (tuft) marks.push(`<g pointer-events="none"><circle cx="${t.x}" cy="${t.y}" r="9.5" fill="${tuftT || ro ? "#8e51ff" : "#fff"}" stroke="#8e51ff" stroke-width="1.2"/><text x="${t.x}" y="${t.y + 0.5}" font-size="11.5" font-weight="700" fill="${tuftT || ro ? "#fff" : "#8e51ff"}" text-anchor="middle" dominant-baseline="central">T</text></g>`);
+    });
+    contacts.forEach((c) => {
+      if (missing(c.a) || missing(c.b)) return;
+      const ta = teeth[c.a], tb = teeth[c.b];
+      const off = Math.max(ta.h, tb.h) / 2 + 15;
+      ["b", "l"].forEach((side) => {
+        const sg = side === "b" ? 1 : -1;
+        const x = +(c.x + c.vx * off * sg).toFixed(1), y = +(c.y + c.vy * off * sg).toFixed(1);
+        grow(x - 22, y - 14), grow(x + 22, y + 14);
+        marks.push(marker(gapKey(c, side), x, y, ro));
+      });
+    });
+    // 頬側・舌側の目印（前歯の外と内に小さく）
+    const mid = contacts.find((c) => c.mid);
+    const lab = (txt0, sg) => `<text x="${mid.x}" y="${mid.y + mid.vy * sg * 50}" font-size="10" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">${txt0}</text>`;
+    grow(mid.x, mid.y + mid.vy * 58);
+    const labs = lab("頬側", 1) + lab(upper ? "口蓋側" : "舌側", -1);
+    const pad = 4;
+    return `<svg viewBox="${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit;display:block;width:100%;height:100%"><defs>${defs.join("")}</defs>${parts.join("")}${labs}${marks.join("")}</svg>`;
+  }
+  const ohiArches = (ro = false, idp = "a", h = "h-[19.5rem]") => `<div class="flex flex-col items-center gap-2"><div class="${h} w-full">${archSvg(true, ro, idp + "u")}</div><div class="${h} w-full">${archSvg(false, ro, idp + "l")}</div></div>`;
+
+  function ohiScreen() {
+    ensure();
+    const tool = F.ohiTool;
+    const desc = tool.t === "ib" ? `歯間ブラシ ${tool.s}` : tool.t === "fl" ? "フロス" : tool.t === "tuft" ? "ワンタフト" : "消す";
+    const col = tool.t === "ib" ? SIZE_HEX[tool.s] : tool.t === "fl" ? SIZE_HEX.F : tool.t === "tuft" ? "#8e51ff" : "#525252";
+    const band = `<div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white" style="background:${col}"><span class="rounded-full bg-white/25 px-2 py-0.5 text-xs">いま</span><b class="text-base">${desc}</b><span class="text-xs opacity-90">${tool.t === "tuft" ? "当てる歯をタップ" : tool.t === "erase" ? "消したい歯間・歯をタップ（前回の指導は「やめた」になります）" : "歯と歯の間の ○ をタップ（頬側は外、舌側は内）。もう一度タップで外す"}</span></div>`;
+    const legend = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-500">
+      <span class="flex items-center gap-1"><span class="inline-block h-3 w-4 rounded-sm" style="background:#7fdcb8"></span>プラーク（${EX_DATE[LAST]} の P検・参考）</span>
+      <span class="flex items-center gap-1"><span class="rounded-full px-1.5 text-[10px] font-bold text-white" style="background:${SIZE_HEX.SS}">SS</span>今回</span>
+      ${F.patient.isNew ? "" : `<span class="flex items-center gap-1"><span class="rounded-full border border-dashed px-1.5 text-[10px] font-bold" style="border-color:${SIZE_HEX.SSS};color:${SIZE_HEX.SSS}">SSS</span>前回（08/30）のまま</span><span>× やめた</span>`}
+      <span class="flex items-center gap-1"><span class="flex size-4 items-center justify-center rounded-full bg-violet-500 text-[9px] font-bold text-white">T</span>ワンタフト</span>
+      <span class="ml-auto">PCR <b class="text-neutral-700">${H.pcrOf(LAST)}%</b></span></div>`;
+    const left = `<div class="flex flex-col gap-2">${band}${card("", `${legend}<div class="mt-1" id="ohiChart">${ohiArches()}</div>`)}</div>`;
+    const tbtn = (t, label, dot = "") => {
+      const on = tool.t === t;
+      return `<button type="button" data-ohitype="${t}" class="flex min-h-11 items-center justify-center gap-1 rounded-xl border-2 text-sm ${on ? "border-indigo-400 bg-indigo-50 font-bold" : "border-neutral-200 bg-white"} text-neutral-800">${dot}${label}</button>`;
+    };
+    const sizes = `<div class="mt-2 grid grid-cols-4 gap-1">${SIZES.map((s) => {
+      const on = tool.t === "ib" && tool.s === s;
+      return `<button type="button" data-ohisize="${s}" class="flex h-10 items-center justify-center rounded-xl border-2 text-sm font-bold ${on ? "text-white" : "bg-white"}" style="border-color:${SIZE_HEX[s]};${on ? `background:${SIZE_HEX[s]}` : `color:${SIZE_HEX[s]}`}">${s}</button>`;
+    }).join("")}</div>`;
+    const groups = ohiGroups();
+    const tf = ALL.filter(tuftVal);
+    const sum = Object.keys(groups).length || tf.length
+      ? `<ul class="flex flex-col gap-1 text-xs text-neutral-700">${Object.entries(groups).map(([l, ks]) => `<li class="flex items-center gap-1"><span class="font-bold">${l}</span><span class="text-neutral-500">${ks.length}か所</span></li>`).join("")}${tf.length ? `<li><span class="font-bold">ワンタフト</span> <span class="text-neutral-500">${tf.map(toothName).join("・")}</span></li>` : ""}</ul>`
+      : `<p class="text-xs text-neutral-500">まだありません</p>`;
+    const hist = F.patient.isNew ? "" : card("これまでの指導", `<ul>${[["08/30", "佐藤 花子", "歯間ブラシ SSS（右下の奥歯）・SS（左下の奥歯）・S（上の奥歯）、フロス（下の前歯の内側）、ワンタフト"], ["06/01", "鈴木 一郎", "歯ブラシの当て方（バス法）。テーパード毛に変更"]].map(([d, who, what]) => `<li class="border-t border-neutral-100 py-1 first:border-t-0"><div class="text-[11px] text-neutral-500"><b class="text-neutral-700">${d}</b> ${who}</div><p class="text-xs leading-relaxed text-neutral-800">${what}</p></li>`).join("")}</ul>`);
+    const right = `${card("器具とサイズを選んで → 歯間をタップ", `<div class="grid grid-cols-2 gap-1">${tbtn("ib", "歯間ブラシ")}${tbtn("fl", "フロス", `<span class="inline-block size-3 rounded-full" style="background:${SIZE_HEX.F}"></span>`)}${tbtn("tuft", "ワンタフト")}${tbtn("erase", "消す", ic("eraser", 14))}</div>${tool.t === "ib" ? sizes : ""}`)}
+      ${card("歯ブラシの毛先", SEG([["テーパード毛", "テーパード毛"], ["フラット毛", "フラット毛"]], F.brush, "ohibrush"))}
+      ${card("今日の指導", sum)}${hist}`;
+    return recLayout("guide", left, right, "ohi", "例：夜の歯間ブラシは続いている。朝は下の前歯の内側に磨き残し");
+  }
+
+  /* ───────── ② 本日の内容 ───────── */
+  const PREV_INFO = { pk: "前回 11/21（4mm以上 22部位・出血 31%）", srp: "前回 11/21：右上・上の前歯・下の前歯・右下（SPT 1回目）", ohi: "前回 08/30：歯間ブラシ SSS〜S・フロス・ワンタフト", care: "前回 11/21：PMTC（全体）・リナメル" };
+  function todayScreen() {
+    ensure();
+    const pt = F.patient;
+    const st = examStats(LAST);
+    PREV_INFO.pk = `前回 ${EX_DATE[LAST]}（4mm以上 ${st.d4}部位・出血 ${st.bop}%）`;
+    const mcard = (m) => {
+      const on = F.menu[m.id];
+      if (!menuOn(m)) return "";
+      return `<button type="button" data-menu="${m.id}" aria-pressed="${on}" class="flex items-start gap-3 rounded-2xl border-2 p-4 text-left ${on ? "border-indigo-400 bg-indigo-50" : "border-neutral-200 bg-white"} hover:border-indigo-300">
+        <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 ${on ? "border-indigo-400 bg-indigo-400 text-white" : "border-neutral-300 bg-white text-transparent"}">${ic("check", 16)}</span>
+        <span class="min-w-0 flex-1"><span class="flex items-center gap-2"><span class="text-indigo-500">${ic(m.icon, 20)}</span><span class="text-base font-bold text-neutral-800">${m.long}</span></span>
+        <span class="mt-1 block text-xs leading-relaxed text-neutral-600">${m.desc}</span>
+        ${pt.isNew ? "" : `<span class="mt-1 block text-[11px] text-neutral-400">${PREV_INFO[m.id]}</span>`}</span>
+      </button>`;
+    };
+    const steps = ORDER().slice(1);
+    const flowList = `<ol class="flex flex-wrap items-center gap-1 text-xs">${steps.map((id, i) => `<li class="rounded-full ${["talk", "wrap"].includes(id) ? "bg-violet-50 text-violet-700" : "bg-indigo-50 text-indigo-700"} px-2.5 py-1 font-bold">${i + 1}. ${LABEL[id]}</li>${i < steps.length - 1 ? `<li class="text-neutral-300">${ic("chevron-left", 12, "rotate-180")}</li>` : ""}`).join("")}</ol>`;
+    const info = pt.isNew
+      ? card("登録した内容", `<dl class="grid grid-cols-[5rem_1fr] gap-y-1 text-sm"><dt class="text-neutral-500">ふりがな</dt><dd>${esc(pt.kana)}</dd><dt class="text-neutral-500">生年月日</dt><dd>${esc(pt.birth)}（${pt.age}歳）・${pt.sex}</dd><dt class="text-neutral-500">主訴</dt><dd>${esc(pt.chief) || "—"}</dd><dt class="text-neutral-500">全身疾患</dt><dd>${Object.keys(pt.histMap).filter((k) => pt.histMap[k]).join("・") || "なし"}</dd><dt class="text-neutral-500">服薬</dt><dd>${esc(pt.meds) || "なし"}</dd><dt class="text-neutral-500">喫煙</dt><dd>${pt.smoke}</dd></dl>`, `<button type="button" data-go="register" class="${BTN}">直す</button>`)
+      : `${card(`<span class="flex items-center gap-1">${ic("note", 16, "text-amber-600")}申し送り <span class="text-xs font-normal text-neutral-500">11/21 佐藤 花子</span></span>`, `<p class="text-sm leading-relaxed text-neutral-800">SPT 1回目で右側と前歯は済み。次回は左上・左下。朝の磨き残しが多い（下の前歯の内側）。</p>`, "", "border-amber-200 bg-amber-50")}
+         ${card("患者さんのこと", `<div class="flex flex-wrap gap-1">${[YAMADA.hist, "喫煙なし", "歯周治療：SPT"].map((x) => `<span class="rounded-full bg-violet-50 px-2 py-0.5 text-xs text-neutral-700">${x}</span>`).join("")}</div>`)}`;
+    return page(
+      "today",
+      `<div class="mx-auto grid h-full max-w-screen-2xl grid-cols-[minmax(0,1fr)_20rem] gap-4 overflow-y-auto px-4 py-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-end justify-between"><div><h1 class="text-lg font-bold text-neutral-800">今日行う内容を選ぶ</h1><p class="text-xs text-neutral-500">選んだものだけが、上のタブに並びます。あとから足すこともできます</p></div></div>
+          <div class="grid grid-cols-2 gap-3">${MENUS.map(mcard).join("")}</div>
+          ${card("今日の流れ", `${flowList}<p class="mt-2 text-xs leading-relaxed text-neutral-500">記録はタブで行き来しながら、順番は自由。最後に患者説明（結果を見せる・資料を渡す）→ 確認（記録・保険の算定・書類）で終わります。${K.step >= 4 ? "<b>全録</b>：診療中の会話を録音し、書類・説明の記録・患者用レポートを自動で作ります。" : ""}</p>`)}
+        </div>
+        <div class="flex flex-col gap-3">${info}
+          <button type="button" data-flow="start" class="${BTN_PRIMARY} min-h-12 w-full text-base ${recMenus().length ? "" : "pointer-events-none opacity-40"}">${ic("player-play", 18)}この内容で始める</button>
+        </div>
+      </div>`
+    );
+  }
+
+  /* ───────── ① 新規患者登録 ───────── */
+  let NP = NEW_DEFAULT();
+  function registerScreen() {
+    const inp = (id, label, val, type = "text", ph = "") => `<label class="flex flex-col gap-1"><span class="text-sm text-neutral-600">${label}</span><input data-np="${id}" type="${type}" value="${esc(val)}" placeholder="${ph}" class="block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-base focus:ring-1 focus:ring-violet-400 focus:outline-0"></label>`;
+    return `<div class="flex h-svh max-h-svh min-h-svh flex-col overflow-hidden" data-plugin-ui>
+      <header class="shrink-0 border-b border-neutral-200"><div class="flex min-h-12 items-center gap-3 px-4 py-1"><button type="button" data-go="home" class="inline-flex items-center py-1 text-violet-600 hover:text-violet-500">${ic("chevron-left", 22)}<span class="text-sm">患者検索</span></button><h1 class="text-base font-bold text-neutral-800">患者を新規登録</h1><span class="text-xs text-neutral-500">登録すると、そのまま今日の診療（本日の内容を選ぶ）に進みます</span></div></header>
+      <div class="min-h-0 flex-1 overflow-y-auto bg-violet-50"><div class="mx-auto grid max-w-5xl grid-cols-2 gap-4 px-6 py-5">
+        ${card("基本情報", `<div class="flex flex-col gap-3">${inp("no", "カルテ番号（必須）", NP.no)}<div class="grid grid-cols-2 gap-2">${inp("name", "氏名（必須）", NP.name)}${inp("kana", "ふりがな", NP.kana)}</div><div class="grid grid-cols-2 gap-2">${inp("birth", "生年月日", NP.birth, "date")}<div class="flex flex-col gap-1"><span class="text-sm text-neutral-600">性別</span>${SEG([["男性", "男性"], ["女性", "女性"], ["その他", "その他"]], NP.sex, "npsex")}</div></div>${inp("tel", "電話番号", NP.tel, "tel")}</div>`)}
+        ${card("問診（衛生士が見ておきたいこと）", `<div class="flex flex-col gap-3"><div><span class="text-sm text-neutral-600">全身疾患</span><div class="mt-1 flex flex-wrap gap-1">${Object.keys(NP.histMap).map((k) => `<button type="button" data-nphist="${k}" class="rounded-lg border-2 px-2 py-1 text-xs ${NP.histMap[k] ? "border-indigo-400 bg-indigo-50 font-bold text-indigo-700" : "border-neutral-200 bg-white text-neutral-700"}">${k}</button>`).join("")}</div></div>${inp("meds", "服薬", NP.meds, "text", "例：降圧薬・骨粗しょう症の薬")}<div class="flex flex-col gap-1"><span class="text-sm text-neutral-600">喫煙</span>${SEG([["なし", "なし"], ["あり", "あり"], ["やめた", "やめた"]], NP.smoke, "npsmoke")}</div>${inp("chief", "主訴", NP.chief, "text", "例：歯ぐきから血が出る")}
+          ${K.step >= 4 ? `<button type="button" data-npconsent class="flex items-center gap-2 rounded-lg border-2 px-3 py-2 text-left text-sm ${NP.consent ? "border-indigo-400 bg-indigo-50" : "border-neutral-200"}"><span class="flex size-5 items-center justify-center rounded border-2 ${NP.consent ? "border-indigo-400 bg-indigo-400 text-white" : "border-neutral-300 text-transparent"}">${ic("check", 14)}</span>診療中の録音（全録）に同意（書面あり）</button>` : ""}</div>`)}
+        <div class="col-span-2 flex justify-end gap-2"><button type="button" data-go="home" class="${BTN_OUTLINE}">キャンセル</button><button type="button" data-flow="register" class="${BTN_PRIMARY}">${ic("check", 18)}登録して、本日の内容を選ぶ</button></div>
+      </div></div>
+    </div>`;
+  }
+
+  /* ───────── ④ 患者説明 ───────── */
+  const REC_ITEMS = () => [
+    ["rec:exam", "今日の検査結果", "dental"],
+    ["rec:trend", "これまでの推移", "chart-line"],
+    ...(F.menu.srp ? [["rec:srp", "今日の SRP", "progress-check"]] : []),
+    ...(F.menu.ohi ? [["rec:ohi", "歯間ブラシ・フロスの図", "brush"]] : []),
+    ...(F.menu.care ? [["rec:care", "清掃・予防ケア", "sparkles"]] : []),
+  ];
+  const mediaList = () => (K.media && K.step >= 3 ? K.media.MEDIA.filter((m) => !m.series && !m.plg && (!F.patient.isNew || m.today)) : []);
+  const titleOf = (key) => {
+    if (!key) return "";
+    if (key.startsWith("rec:")) return REC_ITEMS().find((x) => x[0] === key)?.[1] || "";
+    const m = K.media.byId(key.slice(4));
+    return `${m.label}（${m.date}）`;
+  };
+  function examPane(e = LAST) {
+    const s = examStats(e);
+    const tile = (l, v, u, c = "text-neutral-800") => `<div class="rounded-xl bg-violet-50 px-2 py-1.5 text-center"><div class="text-[11px] text-neutral-500">${l}</div><div class="text-xl font-bold ${c}">${v}<span class="text-xs font-normal">${u}</span></div></div>`;
+    const row = (teeth) => `<div class="grid grid-cols-16 gap-0.5">${teeth
+      .map((p) => {
+        if (missing(p)) return `<div class="flex h-9 items-center justify-center rounded bg-neutral-100 text-[10px] text-neutral-300">${toothNo(p)}</div>`;
+        const mx = Math.max(...Object.values(EX[e].examData[act(p)]?.pd6 || { a: 0 }));
+        const bp = Object.values(EX[e].examData[act(p)]?.bop6 || {}).some(Boolean);
+        const c = mx >= 6 ? "bg-rose-300 text-rose-900" : mx >= 4 ? "bg-amber-200 text-amber-900" : "bg-emerald-100 text-emerald-800";
+        return `<div class="relative flex h-9 flex-col items-center justify-center rounded ${c}"><span class="text-[10px] leading-none">${toothNo(p)}</span><span class="text-sm leading-none font-bold">${mx}</span>${bp ? `<i class="absolute top-0.5 right-0.5 size-1.5 rounded-full bg-rose-600"></i>` : ""}</div>`;
+      })
+      .join("")}</div>`;
+    return `<div class="flex h-full flex-col gap-3"><div class="grid grid-cols-4 gap-2">${tile("ポケットの平均", s.ppd, "mm")}${tile("出血（BOP）", s.bop, "%", s.bop >= 25 ? "text-rose-600" : "text-neutral-800")}${tile("プラーク（PCR）", s.pcr, "%")}${tile("4mm以上", s.d4, "か所", "text-amber-700")}</div>
+      <div class="flex flex-col gap-1">${row(UPPER)}<div class="border-t border-dashed border-neutral-300"></div>${row(LOWER)}</div>
+      <div class="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-neutral-500"><span class="flex items-center gap-1"><span class="inline-block size-3 rounded bg-emerald-100"></span>3mm以下</span><span class="flex items-center gap-1"><span class="inline-block size-3 rounded bg-amber-200"></span>4〜5mm</span><span class="flex items-center gap-1"><span class="inline-block size-3 rounded bg-rose-300"></span>6mm以上</span><span class="flex items-center gap-1"><i class="inline-block size-1.5 rounded-full bg-rose-600"></i>出血</span><span class="ml-auto">数字はその歯のいちばん深いポケット</span></div></div>`;
+  }
+  function trendPane() {
+    const ss = [0, 1, 2].map(examStats);
+    const X = [60, 220, 380], y = (v) => 170 - v * 1.4;
+    const line = (key, col, lab) => `<polyline points="${ss.map((s, i) => `${X[i]},${y(s[key])}`).join(" ")}" fill="none" stroke="${col}" stroke-width="3"/>${ss.map((s, i) => `<circle cx="${X[i]}" cy="${y(s[key])}" r="5" fill="${col}"/><text x="${X[i]}" y="${y(s[key]) - 10}" font-size="12" font-weight="700" fill="${col}" text-anchor="middle">${s[key]}%</text>`).join("")}<text x="${X[2] + 14}" y="${y(ss[2][key]) + 4}" font-size="11" fill="${col}">${lab}</text>`;
+    return `<div class="flex h-full flex-col"><svg viewBox="0 0 470 200" class="w-full" style="font-family:inherit"><line x1="40" y1="170" x2="420" y2="170" stroke="#e5e5e5"/>${EX_DATE.map((d, i) => `<text x="${X[i]}" y="190" font-size="12" fill="#737373" text-anchor="middle">${d}</text>`).join("")}${line("bop", "#ff637e", "出血")}${line("pcr", "#00bc7d", "プラーク")}</svg>
+      <div class="mt-2 grid grid-cols-3 gap-2 text-center text-xs">${ss.map((s, i) => `<div class="rounded-lg bg-violet-50 py-1"><div class="text-neutral-500">${EX_DATE[i]}</div><div>4mm以上 <b>${s.d4}</b>か所</div></div>`).join("")}</div></div>`;
+  }
+  function paneBody(key) {
+    if (!key) return `<div class="flex h-full flex-col items-center justify-center gap-2 text-center text-sm text-neutral-400">${ic("plus", 28)}左の一覧から選ぶと、ここに並べて表示します<span class="text-xs">${K.step >= 3 ? "検査の結果と写真・X線・マイクロを並べて説明できます" : "2つ並べて比べられます"}</span></div>`;
+    if (key === "rec:exam") return examPane();
+    if (key === "rec:trend") return trendPane();
+    if (key === "rec:srp") return `<div class="origin-top scale-[.82]">${srpChart(true)}</div>`;
+    if (key === "rec:ohi") return ohiArches(true, "t", "h-[12.5rem]");
+    if (key === "rec:care") return `<ul class="mb-2 flex flex-col gap-1 text-sm">${careAllText().map((l) => `<li>・${l}</li>`).join("") || `<li class="text-neutral-400">記録がありません</li>`}</ul><div class="origin-top scale-[.82]">${careChart(true)}</div>`;
+    const m = K.media.byId(key.slice(4));
+    return `<div class="flex h-full flex-col gap-2">${K.media.thumb(m, "w-full")}<div class="flex items-center gap-2 text-xs text-neutral-600"><span>${m.site || ""}</span>${K.step >= 3 && K.viewer ? `<button type="button" data-viewer="${m.id}" class="${BTN} ml-auto">${ic("photo", 14)}picmoR で開く（ペン・拡大）</button>` : ""}</div></div>`;
+  }
+  function talkScreen() {
+    ensure();
+    const T = F.talk;
+    T.panes.forEach((k) => k && !T.shown.includes(k) && T.shown.push(k));
+    const item = (key, label, icon, thumb = "") => {
+      const on = T.panes.includes(key);
+      return `<button type="button" data-talkitem="${key}" class="flex w-full items-center gap-2 rounded-xl border-2 px-2 py-1.5 text-left text-xs ${on ? "border-indigo-400 bg-indigo-50 font-bold text-indigo-700" : "border-transparent bg-white text-neutral-700 hover:bg-violet-100"}">${thumb || `<span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-indigo-500">${ic(icon, 16)}</span>`}<span class="min-w-0 flex-1 leading-snug">${label}</span></button>`;
+    };
+    const ml = mediaList();
+    const rail = `<div class="flex h-full flex-col gap-1 overflow-y-auto pr-1" data-scroll="rail"><div class="px-1 text-[11px] font-bold text-neutral-500">検査・記録</div>${REC_ITEMS().map(([k, l, i]) => item(k, l, i)).join("")}
+      ${ml.length ? `<div class="mt-2 flex items-center gap-1 px-1 text-[11px] font-bold text-neutral-500">写真・X線・マイクロ<span class="rounded-full bg-violet-100 px-1.5 text-[10px] text-violet-700">picmoR</span></div>${ml.map((m) => item(`med:${m.id}`, `${m.label}<br><span class="font-normal text-neutral-400">${m.date}${m.today ? "（今日）" : ""}</span>`, "", `<div class="w-14 shrink-0">${K.media.thumb(m)}</div>`)).join("")}` : ""}</div>`;
+    const pane = (i) => {
+      const key = T.panes[i];
+      return `<div data-pane="${i}" class="flex min-h-0 flex-col rounded-2xl border-2 bg-white ${T.focus === i ? "border-indigo-400" : "border-neutral-200"}"><div class="flex items-center gap-2 border-b border-neutral-100 px-3 py-1.5"><span class="text-xs font-bold text-neutral-800">${titleOf(key) || "（空き）"}</span>${T.focus === i ? `<span class="rounded-full bg-indigo-50 px-1.5 text-[10px] text-indigo-600">次に選んだものがここに</span>` : ""}${key ? `<button type="button" data-paneclear="${i}" class="ml-auto text-neutral-400 hover:text-neutral-600" aria-label="外す">${ic("x", 16)}</button>` : ""}</div><div class="min-h-0 flex-1 overflow-y-auto p-3">${paneBody(key)}</div></div>`;
+    };
+    const pr = T.print;
+    const chk = (k, l) => `<button type="button" data-print="${k}" class="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left text-sm hover:bg-violet-50"><span class="flex size-5 items-center justify-center rounded border-2 ${pr[k] ? "border-indigo-400 bg-indigo-400 text-white" : "border-neutral-300 text-transparent"}">${ic("check", 14)}</span>${l}</button>`;
+    const right = `${card("渡す資料（印刷）", `${chk("exam", "検査結果のお知らせ")}${F.menu.ohi ? chk("ohi", "お口のお手入れ（歯間ブラシの図）") : ""}${F.menu.srp || F.menu.care ? chk("treat", "今日の処置") : ""}<button type="button" data-act="talk-print" class="${BTN_OUTLINE} mt-2 w-full">${ic("printer", 16)}印刷・PDF${T.printed ? `<span class="text-xs text-emerald-600">（済み）</span>` : ""}</button>`)}
+      ${K.step >= 4 ? card(`<span class="flex items-center gap-1">${ic("sparkles", 16, "text-violet-500")}説明の記録（全録）</span>`, `<p class="text-xs leading-relaxed text-neutral-600">見せた画面・画像と、その間の会話を結びつけて残します。書類と患者用レポートに入ります。</p><button type="button" data-go="report" class="${BTN} mt-2">${ic("file-text", 14)}患者用レポートを作る</button>`) : ""}
+      ${card("見せたもの", T.shown.length ? `<ul class="flex flex-col gap-0.5 text-xs text-neutral-700">${T.shown.map((k) => `<li>・${titleOf(k)}</li>`).join("")}</ul>` : `<p class="text-xs text-neutral-500">まだありません</p>`)}`;
+    return page(
+      "talk",
+      `<div class="grid h-full grid-cols-[13rem_minmax(0,1fr)_17rem] gap-3 px-4 py-3">${rail}
+        <div class="grid min-h-0 grid-cols-2 gap-3">${pane(0)}${pane(1)}</div>
+        <div class="flex min-h-0 flex-col gap-3"><div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">${right}</div>${memoBox("talk", "例：6月と比べて歯ぐきの腫れが引いたことを写真で説明")}</div>
+      </div>`
+    );
+  }
+  // 渡す資料（印刷のプレビュー）
+  function printModal() {
+    const pt = F.patient;
+    const sheet = (title, body) => `<div class="mt-4 rounded-lg bg-white p-6 shadow-sm first:mt-0"><div class="flex items-end justify-between border-b border-neutral-200 pb-2"><div><div class="text-xs text-neutral-500">サンプル歯科医院</div><div class="text-lg font-bold">${title}</div></div><div class="text-right text-sm">${esc(pt.name)} 様<br><span class="text-xs text-neutral-500">2026年11月28日 ／ 担当 ${K.state.staff}</span></div></div><div class="mt-3">${body}</div></div>`;
+    const pr = F.talk.print;
+    const tools = Object.entries(ohiGroups()).map(([l, ks]) => `<li><b>${l}</b>：${ks.map(gapName).join("、")}</li>`).join("");
+    const sheets = [
+      pr.exam ? sheet("検査結果のお知らせ", `${examPane()}${F.memo.talk ? `<div class="mt-3 rounded-lg bg-violet-50 p-3 text-sm">${esc(F.memo.talk)}</div>` : ""}`) : "",
+      pr.ohi && F.menu.ohi ? sheet("お口のお手入れのしかた", `<p class="text-xs text-neutral-500">緑の所に磨き残しがありました。○の中は歯間ブラシのサイズ、F はフロス、T はワンタフトブラシを当てる歯です。</p>${ohiArches(true, "p", "h-[15rem]")}<ul class="mt-3 list-disc pl-5 text-xs leading-relaxed">${tools}<li><b>歯ブラシ</b>：${F.brush}</li></ul>${F.memo.ohi ? `<div class="mt-3 rounded-lg bg-violet-50 p-3 text-sm">${esc(F.memo.ohi)}</div>` : ""}`) : "",
+      pr.treat && (F.menu.srp || F.menu.care) ? sheet("今日の処置", `<div class="text-sm">${F.menu.srp ? `<div><b>SRP</b>：${srpText()}</div>` : ""}${careAllText().map((l) => `<div>${l}</div>`).join("")}</div>${F.menu.srp ? `<div class="mt-3">${srpChart(true)}</div>` : ""}`) : "",
+    ].join("");
+    MODAL.innerHTML = MODAL_WRAP("渡す資料（プレビュー）", `<div class="rounded-xl bg-neutral-100 p-4">${sheets || `<p class="text-sm text-neutral-500">印刷する資料を選んでください</p>`}</div><div class="mt-4 flex justify-end gap-x-2"><button class="${BTN_OUTLINE}" type="button" data-act="close">閉じる</button><button class="${BTN_PRIMARY}" type="button" data-act="do-print">${ic("printer", 16)}印刷・PDF</button></div>`, "max-w-4xl");
+  }
+
+  /* ───────── ⑤ 確認（記録・保険の算定・書類） ───────── */
+  function wrapScreen() {
+    ensure();
+    const W = F.wrap;
+    const src = (s) => `<span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] ${s === "手入力" ? "bg-amber-50 text-amber-700" : s.startsWith("AI") || s.startsWith("録音") ? "bg-violet-100 text-violet-700" : "bg-emerald-50 text-emerald-700"}">${s}</span>`;
+    const recRow = (id, title, body, ok) => `<li class="flex items-start gap-3 border-t border-neutral-100 px-4 py-2.5 first:border-t-0"><span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ${ok ? "bg-emerald-50 text-emerald-500" : "bg-amber-50 text-amber-600"}">${ic(ok ? "circle-check" : "alert-triangle", 16)}</span><div class="min-w-0 flex-1"><div class="text-sm font-bold text-neutral-800">${title}</div><div class="mt-0.5 text-xs leading-relaxed text-neutral-600">${body}</div></div><button type="button" data-go="${id}" class="${BTN} shrink-0">直す</button></li>`;
+    const memoTxt = (k) => (F.memo[k] ? `<div class="mt-0.5 text-neutral-500">メモ：${esc(F.memo[k])}</div>` : "");
+    const st = examStats(LAST);
+    const recs = [];
+    if (F.menu.pk) recs.push(recRow("examnew", "P検", has.pk() ? `記録あり（ポケットの平均 ${st.ppd}mm・出血 ${st.bop}%・PCR ${st.pcr}%）` : "まだ開いていません", has.pk()));
+    if (F.menu.srp) recs.push(recRow("perio", "SRP", srpText() + memoTxt("srp"), has.srp()));
+    if (F.menu.ohi) recs.push(recRow("guide", "OHI", (Object.entries(ohiGroups(false)).map(([l, ks]) => `${l} ${ks.length}か所`).join("・") || "今回の変更なし（前回のまま）") + memoTxt("ohi"), has.ohi() || !F.patient.isNew));
+    if (F.menu.care) recs.push(recRow("care", "清掃・予防ケア", (careAllText().join("／") || "なし") + memoTxt("care"), has.care()));
+    recs.push(recRow("talk", "患者説明", `${F.talk.shown.length ? `見せたもの：${F.talk.shown.map(titleOf).join("・")}` : "まだ"}　／　資料の印刷：${F.talk.printed ? "済み" : "まだ"}${memoTxt("talk")}`, F.talk.shown.length > 0 || F.talk.printed));
+    // 保険の算定（候補）：記録から並べるだけ。可否・点数は医院が確認する
+    const s = srpSummary();
+    const claims = [];
+    if (F.menu.pk) claims.push(["pk", `歯周病検査（${W.exam === "精密" ? "精密検査" : "基本検査"}）`, `${SEG([["精密", "精密（6点）"], ["基本", "基本"]], W.exam, "wexam")}`, "P検の記録"]);
+    if (s.n) claims.push(["srp", "SRP", `前歯 ${s.by.前歯}本・小臼歯 ${s.by.小臼歯}本・大臼歯 ${s.by.大臼歯}本`, "SRP の記録"]);
+    if (F.menu.ohi) {
+      const min = K.step >= 4 ? "16" : W.ohiMin;
+      claims.push(["ohi", "歯科衛生実地指導", `指導時間 <input data-wrapmin type="number" min="0" value="${esc(min)}" class="w-14 rounded border border-neutral-300 px-1 text-sm" ${K.step >= 4 ? "readonly" : ""}> 分（15分以上）・文書 ${F.talk.printed && F.talk.print.ohi ? `<b class="text-emerald-600">渡した</b>` : `<b class="text-amber-700">まだ</b>`}`, K.step >= 4 ? "録音から 10:12〜10:28" : "手入力"]);
+    }
+    if (careUsed("pmtc")) claims.push(["pmtc", "機械的歯面清掃（PMTC）", careLine("pmtc"), "ケアの記録"]);
+    if (careUsed("gel") || careUsed("varnish")) claims.push(["fl", "フッ化物の塗布", [careLine("gel"), careLine("varnish")].filter(Boolean).join("／"), "ケアの記録"]);
+    if (careUsed("treat")) claims.push(["treat", "トリートメント剤", careLine("treat") + "（記録のみ）", "ケアの記録"]);
+    const claimRows = claims.map(([k, name, body, source]) => `<li class="flex items-center gap-3 border-t border-neutral-100 px-4 py-2 first:border-t-0"><button type="button" data-claim="${k}" class="flex size-6 shrink-0 items-center justify-center rounded-md border-2 ${W.checked[k] ? "border-indigo-400 bg-indigo-400 text-white" : "border-neutral-300 text-transparent"}">${ic("check", 16)}</button><div class="min-w-0 flex-1"><div class="text-sm font-bold text-neutral-800">${name}</div><div class="mt-0.5 text-xs text-neutral-600">${body}</div></div>${src(source)}</li>`).join("");
+    const nChecked = claims.filter(([k]) => W.checked[k]).length;
+    const docs = `<ul class="flex flex-col">
+      <li class="flex items-center gap-2 border-t border-neutral-100 py-2 first:border-t-0"><span class="flex-1 text-sm text-neutral-800">歯科衛生士業務記録</span>${src(K.step >= 2 ? (W.ai ? "AI 下書き済み" : "記録から") : "記録から＋手入力")}<button type="button" data-act="doc-record" class="${BTN}">開く</button></li>
+      ${F.menu.ohi ? `<li class="flex items-center gap-2 border-t border-neutral-100 py-2"><span class="flex-1 text-sm text-neutral-800">実地指導の文書（患者さんへ）</span>${F.talk.printed && F.talk.print.ohi ? src("患者説明で印刷済み") : `<span class="text-xs text-amber-700">まだ渡していません</span>`}<button type="button" data-go="talk" class="${BTN}">患者説明へ</button></li>` : ""}
+    </ul>${K.step >= 2 ? `<button type="button" data-act="ai-draft" class="${BTN_OUTLINE} mt-2 w-full">${ic("sparkles", 16)}${K.step >= 4 ? "全録と記録から書類を作る" : "AI で下書き（記録・メモ・音声から）"}</button>` : `<p class="mt-2 text-[11px] leading-relaxed text-neutral-500">記録（タップした内容）から埋まる所は埋めてあります。空いている所は手で入れます。</p>`}`;
+    return page(
+      "wrap",
+      `<div class="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 overflow-y-auto px-4 py-4">
+        <div class="flex flex-col gap-3">${card("今日の記録", `<ul class="-mx-3 -mb-3 flex flex-col">${recs.join("")}</ul>`, `<span class="text-xs text-neutral-500">${F.patient.no} ${esc(F.patient.name)} 様・担当 ${K.state.staff}</span>`)}</div>
+        <div class="flex flex-col gap-3">
+          ${card("保険の算定（候補）", `<ul class="-mx-3 flex flex-col">${claimRows || `<li class="px-4 py-2 text-xs text-neutral-500">候補はありません</li>`}</ul><p class="mt-2 rounded-lg bg-violet-50 px-3 py-2 text-[11px] leading-relaxed text-violet-700">記録から候補を並べています。算定できるか・点数は、医院で確認してください。確認したらチェック。</p>`, `<span class="text-xs text-neutral-500">確認 ${nChecked} / ${claims.length}</span>`)}
+          ${card("書類", docs)}
+          ${F.done ? `<div class="flex items-center gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">${ic("circle-check", 18)}<b>この診療は終わっています</b><button type="button" data-flow="exit" class="${BTN} ml-auto">${F.patient.isNew ? "患者検索へ" : "患者詳細へ"}</button></div>` : `<button type="button" data-flow="finish" class="${BTN_PRIMARY} min-h-12 w-full text-base">${ic("circle-check", 18)}診療を終える</button>`}
+        </div>
+      </div>`
+    );
+  }
+  function recordDocModal() {
+    const W = F.wrap;
+    const ai = W.ai && K.step >= 2;
+    const f = (l, v, s) => `<tr class="border-t border-neutral-200"><th class="w-32 bg-neutral-50 px-3 py-2 text-left align-top text-xs font-bold text-neutral-600">${l}</th><td class="px-3 py-2 text-sm text-neutral-800">${v}</td><td class="w-28 px-2 py-2 text-right align-top"><span class="rounded-full px-2 py-0.5 text-[10px] ${s === "手入力" ? "bg-amber-50 text-amber-700" : s.startsWith("AI") || s.startsWith("録音") ? "bg-violet-100 text-violet-700" : "bg-emerald-50 text-emerald-700"}">${s}</span></td></tr>`;
+    const time = K.step >= 4 ? f("時間", "10:00〜10:30（30分）", "録音から") : f("時間", `<input data-wraptime="start" value="${esc(W.start)}" placeholder="10:00" class="w-16 rounded border border-neutral-300 px-1"> 〜 <input data-wraptime="end" value="${esc(W.end)}" placeholder="10:30" class="w-16 rounded border border-neutral-300 px-1">`, "手入力");
+    const ohiTxt = Object.entries(ohiGroups()).map(([l, ks]) => `${l}（${ks.length}か所）`).join("・");
+    const guide = F.memo.ohi || (ai ? "夜の歯間ブラシは継続できている。朝の磨き残し（下顎前歯舌側）に対し、ワンタフトの当て方を指導。" : "");
+    const body = `<table class="w-full border-collapse border border-neutral-200">
+      ${f("日付", "2026/11/28", "記録から")}${time}${f("患者", `${F.patient.no} ${esc(F.patient.name)} 様`, "記録から")}${f("歯科衛生士", K.state.staff, "記録から")}
+      ${F.menu.pk ? f("検査", `歯周病検査（${W.exam === "精密" ? "精密" : "基本"}）`, "記録から") : ""}
+      ${F.menu.srp ? f("SRP", srpText(), "記録から") : ""}
+      ${F.menu.care ? f("清掃・予防ケア", careAllText().join("<br>") || "—", "記録から") : ""}
+      ${F.menu.ohi ? f("指導の内容", `${ohiTxt || "前回のまま"}${guide ? `<br>${esc(guide)}` : `<br><span class="text-amber-700">（指導した内容がまだです：OHI のメモに書くか、ここに入れる）</span>`}`, F.memo.ohi ? "OHI のメモ" : ai ? "AI 下書き" : "手入力") : ""}
+      ${f("所見・その他", [F.memo.srp, F.memo.care].filter(Boolean).map(esc).join("<br>") || (ai ? "左下6遠心は出血が多め。知覚過敏の訴えなし。" : "—"), F.memo.srp || F.memo.care ? "各記録のメモ" : ai ? "AI 下書き" : "手入力")}
+    </table>`;
+    MODAL.innerHTML = MODAL_WRAP("歯科衛生士業務記録", `${body}<div class="mt-4 flex justify-end gap-x-2"><button class="${BTN_OUTLINE}" type="button" data-act="close">閉じる</button><button class="${BTN_PRIMARY}" type="button" data-act="do-print">${ic("printer", 16)}印刷・PDF</button></div>`, "max-w-3xl");
+  }
+
+  /* ───────── 画面の登録 ───────── */
+  const SCREENS = { register: registerScreen, today: todayScreen, perio: srpScreen, care: careScreen, guide: ohiScreen, talk: talkScreen, wrap: wrapScreen };
+  Object.keys(SCREENS).forEach((name) => {
+    if (!document.getElementById(`s-${name}`)) {
+      const t = document.createElement("template");
+      t.id = `s-${name}`;
+      t.innerHTML = "<div></div>";
+      document.body.appendChild(t);
+    }
+    K.onShow(name, () => (ROOT.innerHTML = SCREENS[name]()));
+  });
+  function rerender() {
+    const f = SCREENS[K.screen];
+    if (!f) return;
+    const keep = {};
+    $$("[data-scroll]", ROOT).forEach((el) => (keep[el.dataset.scroll] = el.scrollTop));
+    ROOT.innerHTML = f();
+    $$("[data-scroll]", ROOT).forEach((el) => (el.scrollTop = keep[el.dataset.scroll] || 0));
+  }
+  Object.assign(K.SCREEN_LABEL, { register: "新規患者登録", today: "本日の内容", perio: "SRP", care: "清掃・予防ケア", guide: "OHI", talk: "患者説明", wrap: "確認" });
+  // 旧「今日の来院」「書類の確認」は、この流れに置き換えた
+  const ALIAS = { visit: "today", docs: "wrap" };
+  const go0 = K.go;
+  K.go = (name, opts) => go0(ALIAS[name] || name, opts);
+
+  // P検（実機の検査画面）にも、流れのタブを出す
+  ["exam", "examnew"].forEach((n) =>
+    K.onShow(n, () => {
+      if (!F.active && !F.done) return;
+      if (n === "examnew") F.visited.examnew = true;
+      const grp = ROOT.querySelector('header a[href^="/patient"]')?.parentElement;
+      if (!grp) return;
+      $$("[data-navpill]", grp).forEach((x) => x.remove());
+      // 日付の切り替え（11/21・11/28）は流れの中では隠す
+      [...grp.children].find((c) => c.className.includes("rounded-full bg-violet-50"))?.classList.add("hidden");
+      grp.insertAdjacentHTML("beforeend", `<span data-navpill data-plugin-ui class="flex items-center gap-1">${flowTabs("examnew", true)}${nextBtn("examnew")}</span>`);
+      if (F.patient.isNew) {
+        const no = grp.querySelector("span.text-indigo-500");
+        if (no) no.textContent = F.patient.no;
+        const nm = grp.querySelector("span.font-bold.text-neutral-800, span.align-baseline span.font-bold");
+        if (nm) nm.textContent = F.patient.name;
+      }
+    })
+  );
+  // 患者検索：「患者を新規作成」→ 新規患者登録
+  K.onShow("home", () => {
+    const b = $$("button", ROOT).find((x) => txt(x) === "患者を新規作成");
+    if (!b) return;
+    b.disabled = false;
+    b.removeAttribute("disabled");
+    b.dataset.flow = "new";
+    b.className = BTN_PRIMARY;
+  });
+  // 患者詳細（巻物）：診療を終えたら、11/28 に今日の診療のまとめ
+  K.onShow("patient", () => {
+    if (!F.done || F.patient.isNew || ROOT.querySelector("[data-flowsum]")) return;
+    const ul = ROOT.querySelector("li[data-encounter-id]")?.parentElement;
+    if (!ul) return;
+    const s = srpSummary();
+    const body = `<div class="flex flex-col gap-1 text-sm">${F.menu.srp && s.n ? `<div><b>SRP</b>　${srpText()}</div>` : ""}${F.menu.ohi ? `<div><b>OHI</b>　${Object.entries(ohiGroups()).map(([l, ks]) => `${l} ${ks.length}か所`).join("・")}</div>` : ""}${careAllText().length ? `<div><b>清掃・予防ケア</b>　${careAllText().join("／")}</div>` : ""}${F.talk.shown.length ? `<div><b>患者説明</b>　${F.talk.shown.map(titleOf).join("・")}</div>` : ""}</div>`;
+    ul.insertAdjacentHTML("afterbegin", `<li data-flowsum data-plugin-ui class="scroll-mt-4"><h3 class="text-base font-bold text-neutral-800">2026/11/28 10:00</h3>${K.ui.visitBlock({ icon: "list-check", name: "今日の診療", chip: recMenus().map((m) => m.label).join("・"), body, open: ["wrap", "確認を開く"] })}</li>`);
+  });
+
+  /* ───────── 入力 ───────── */
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset.memo) F.memo[t.dataset.memo] = t.value;
+    if (t.dataset.np) NP[t.dataset.np] = t.value;
+    if (t.matches("[data-wrapmin]")) F.wrap.ohiMin = t.value;
+    if (t.dataset.wraptime) F.wrap[t.dataset.wraptime] = t.value;
+  });
+
+  /* ───────── クリック ───────── */
+  const FLOW_SCREENS = Object.keys(SCREENS);
+  K.onClick((e) => {
+    const t = e.target;
+    const scr = K.screen;
+    const btn = t.closest("button");
+    const g = t.closest("[data-gap],[data-ohitooth]");
+
+    // 患者詳細の「今日の診療を始める」
+    if (t.closest("[data-flowstart]")) {
+      if (F.done && !F.patient.isNew) K.go("wrap");
+      else if (F.active && !F.patient.isNew) K.go("today");
+      else (F.begin(YAMADA), K.go("today"));
+      return true;
+    }
+    const fl = t.closest("[data-flow]");
+    if (fl && ROOT.contains(fl)) {
+      const a = fl.dataset.flow;
+      if (a === "new") return (NP = NEW_DEFAULT()), K.go("register"), true;
+      if (a === "register") {
+        if (!NP.no || !NP.name) return K.toast("カルテ番号と氏名を入れてください"), true;
+        const age = NP.birth ? 2026 - Number(NP.birth.slice(0, 4)) - (NP.birth.slice(5) > "11-28" ? 1 : 0) : "";
+        F.begin({ ...NP, age, isNew: true });
+        K.toast(`${NP.no} ${NP.name} 様を登録しました`);
+        K.go("today");
+        return true;
+      }
+      if (a === "start") {
+        const first = recMenus()[0];
+        if (!first) return K.toast("内容を1つ以上選んでください"), true;
+        K.go(first.screen);
+        return true;
+      }
+      if (a === "finish") {
+        F.done = true;
+        F.active = false;
+        K.toast("診療を終えました。記録を保存しました");
+        rerender();
+        return true;
+      }
+      if (a === "exit") {
+        K.go(F.patient.isNew ? "home" : "patient");
+        return true;
+      }
+    }
+
+    // モーダル（担当の選び直し・印刷）
+    if (MODAL.contains(t)) {
+      if (!FLOW_SCREENS.includes(scr)) return false;
+      const title = txt(MODAL.querySelector(".text-lg.font-bold"));
+      if (title === "検査担当を選ぶ" && btn && !btn.getAttribute("aria-label") && txt(btn) !== "キャンセル") {
+        K.state.staff = txt(btn);
+        K.closeModal();
+        rerender();
+        return true;
+      }
+      if (btn?.dataset.act === "do-print") {
+        K.closeModal();
+        if (scr === "talk") F.talk.printed = true;
+        K.toast("印刷用の PDF を作りました（デモ）");
+        rerender();
+        return true;
+      }
+      if (btn?.dataset.act === "close" || btn?.getAttribute("aria-label") === "閉じる") return K.closeModal(), true;
+      return false;
+    }
+    if (!FLOW_SCREENS.includes(scr)) return false;
+    const actName = btn?.dataset.act;
+    if (actName === "staff") return K.openModal("staff"), true;
+
+    // メモを話して入れる（ステップ2から。AI が文字にする想定のシミュレーション）
+    const mv = t.closest("[data-memovoice]");
+    if (mv) {
+      const id = mv.dataset.memovoice;
+      const area = ROOT.querySelector(`[data-memo="${id}"]`);
+      const text = MEMO_VOICE[id] || "（話した内容）";
+      let i = 0;
+      K.toast("話した内容を文字にしています…");
+      const timer = setInterval(() => {
+        if (!document.body.contains(area)) return clearInterval(timer);
+        i += 3;
+        area.value = text.slice(0, i);
+        F.memo[id] = area.value;
+        if (i >= text.length) clearInterval(timer);
+      }, 50);
+      return true;
+    }
+
+    if (scr === "register") {
+      const sb = t.closest('[data-seg="npsex"] button, [data-seg="npsmoke"] button');
+      if (sb) return (NP[sb.parentElement.dataset.seg === "npsex" ? "sex" : "smoke"] = sb.dataset.v), rerender(), true;
+      const hb = t.closest("[data-nphist]");
+      if (hb) return (NP.histMap[hb.dataset.nphist] = !NP.histMap[hb.dataset.nphist]), rerender(), true;
+      if (t.closest("[data-npconsent]")) return (NP.consent = !NP.consent), rerender(), true;
+    }
+    if (scr === "today") {
+      const mb = t.closest("[data-menu]");
+      if (mb) return (F.menu[mb.dataset.menu] = !F.menu[mb.dataset.menu]), rerender(), true;
+    }
+    if (scr === "perio") {
+      const tb = t.closest("[data-srptool]");
+      if (tb) return (F.srpTool = tb.dataset.srptool), rerender(), true;
+      const tool = F.srpTool;
+      const half = t.closest("[data-srph]");
+      if (half) {
+        const [p, sd] = half.dataset.srph.split(":");
+        if (tool === "erase") srpErase(p, sd);
+        else srpSet(p, sd, tool, !srpSide(p, sd)[tool]);
+        rerender();
+        return true;
+      }
+      const cell = t.closest("[data-srpt]");
+      if (cell) {
+        // 歯番号：頬側・舌側の両方
+        const p = cell.dataset.srpt;
+        if (tool === "erase") delete F.srp[p];
+        else {
+          const all = ["b", "l"].every((sd) => srpSide(p, sd)[tool]);
+          ["b", "l"].forEach((sd) => srpSet(p, sd, tool, !all));
+        }
+        rerender();
+        return true;
+      }
+      const hb = t.closest("[data-srpb]");
+      if (hb) {
+        const [id, sd] = hb.dataset.srpb.split(":");
+        const b = BLOCKS6.find((x) => x.id === id);
+        const teeth = b.teeth.filter(present);
+        const sn = sideName(sd, isUpperTooth(b.teeth[0]));
+        if (tool === "erase") teeth.forEach((p) => srpErase(p, sd));
+        else {
+          const all = teeth.every((p) => srpSide(p, sd)[tool]);
+          teeth.forEach((p) => srpSet(p, sd, tool, !all));
+          K.toast(all ? `${b.name}の${sn}の${TOOL[tool].label}を外しました` : `${b.name}の${sn}（${teeth.length}本）に${TOOL[tool].label}を記録しました`);
+        }
+        rerender();
+        return true;
+      }
+    }
+    if (scr === "care") {
+      const ib = t.closest("[data-careitem]");
+      if (ib) return (F.careItem = ib.dataset.careitem), rerender(), true;
+      if (actName === "care-all") {
+        const c = F.care[F.careItem];
+        c.all = !c.all;
+        if (c.all) c.teeth = {};
+        K.toast(c.all ? `${CARE[F.careItem].label}を全体に記録しました` : "全体の記録を外しました");
+        rerender();
+        return true;
+      }
+      const pt = t.closest("[data-pmtctool]");
+      if (pt) return (F.pmtcTools[pt.dataset.pmtctool] = !F.pmtcTools[pt.dataset.pmtctool]), rerender(), true;
+      const rd = t.closest("[data-rda]");
+      if (rd) return (F.rda = rd.dataset.rda), rerender(), true;
+      const tn = t.closest("[data-treatname]");
+      if (tn) return (F.treatName = tn.dataset.treatname), rerender(), true;
+      const toggleTeeth = (teeth, item) => {
+        const c = F.care[item];
+        if (c.all) {
+          // 全体から一部を外す → 歯ごとの記録に切り替える
+          c.all = false;
+          ALL.filter(present).forEach((p) => (c.teeth[p] = true));
+          teeth.forEach((p) => delete c.teeth[p]);
+          return;
+        }
+        const all = teeth.every((p) => c.teeth[p]);
+        teeth.forEach((p) => (all ? delete c.teeth[p] : (c.teeth[p] = true)));
+      };
+      const cell = t.closest("[data-caret]");
+      const hb = t.closest("[data-careb]");
+      if (cell || hb) {
+        const teeth = cell ? [cell.dataset.caret] : BLOCKS6.find((x) => x.id === hb.dataset.careb).teeth.filter(present);
+        if (F.careItem === "erase") Object.keys(CARE).forEach((k) => (F.care[k].all ? toggleTeeth(teeth, k) : teeth.forEach((p) => delete F.care[k].teeth[p])));
+        else toggleTeeth(teeth, F.careItem);
+        rerender();
+        return true;
+      }
+    }
+    if (scr === "guide") {
+      const tp = t.closest("[data-ohitype]");
+      if (tp) {
+        const ty = tp.dataset.ohitype;
+        F.ohiTool = ty === "ib" ? { t: "ib", s: F.ohiTool.s || "SS" } : { t: ty, s: F.ohiTool.s };
+        rerender();
+        return true;
+      }
+      const sz = t.closest("[data-ohisize]");
+      if (sz) return (F.ohiTool = { t: "ib", s: sz.dataset.ohisize }), rerender(), true;
+      const sb = t.closest('[data-seg="ohibrush"] button');
+      if (sb) return (F.brush = sb.dataset.v), rerender(), true;
+      if (g?.dataset.gap) {
+        const k = g.dataset.gap;
+        const tool = F.ohiTool;
+        if (tool.t === "tuft") return K.toast("ワンタフトは、当てる歯をタップします"), true;
+        if (tool.t === "erase") {
+          // 今日の記録 → 消す（前回のままに戻る）／前回のまま → 「やめた」／やめた → 前回に戻す
+          if (k in F.gaps) delete F.gaps[k];
+          else if (prevGap(k)) F.gaps[k] = { t: "stop" };
+        } else {
+          const v = tool.t === "fl" ? { t: "fl" } : { t: "ib", s: tool.s };
+          const cur = F.gaps[k];
+          if (cur && cur.t === v.t && cur.s === v.s) delete F.gaps[k];
+          else F.gaps[k] = v;
+        }
+        rerender();
+        return true;
+      }
+      if (g?.dataset.ohitooth) {
+        const p = g.dataset.ohitooth;
+        if (F.ohiTool.t === "tuft") F.tuft[p] = !tuftVal(p);
+        else if (F.ohiTool.t === "erase") {
+          if (!tuftVal(p)) return K.toast("この歯にワンタフトの記録はありません"), true;
+          F.tuft[p] = false;
+        } else return K.toast(`${F.ohiTool.t === "fl" ? "フロス" : "歯間ブラシ"}は、歯と歯の間の ○ をタップします`), true;
+        rerender();
+        return true;
+      }
+    }
+    if (scr === "talk") {
+      const T = F.talk;
+      const it = t.closest("[data-talkitem]");
+      if (it) {
+        const k = it.dataset.talkitem;
+        const at = T.panes.indexOf(k);
+        if (at >= 0) T.focus = at;
+        else {
+          T.panes[T.focus] = k;
+          if (!T.shown.includes(k)) T.shown.push(k);
+          const other = 1 - T.focus;
+          if (!T.panes[other]) T.focus = other;
+        }
+        rerender();
+        return true;
+      }
+      const pc = t.closest("[data-paneclear]");
+      if (pc) return (T.panes[+pc.dataset.paneclear] = null), (T.focus = +pc.dataset.paneclear), rerender(), true;
+      const vw = t.closest("[data-viewer]");
+      if (vw && K.viewer) return K.viewer.open([vw.dataset.viewer]), true;
+      const pn = t.closest("[data-pane]");
+      if (pn && !btn) return (T.focus = +pn.dataset.pane), rerender(), true;
+      const pr = t.closest("[data-print]");
+      if (pr) return (T.print[pr.dataset.print] = !T.print[pr.dataset.print]), rerender(), true;
+      if (actName === "talk-print") return printModal(), true;
+    }
+    if (scr === "wrap") {
+      const cb = t.closest("[data-claim]");
+      if (cb) return (F.wrap.checked[cb.dataset.claim] = !F.wrap.checked[cb.dataset.claim]), rerender(), true;
+      const sb = t.closest('[data-seg="wexam"] button');
+      if (sb) return (F.wrap.exam = sb.dataset.v), rerender(), true;
+      if (actName === "doc-record") return recordDocModal(), true;
+      if (actName === "ai-draft") {
+        F.wrap.ai = true;
+        K.toast(K.step >= 4 ? "全録と記録から書類を作りました" : "記録・メモから下書きしました（AI）");
+        rerender();
+        recordDocModal();
+        return true;
+      }
+    }
+    return false;
+  });
+})();
 
 </script>
 <script>
